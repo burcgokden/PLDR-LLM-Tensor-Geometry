@@ -1,0 +1,1689 @@
+{
+  "version": 4,
+  "claims": {
+    "thm:fiber": {
+      "kind": "theorem",
+      "title": "Information at the residual input"
+    },
+    "ex:translation": {
+      "kind": "example",
+      "title": "Moving the origin"
+    },
+    "cor:short": {
+      "kind": "corollary",
+      "title": "Gram uniqueness at fixed length"
+    },
+    "thm:response": {
+      "kind": "theorem",
+      "title": "Centered response and reversibility"
+    },
+    "thm:witness": {
+      "kind": "theorem",
+      "title": "Generic visibility for untied and tied decoders"
+    },
+    "thm:reuse": {
+      "kind": "theorem",
+      "title": "Visibility with repeated symbols"
+    },
+    "thm:bottleneck": {
+      "kind": "theorem",
+      "title": "Output spectrum and compression"
+    },
+    "prop:width": {
+      "kind": "proposition",
+      "title": "Pairwise and common labels"
+    },
+    "thm:transfer": {
+      "kind": "theorem",
+      "title": "A bound from input distances to output prices"
+    },
+    "thm:common": {
+      "kind": "theorem",
+      "title": "A common row restriction across contexts"
+    },
+    "cor:selector": {
+      "kind": "corollary",
+      "title": "One selected row for all contexts"
+    },
+    "prop:cross": {
+      "kind": "proposition",
+      "title": "The price of forming and centering a Gram"
+    },
+    "prop:tight": {
+      "kind": "proposition",
+      "title": "Tight support at three sites"
+    },
+    "lem:price-cut": {
+      "kind": "lemma",
+      "title": "Flattening price on the unit triangle"
+    },
+    "thm:polar": {
+      "kind": "theorem",
+      "title": "Prices of the polarized Gram"
+    },
+    "cor:wire": {
+      "kind": "corollary",
+      "title": "Minimum dimension of the auxiliary wire"
+    },
+    "thm:maskprice": {
+      "kind": "theorem",
+      "title": "Mask prices and collinear equality"
+    },
+    "thm:maskrate": {
+      "kind": "theorem",
+      "title": "A mutual information bound for masks"
+    },
+    "prop:bridge": {
+      "kind": "proposition",
+      "title": "Optimal stochastic saving for the uniform bridge mask"
+    },
+    "prop:causal": {
+      "kind": "proposition",
+      "title": "Common descriptions on a causal triangle"
+    },
+    "prop:rate": {
+      "kind": "proposition",
+      "title": "Dense scores under norm approximation"
+    },
+    "prop:corners": {
+      "kind": "proposition",
+      "title": "Uniform criterion for the square target"
+    },
+    "prop:pivot": {
+      "kind": "proposition",
+      "title": "Rectangular spanning over the reals"
+    },
+    "thm:integral": {
+      "kind": "theorem",
+      "title": "Integer recovery at every power"
+    },
+    "thm:distortion": {
+      "kind": "theorem",
+      "title": "A uniform distortion law"
+    }
+  },
+  "locations": {
+    "sec:inference": {
+      "kind": "section",
+      "title": "From the learned geometry to attention"
+    },
+    "sec:appendix": {
+      "kind": "section",
+      "title": "The downstream case of a fixed score operator"
+    },
+    "eq:anchor": {
+      "section": "sec:gram",
+      "subsection": "Anchoring a feature configuration",
+      "ordinal": 1,
+      "kind": "equation"
+    },
+    "eq:right": {
+      "section": "sec:metric",
+      "subsection": "An exact comparison of the available information",
+      "ordinal": 1,
+      "kind": "equation"
+    },
+    "fig:origin": {
+      "section": "sec:metric",
+      "subsection": "An exact comparison of the available information",
+      "kind": "figure"
+    },
+    "eq:gainfloor": {
+      "section": "sec:metric",
+      "subsection": "Precision and the readout",
+      "ordinal": 1,
+      "kind": "equation"
+    },
+    "eq:stability": {
+      "section": "sec:metric",
+      "subsection": "Precision and the readout",
+      "ordinal": 2,
+      "kind": "equation"
+    },
+    "eq:rows": {
+      "section": "sec:rows",
+      "subsection": "Two placements of the same labels",
+      "parent": "prop:width",
+      "ordinal": 1,
+      "kind": "equation"
+    },
+    "eq:gram-energy": {
+      "section": "sec:rows",
+      "subsection": "Propagation through the learner",
+      "ordinal": 1,
+      "kind": "equation"
+    },
+    "eq:sensitivity": {
+      "section": "sec:rows",
+      "subsection": "Propagation through the learner",
+      "parent": "thm:transfer",
+      "ordinal": 2,
+      "kind": "equation"
+    },
+    "eq:transport": {
+      "section": "sec:rows",
+      "subsection": "Propagation through the learner",
+      "parent": "thm:transfer",
+      "ordinal": 3,
+      "kind": "align",
+      "row": 1
+    },
+    "eq:allprices": {
+      "section": "sec:rows",
+      "subsection": "Propagation through the learner",
+      "parent": "thm:transfer",
+      "ordinal": 3,
+      "kind": "align",
+      "row": 2
+    },
+    "eq:widthtransfer": {
+      "section": "sec:rows",
+      "subsection": "Propagation through the learner",
+      "ordinal": 4,
+      "kind": "equation"
+    },
+    "eq:recorded-bound": {
+      "section": "sec:rows",
+      "subsection": "What could produce the observed concentration?",
+      "ordinal": 1,
+      "kind": "equation"
+    },
+    "eq:recorded-energy": {
+      "section": "sec:rows",
+      "subsection": "What could produce the observed concentration?",
+      "ordinal": 2,
+      "kind": "equation"
+    },
+    "eq:rowloss": {
+      "section": "sec:rows",
+      "subsection": "One row map for all contexts",
+      "parent": "thm:common",
+      "ordinal": 1,
+      "kind": "equation"
+    },
+    "eq:familyrank": {
+      "section": "sec:rows",
+      "subsection": "One row map for all contexts",
+      "parent": "thm:common",
+      "ordinal": 2,
+      "kind": "equation"
+    },
+    "eq:selector": {
+      "section": "sec:rows",
+      "subsection": "One row map for all contexts",
+      "parent": "cor:selector",
+      "ordinal": 3,
+      "kind": "equation"
+    },
+    "eq:contextloss": {
+      "section": "sec:rows",
+      "subsection": "One row map for all contexts",
+      "ordinal": 4,
+      "kind": "equation"
+    },
+    "eq:cost": {
+      "section": "sec:arith",
+      "subsection": "The coefficient tensor of the metric learner's input",
+      "parent": "prop:cross",
+      "ordinal": 3,
+      "kind": "equation"
+    },
+    "eq:polarbound": {
+      "section": "sec:arith",
+      "subsection": "A bound for the symmetric polarization",
+      "parent": "thm:polar",
+      "ordinal": 2,
+      "kind": "equation"
+    },
+    "eq:wiremin": {
+      "section": "sec:arith",
+      "subsection": "Which sites read the shared index?",
+      "parent": "cor:wire",
+      "ordinal": 1,
+      "kind": "equation"
+    },
+    "eq:polarcorrelation": {
+      "section": "sec:arith",
+      "subsection": "What the correlation inequality gives",
+      "ordinal": 1,
+      "kind": "equation"
+    },
+    "eq:invariantwidth": {
+      "section": "sec:discussion",
+      "subsection": "Estimation and uncertainty",
+      "ordinal": 1,
+      "kind": "equation"
+    },
+    "sec:discussion": {
+      "kind": "section",
+      "title": "Discussion"
+    },
+    "sec:corner-proof": {
+      "kind": "section",
+      "title": "Finite certificates for the auxiliary wire"
+    },
+    "eq:blowup": {
+      "section": "sec:corner-proof",
+      "ordinal": 2,
+      "kind": "equation"
+    },
+    "eq:integral-compose": {
+      "section": "sec:integer",
+      "ordinal": 1,
+      "kind": "equation"
+    },
+    "eq:selected-head": {
+      "section": "sec:inference",
+      "subsection": "An exact test on allowed scores",
+      "ordinal": 3,
+      "kind": "equation"
+    },
+    "eq:response": {
+      "section": "sec:response",
+      "subsection": "An intervention on earlier queries",
+      "parent": "thm:response",
+      "ordinal": 1,
+      "kind": "equation"
+    },
+    "sec:pilot": {
+      "kind": "section",
+      "title": "Response and substitution in five PLDR-LLMs"
+    },
+    "eq:output-loss": {
+      "section": "sec:pilot",
+      "subsection": "How much transfers in one input direction?",
+      "ordinal": 1,
+      "kind": "equation"
+    },
+    "eq:operator-bound": {
+      "section": "sec:discussion",
+      "subsection": "Estimation and uncertainty",
+      "ordinal": 2,
+      "kind": "equation"
+    },
+    "eq:edge-gap": {
+      "section": "sec:appendix",
+      "ordinal": 1,
+      "kind": "equation"
+    },
+    "sec:numerics": {
+      "kind": "section",
+      "title": "Reproducibility of the numerical examples"
+    },
+    "sec:finite-examples": {
+      "section": "sec:numerics",
+      "subsection": "Finite restrictions and synthetic controls",
+      "kind": "subsection"
+    },
+    "sec:synthetic-states": {
+      "section": "sec:numerics",
+      "subsection": "Synthetic states and score errors",
+      "kind": "subsection"
+    },
+    "sec:diagnostics": {
+      "section": "sec:numerics",
+      "subsection": "Numerical controls for prediction",
+      "kind": "subsection"
+    },
+    "eq:fixed-map": {
+      "section": "sec:pilot",
+      "subsection": "How much transfers in one input direction?",
+      "ordinal": 2,
+      "kind": "equation"
+    },
+    "sec:output-checks": {
+      "section": "sec:numerics",
+      "subsection": "Output vectors in a common basis",
+      "kind": "subsection"
+    },
+    "eq:integer-direction": {
+      "section": "sec:numerics",
+      "subsection": "Output vectors in a common basis",
+      "ordinal": 2,
+      "kind": "equation"
+    },
+    "eq:score-square": {
+      "section": "sec:numerics",
+      "subsection": "Scale and units of the sensitivity controls",
+      "ordinal": 1,
+      "kind": "equation"
+    },
+    "eq:stochastic-gap": {
+      "section": "sec:appendix",
+      "ordinal": 2,
+      "kind": "equation"
+    },
+    "sec:compression": {
+      "section": "sec:response",
+      "subsection": "Sensitivity and output compression",
+      "kind": "subsection"
+    },
+    "sec:scaled-control": {
+      "section": "sec:numerics",
+      "subsection": "Scale and units of the sensitivity controls",
+      "kind": "subsection"
+    },
+    "sec:penalty-only": {
+      "section": "sec:numerics",
+      "subsection": "Penalty selection and width on refitting",
+      "kind": "subsection"
+    },
+    "eq:paired-risk": {
+      "section": "sec:numerics",
+      "subsection": "Penalty selection and width on refitting",
+      "ordinal": 1,
+      "kind": "equation"
+    },
+    "eq:unscaled-ridge": {
+      "section": "sec:numerics",
+      "subsection": "Penalty selection and width on refitting",
+      "ordinal": 2,
+      "kind": "equation"
+    },
+    "eq:survival": {
+      "section": "sec:numerics",
+      "subsection": "Penalty selection and width on refitting",
+      "ordinal": 3,
+      "kind": "equation"
+    },
+    "eq:bezout": {
+      "section": "sec:integer",
+      "ordinal": 2,
+      "kind": "equation"
+    },
+    "eq:odd-count": {
+      "section": "sec:response",
+      "subsection": "A panel with an injective differential",
+      "ordinal": 1,
+      "kind": "equation"
+    },
+    "eq:window-kernel": {
+      "section": "sec:response",
+      "subsection": "A panel with an injective differential",
+      "ordinal": 2,
+      "kind": "equation"
+    },
+    "eq:support-split": {
+      "section": "sec:response",
+      "subsection": "Sensitivity and output compression",
+      "ordinal": 4,
+      "kind": "equation"
+    },
+    "eq:bridge-saving": {
+      "section": "sec:appendix",
+      "ordinal": 3,
+      "kind": "equation"
+    },
+    "eq:bridge-pair": {
+      "section": "sec:appendix",
+      "ordinal": 4,
+      "kind": "equation"
+    },
+    "eq:block-description": {
+      "section": "sec:appendix",
+      "ordinal": 5,
+      "kind": "equation"
+    },
+    "eq:prefix-gain": {
+      "section": "sec:pilot",
+      "subsection": "How much transfers in one input direction?",
+      "ordinal": 3,
+      "kind": "equation"
+    },
+    "eq:scale-gaps": {
+      "section": "sec:numerics",
+      "subsection": "Output vectors in a common basis",
+      "ordinal": 6,
+      "kind": "equation"
+    },
+    "eq:entry-score": {
+      "section": "sec:numerics",
+      "subsection": "Output vectors in a common basis",
+      "ordinal": 7,
+      "kind": "equation"
+    },
+    "eq:calibration-mass": {
+      "section": "sec:discussion",
+      "subsection": "Sampling and outcomes",
+      "ordinal": 1,
+      "kind": "equation"
+    },
+    "eq:fit-distance": {
+      "section": "sec:numerics",
+      "subsection": "Output vectors in a common basis",
+      "ordinal": 3,
+      "kind": "equation"
+    },
+    "eq:scaled-gain": {
+      "section": "sec:pilot",
+      "subsection": "A prospective test of training effects",
+      "ordinal": 1,
+      "kind": "equation"
+    },
+    "eq:causal-prefix": {
+      "section": "sec:appendix",
+      "ordinal": 6,
+      "kind": "equation"
+    },
+    "eq:causal-moment": {
+      "section": "sec:appendix",
+      "ordinal": 7,
+      "kind": "equation"
+    },
+    "eq:causal-increment": {
+      "section": "sec:appendix",
+      "ordinal": 8,
+      "kind": "equation"
+    },
+    "eq:probe-rank": {
+      "section": "sec:response",
+      "subsection": "Sensitivity and output compression",
+      "ordinal": 1,
+      "kind": "equation"
+    },
+    "eq:centered-core": {
+      "section": "sec:numerics",
+      "subsection": "Output vectors in a common basis",
+      "ordinal": 4,
+      "kind": "equation"
+    },
+    "eq:retention-error": {
+      "section": "sec:numerics",
+      "subsection": "Output vectors in a common basis",
+      "ordinal": 5,
+      "kind": "equation"
+    },
+    "eq:gain-sign": {
+      "section": "sec:numerics",
+      "subsection": "Output vectors in a common basis",
+      "ordinal": 8,
+      "kind": "equation"
+    },
+    "sec:pilot-transfer": {
+      "section": "sec:pilot",
+      "subsection": "How much transfers in one input direction?",
+      "kind": "subsection"
+    },
+    "fig:response-path": {
+      "section": "sec:intro",
+      "subsection": "A response that recovers the coefficient problem",
+      "kind": "figure"
+    }
+  },
+  "rows": [
+    {
+      "label": "eq:anchor",
+      "reference": "\\eqref{eq:anchor}, \\eqref{eq:right}",
+      "modules": {
+        "PLDRGeometry.Gram": [
+          "PLDR.gram_dist",
+          "PLDR.anchor"
+        ],
+        "PLDRGeometry.Rows": [
+          "PLDR.right_center"
+        ]
+      },
+      "scope": "Feature distances, anchored reconstruction and centering within each row."
+    },
+    {
+      "label": "thm:fiber",
+      "reference": "Thm.~\\ref{thm:fiber}",
+      "modules": {
+        "PLDRGeometry.Gram": [
+          "PLDR.radial_center_sum",
+          "PLDR.recover_coordinate",
+          "PLDR.gram_fiber_one_zero",
+          "PLDR.gram_fiber",
+          "PLDR.shared_map"
+        ],
+        "PLDRGeometry.Examples": [
+          "PLDR.two_zero_gains"
+        ]
+      },
+      "scope": "Positive offset and at most one zero gain. Includes the all-nonzero case, a shared function and failure for two missing gains."
+    },
+    {
+      "label": "ex:translation",
+      "reference": "Ex.~\\ref{ex:translation}",
+      "modules": {
+        "PLDRGeometry.Examples": [
+          "PLDR.translation",
+          "PLDR.appended_row"
+        ]
+      },
+      "scope": "Two translated inputs and invariance under a constant appended row."
+    },
+    {
+      "label": "cor:short",
+      "reference": "Cor.~\\ref{cor:short}",
+      "modules": {
+        "PLDRGeometry.FixedLength": [
+          "PLDR.fixed_length"
+        ]
+      },
+      "scope": "Both directions at fixed length. The completion formula is proved in the text."
+    },
+    {
+      "label": "eq:gainfloor",
+      "reference": "\\eqref{eq:gainfloor}",
+      "modules": {
+        "PLDRGeometry.Gram": [
+          "PLDR.centered_gain_lower",
+          "PLDR.centered_gain_pair"
+        ]
+      },
+      "scope": "Gain lower bound and a centered contrast for the upper bound. The full estimate in \\eqref{eq:stability} is proved in the text."
+    },
+    {
+      "label": "thm:response",
+      "reference": "Thm.~\\ref{thm:response}\\par\\eqref{eq:response}",
+      "modules": {
+        "PLDRGeometry.Response": [
+          "PLDR.Response.gram_panel",
+          "PLDR.Response.gram_cross",
+          "PLDR.Response.response_retraction",
+          "PLDR.Response.panel_rank"
+        ]
+      },
+      "scope": "Gram and cross term identities, retraction given a left inverse and a rank bound given a factorization. No differentiation."
+    },
+    {
+      "label": "eq:response",
+      "reference": "\\eqref{eq:response}",
+      "modules": {
+        "PLDRGeometry.Response": [
+          "PLDR.Response.mixed_quadratic"
+        ]
+      },
+      "scope": "Iterated derivative along a quadratic path given local differentiability and continuity of the differential at the base point."
+    },
+    {
+      "label": "thm:witness",
+      "reference": "Thm.~\\ref{thm:witness}",
+      "modules": {
+        "PLDRGeometry.Response": [
+          "PLDR.Response.row_visibility"
+        ]
+      },
+      "scope": "Vanishing centered rows force zero on the symmetric quotient. No decoder construction or analytic argument."
+    },
+    {
+      "label": "thm:witness",
+      "reference": "Thm.~\\ref{thm:witness}",
+      "modules": {
+        "PLDRGeometry.Panel": [
+          "PLDR.Panel.call_bound",
+          "PLDR.Panel.embedding_room",
+          "PLDR.Panel.selected_zero",
+          "PLDR.Panel.common_means",
+          "PLDR.Panel.cyclic_kernel",
+          "PLDR.Panel.patterned_kernel"
+        ]
+      },
+      "scope": "Call inequality, embedding dimension and cyclic Vandermonde kernel. The analytic realization is separate."
+    },
+    {
+      "label": "eq:odd-count",
+      "reference": "\\eqref{eq:odd-count}",
+      "modules": {
+        "PLDRGeometry.Panel": [
+          "PLDR.OddPanel.call_bound",
+          "PLDR.OddPanel.patterned_kernel"
+        ]
+      },
+      "scope": "Odd-width call inequality and cyclic kernel. Positional maps and analyticity are separate."
+    },
+    {
+      "label": "eq:window-kernel",
+      "reference": "\\eqref{eq:window-kernel}",
+      "modules": {
+        "PLDRGeometry.Panel": [
+          "PLDR.Panel.selected_kernel",
+          "PLDR.Panel.window_kernel"
+        ]
+      },
+      "scope": "Kernel from vanishing entries or injective windows and zero moments. The signed window estimates are separate."
+    },
+    {
+      "label": "thm:reuse",
+      "reference": "Thm.~\\ref{thm:reuse}",
+      "modules": {
+        "PLDRGeometry.Panel": [
+          "PLDR.Panel.anchored_means"
+        ]
+      },
+      "scope": "Common row means given a shared column and entries drawn from the means. The decoder construction is separate."
+    },
+    {
+      "label": "thm:bottleneck",
+      "reference": "Thm.~\\ref{thm:bottleneck}",
+      "modules": {
+        "PLDRGeometry.Response": [
+          "PLDR.Response.response_covariance"
+        ]
+      },
+      "scope": "Matrix covariance given the scaled row identity. No spectral optimization or coding limit."
+    },
+    {
+      "label": "eq:probe-rank",
+      "reference": "\\eqref{eq:probe-rank}",
+      "modules": {
+        "PLDRGeometry.CommonRows": [
+          "PLDR.CommonRows.repeated_rank"
+        ]
+      },
+      "scope": "Rank of a repeated diagonal block over the reals. The price argument is separate."
+    },
+    {
+      "label": "prop:width",
+      "reference": "Prop.~\\ref{prop:width}",
+      "modules": {
+        "PLDRGeometry.Rows": [
+          "PLDR.pair_energy"
+        ],
+        "PLDRGeometry.Width": [
+          "PLDR.width_bounds",
+          "PLDR.collapse_iff"
+        ]
+      },
+      "scope": "Pair identity, bounds under the stated projection hypotheses and fixed-\\(d\\) limit."
+    },
+    {
+      "label": "eq:rows",
+      "reference": "\\eqref{eq:rows}\\par\\eqref{eq:recorded-energy}",
+      "modules": {
+        "PLDRGeometry.RecordedPairs": [
+          "PLDR.recorded_energy"
+        ]
+      },
+      "scope": "Energy bound with the contribution of coincident inputs. No row map assumed."
+    },
+    {
+      "label": "eq:gram-energy",
+      "reference": "\\eqref{eq:gram-energy}",
+      "modules": {
+        "PLDRGeometry.Rows": [
+          "PLDR.gram_energy"
+        ],
+        "PLDRGeometry.Identities": [
+          "PLDR.centered_fourth"
+        ]
+      },
+      "scope": "Double centering and fourth powers of the singular values."
+    },
+    {
+      "label": "thm:transfer",
+      "reference": "Thm.~\\ref{thm:transfer}\\par\\eqref{eq:sensitivity}",
+      "modules": {
+        "PLDRGeometry.Transfer": [
+          "PLDR.radial_difference",
+          "PLDR.radial_weighted",
+          "PLDR.radial_bound",
+          "PLDR.weighted_sensitivity",
+          "PLDR.sensitivity"
+        ]
+      },
+      "scope": "Finite difference identity and both energy bounds, assuming the pairwise estimate for the row map."
+    },
+    {
+      "label": "thm:transfer",
+      "reference": "Thm.~\\ref{thm:transfer}\\par\\eqref{eq:transport}--\\eqref{eq:allprices}",
+      "modules": {
+        "PLDRGeometry.Transfer": [
+          "PLDR.transport",
+          "PLDR.price_energy"
+        ]
+      },
+      "scope": "Centered transport for a fixed nonzero tensor under the placement law."
+    },
+    {
+      "label": "eq:recorded-bound",
+      "reference": "\\eqref{eq:recorded-bound}",
+      "modules": {
+        "PLDRGeometry.RecordedPairs": [
+          "PLDR.secantSq_nonneg",
+          "PLDR.distinct_pair_bound",
+          "PLDR.recorded_bound_iff",
+          "PLDR.consistent_bound"
+        ]
+      },
+      "scope": "Largest squared secant, zero-distance criterion and specialization to consistent records."
+    },
+    {
+      "label": "eq:recorded-bound",
+      "reference": "\\eqref{eq:recorded-bound}\\par Examples",
+      "modules": {
+        "PLDRGeometry.Examples": [
+          "PLDR.recorded_conflict",
+          "PLDR.recorded_scale64"
+        ]
+      },
+      "scope": "Three-row conflict and exact squared lengths for the 64-coordinate test. No floating-point assumptions."
+    },
+    {
+      "label": "thm:common",
+      "reference": "Thm.~\\ref{thm:common}\\par\\eqref{eq:rowloss}",
+      "modules": {
+        "PLDRGeometry.CommonRows": [
+          "PLDR.CommonRows.retract",
+          "PLDR.CommonRows.fixed_iff",
+          "PLDR.CommonRows.energy_iff",
+          "PLDR.CommonRows.projection_loss",
+          "PLDR.CommonRows.best_rows"
+        ]
+      },
+      "scope": "The same row maps work at each context. Zero row energy, exact recovery and the unique best fit."
+    },
+    {
+      "label": "thm:common",
+      "reference": "Thm.~\\ref{thm:common}\\par\\eqref{eq:familyrank}",
+      "modules": {
+        "PLDRGeometry.CommonRows": [
+          "PLDR.CommonRows.expanded_rank",
+          "PLDR.CommonRows.family_rank",
+          "PLDR.CommonRows.matrix_rank_pow",
+          "PLDR.CommonRows.power_rank",
+          "PLDR.CommonRows.rank_limit"
+        ]
+      },
+      "scope": "Real tensor rank after row collapse, rank at every power and the limit of the roots."
+    },
+    {
+      "label": "thm:common",
+      "reference": "Thm.~\\ref{thm:common}\\par\\eqref{eq:contextloss}",
+      "modules": {
+        "PLDRGeometry.CommonRows": [
+          "PLDR.CommonRows.constant_loss",
+          "PLDR.CommonRows.constant_iff",
+          "PLDR.CommonRows.gain_rank"
+        ]
+      },
+      "scope": "Loss for a fixed row and its zero test. Rank bound after centering with fixed gains and shift."
+    },
+    {
+      "label": "cor:selector",
+      "reference": "Cor.~\\ref{cor:selector}\\par\\eqref{eq:selector}",
+      "modules": {
+        "PLDRGeometry.CommonRows": [
+          "PLDR.CommonRows.select_iff",
+          "PLDR.CommonRows.sum_selected",
+          "PLDR.CommonRows.one_index"
+        ]
+      },
+      "scope": "Any fixed index works at collapse. For general arrays one index gives at most twice the best total squared error."
+    },
+    {
+      "label": "cor:selector",
+      "reference": "Cor.~\\ref{cor:selector}\\par Weights",
+      "modules": {
+        "PLDRGeometry.CommonRows": [
+          "PLDR.CommonRows.weighted_one_index"
+        ]
+      },
+      "scope": "One index for the weighted sum. The averaging argument works for arbitrary real weights."
+    },
+    {
+      "label": "prop:cross",
+      "reference": "Prop.~\\ref{prop:cross}\\par\\eqref{eq:cost}",
+      "modules": {
+        "PLDRGeometry.Wires": [
+          "PLDR.Wires.gram_price"
+        ],
+        "PLDRGeometry.Center": [
+          "PLDR.Wires.frame_projection"
+        ],
+        "PLDRGeometry.Bridge": [
+          "PLDR.Wires.centered_price",
+          "PLDR.Wires.contract",
+          "PLDR.Wires.polar_gram"
+        ]
+      },
+      "scope": "Frame, retraction, calibrated product and contraction with actual inputs."
+    },
+    {
+      "label": "prop:tight",
+      "reference": "Prop.~\\ref{prop:tight}",
+      "modules": {
+        "PLDRGeometry.Consequences": [
+          "PLDR.Consequences.entropy_balance"
+        ]
+      },
+      "scope": "Scalar balance after adding wires. The diagonal extraction uses the tight support theorem."
+    },
+    {
+      "label": "lem:price-cut",
+      "reference": "Lemma~\\ref{lem:price-cut}",
+      "modules": {
+        "PLDRGeometry.Consequences": [
+          "PLDR.Consequences.pivot_price"
+        ]
+      },
+      "scope": "Limit of a supplied price bound given the pivot inequalities. No slice construction."
+    },
+    {
+      "label": "sec:compression",
+      "reference": "\\S\\ref{sec:compression}",
+      "modules": {
+        "PLDRGeometry.Consequences": [
+          "PLDR.Consequences.rank_lt_two_bits"
+        ]
+      },
+      "scope": "Rank at most three given the cut bound and price below two. No projections."
+    },
+    {
+      "label": "eq:support-split",
+      "reference": "\\eqref{eq:support-split}",
+      "modules": {
+        "PLDRGeometry.Consequences": [
+          "PLDR.Consequences.support_split"
+        ]
+      },
+      "scope": "Scalar estimate given the two form bounds and the squared norm sum. No spectral or subdivision argument."
+    },
+    {
+      "label": "thm:polar",
+      "reference": "Thm.~\\ref{thm:polar}\\par\\eqref{eq:polarbound}",
+      "modules": {
+        "PLDRGeometry.Output": [
+          "PLDR.Wires.output_action",
+          "PLDR.Wires.output_upper"
+        ]
+      },
+      "scope": "Upper bound under product calibration and output monotonicity for a nonzero polarization."
+    },
+    {
+      "label": "thm:polar",
+      "reference": "Thm.~\\ref{thm:polar}\\par Balance",
+      "modules": {
+        "PLDRGeometry.Balance": [
+          "PLDR.Wires.symmetric_balance",
+          "PLDR.Wires.centered_balance",
+          "PLDR.Wires.balanced_product"
+        ]
+      },
+      "scope": "Partial traces given the diagonal blocks in an adapted basis. Density multiplies on regrouping."
+    },
+    {
+      "label": "thm:polar",
+      "reference": "Thm.~\\ref{thm:polar}\\par Projectors",
+      "modules": {
+        "PLDRGeometry.SliceProjectors": [
+          "PLDR.Wires.polar_projector",
+          "PLDR.Wires.centered_projector"
+        ]
+      },
+      "scope": "Both slice arrays give balanced symmetric projectors with the stated factorization, including the centered change of basis."
+    },
+    {
+      "label": "thm:polar",
+      "reference": "Thm.~\\ref{thm:polar}\\par Average",
+      "modules": {
+        "PLDRGeometry.Balance": [
+          "PLDR.Wires.sign_sum",
+          "PLDR.Wires.permutation_sum",
+          "PLDR.Wires.signed_average",
+          "PLDR.Wires.translated_projector"
+        ]
+      },
+      "scope": "First-input average for a balanced matrix and preservation of the projector identities."
+    },
+    {
+      "label": "thm:polar",
+      "reference": "Thm.~\\ref{thm:polar}\\par Spanning",
+      "modules": {
+        "PLDRGeometry.WireRate": [
+          "PLDR.Wires.greedy",
+          "PLDR.Wires.cover_stop"
+        ],
+        "PLDRGeometry.Coverage": [
+          "PLDR.Wires.trace_gain",
+          "PLDR.Wires.coverage"
+        ]
+      },
+      "scope": "Partial check. Coverage at the stated ceiling given balance, projection identities and integer traces."
+    },
+    {
+      "label": "thm:polar",
+      "reference": "Thm.~\\ref{thm:polar}\\par Full span",
+      "modules": {
+        "PLDRGeometry.BalancedRecovery": [
+          "PLDR.Wires.full_span"
+        ]
+      },
+      "scope": "Given a balanced symmetric idempotent and positive density at most one, constructs the uncovered projections and proves spanning at the stated ceiling."
+    },
+    {
+      "label": "thm:polar",
+      "reference": "Thm.~\\ref{thm:polar}\\par Tokens",
+      "modules": {
+        "PLDRGeometry.TokenWire": [
+          "PLDR.Wires.token_action",
+          "PLDR.Wires.FeatureRecovery.with_tokens"
+        ]
+      },
+      "scope": "Local feature maps preserve the common input factor. Its identity case restores the token wire."
+    },
+    {
+      "label": "thm:polar",
+      "reference": "Thm.~\\ref{thm:polar}",
+      "modules": {
+        "PLDRGeometry.Consequences": [
+          "PLDR.Consequences.strict_rank_gap"
+        ]
+      },
+      "scope": "Strict scalar comparison for the two slice counts. No entropy theorem."
+    },
+    {
+      "label": "cor:wire",
+      "reference": "Cor.~\\ref{cor:wire}\\par One copy",
+      "modules": {
+        "PLDRGeometry.OneCopy": [
+          "PLDR.Wires.OneCopy.one_fails",
+          "PLDR.Wires.OneCopy.two_exist"
+        ]
+      },
+      "scope": "One selector value fails and two suffice for the feature block with a common second identity. No span hypothesis."
+    },
+    {
+      "label": "cor:wire",
+      "reference": "Cor.~\\ref{cor:wire}\\par Products",
+      "modules": {
+        "PLDRGeometry.FiniteSelector": [
+          "PLDR.Wires.FiniteSelector.pair_translates",
+          "PLDR.Wires.FiniteSelector.pair_recovers",
+          "PLDR.Wires.FiniteSelector.two_copies"
+        ]
+      },
+      "scope": "Regrouped feature recoveries share a pair of selectors on one edge. Two copies use four values with a common second map."
+    },
+    {
+      "label": "cor:wire",
+      "reference": "Cor.~\\ref{cor:wire}\\par Width 64",
+      "modules": {
+        "PLDRGeometry.FiniteSelector": [
+          "PLDR.Wires.FiniteSelector.width64"
+        ]
+      },
+      "scope": "Integer conclusion for \\(1\\le N\\le4\\) given \\(64^{2N}\\le mr^N\\), \\(m\\le2^N\\) and \\(r=2080\\) or \\(2079\\)."
+    },
+    {
+      "label": "cor:wire",
+      "reference": "Cor.~\\ref{cor:wire}\\par Pivot",
+      "modules": {
+        "PLDRGeometry.FiniteSelector": [
+          "PLDR.Wires.FiniteSelector.pivot_mass64",
+          "PLDR.Wires.FiniteSelector.width64_spread",
+          "PLDR.Wires.FiniteSelector.width64_endpoints",
+          "PLDR.Wires.FiniteSelector.width64_choice"
+        ]
+      },
+      "scope": "Scalar mass step and exact spread and rank comparisons at width 64. The minima for five and six copies assume the cut and pivot bound."
+    },
+    {
+      "label": "cor:wire",
+      "reference": "Cor.~\\ref{cor:wire}\\par\\eqref{eq:wiremin}",
+      "modules": {
+        "PLDRGeometry.OneWire": [
+          "PLDR.Wires.full_slices",
+          "PLDR.Wires.uses_one_wire",
+          "PLDR.Wires.recover_product",
+          "PLDR.Wires.cut_bound"
+        ],
+        "PLDRGeometry.WireRate": [
+          "PLDR.Wires.wire_rate"
+        ]
+      },
+      "scope": "Partial check. One wire with a common second map, recovery given span, cut after compression and limit given size bounds."
+    },
+    {
+      "label": "cor:wire",
+      "reference": "Cor.~\\ref{cor:wire}\\par Recovery",
+      "modules": {
+        "PLDRGeometry.BalancedRecovery": [
+          "PLDR.Wires.balanced_recovery"
+        ]
+      },
+      "scope": "Given that projector and its factorization through the transformed slices, constructs a local recovery with a common second map."
+    },
+    {
+      "label": "cor:wire",
+      "reference": "Cor.~\\ref{cor:wire}\\par Powers",
+      "modules": {
+        "PLDRGeometry.SliceProjectors": [
+          "PLDR.Wires.regroup_projectors",
+          "PLDR.Wires.Slices.power_projector"
+        ]
+      },
+      "scope": "Regrouping and finite powers preserve the factorization and multiply the densities."
+    },
+    {
+      "label": "cor:wire",
+      "reference": "Cor.~\\ref{cor:wire}\\par Slices",
+      "modules": {
+        "PLDRGeometry.SliceProjectors": [
+          "PLDR.Wires.polar_two_copies",
+          "PLDR.Wires.polar_recovery"
+        ]
+      },
+      "scope": "For either polarization at \\(3\\le d\\), two copies and arbitrary powers admit feature recovery at the covering bound with a common second map."
+    },
+    {
+      "label": "cor:wire",
+      "reference": "Cor.~\\ref{cor:wire}\\par Tokens",
+      "modules": {
+        "PLDRGeometry.TokenWire": [
+          "PLDR.Wires.polar_token_recovery"
+        ]
+      },
+      "scope": "Both polarizations at all powers with the token wire and a common second action at the covering bound."
+    },
+    {
+      "label": "cor:wire",
+      "reference": "Cor.~\\ref{cor:wire}\\par Cut and tokens",
+      "modules": {
+        "PLDRGeometry.TokenWire": [
+          "PLDR.Wires.full_token64",
+          "PLDR.Wires.centered_token64",
+          "PLDR.Wires.cut_with_tokens"
+        ]
+      },
+      "scope": "Covering construction at width 64 for both ranks. The cut uses a nonempty token type and compressed outputs."
+    },
+    {
+      "label": "cor:wire",
+      "reference": "Cor.~\\ref{cor:wire}\\par Output rank",
+      "modules": {
+        "PLDRGeometry.TokenWire": [
+          "PLDR.Wires.raw_cut_with_tokens"
+        ]
+      },
+      "scope": "Cut by the actual rank of uncompressed slices, with a nonempty token type. The text computes the two ranks."
+    },
+    {
+      "label": "cor:wire",
+      "reference": "Cor.~\\ref{cor:wire}\\par Pairs",
+      "modules": {
+        "PLDRGeometry.FiniteSelector": [
+          "PLDR.Wires.FiniteSelector.certificate_endpoints",
+          "PLDR.Wires.FiniteSelector.extra_ceilings",
+          "PLDR.Wires.FiniteSelector.width64_extension"
+        ]
+      },
+      "scope": "Two-coordinate test. Rational endpoints and ceilings. The conclusions assume the cut and the upper bound with constant 1249/1250."
+    },
+    {
+      "label": "cor:wire",
+      "reference": "Cor.~\\ref{cor:wire}\\par Four slots",
+      "modules": {
+        "PLDRGeometry.FiniteSelector": [
+          "PLDR.Wires.FiniteSelector.ordinary_endpoints",
+          "PLDR.Wires.FiniteSelector.ordinary_cut",
+          "PLDR.Wires.FiniteSelector.ordinary_ten"
+        ]
+      },
+      "scope": "Four-coordinate test. Given integral bounds, check the endpoints. The ordinary minimum 877 assumes the cut and the stronger ceiling."
+    },
+    {
+      "label": "cor:wire",
+      "reference": "Cor.~\\ref{cor:wire}",
+      "modules": {
+        "PLDRGeometry.Consequences": [
+          "PLDR.Consequences.ceiling_of_cut",
+          "PLDR.Consequences.rounded_rate"
+        ]
+      },
+      "scope": "Ceiling from a cut and attainability, and the limiting rate from supplied bounds."
+    },
+    {
+      "label": "eq:polarcorrelation",
+      "reference": "\\eqref{eq:polarcorrelation}\\par Correlation",
+      "modules": {
+        "PLDRGeometry.Output": [
+          "PLDR.Wires.recover_centered",
+          "PLDR.Wires.full_overlap",
+          "PLDR.Wires.centered_overlap",
+          "PLDR.Wires.identity_interval",
+          "PLDR.Wires.centered_interval"
+        ]
+      },
+      "scope": "Overlap and the separate intervals for \\(\\PS_\\R\\) under the correlation hypothesis."
+    },
+    {
+      "label": "sec:inference",
+      "reference": "\\S\\ref{sec:inference}",
+      "modules": {
+        "PLDRGeometry.Rank": [
+          "PLDR.rank_jump"
+        ],
+        "PLDRGeometry.Examples": [
+          "PLDR.readout_defect",
+          "PLDR.cache_pairs"
+        ]
+      },
+      "scope": "Rank example, readout defect and weighted cache identity. The softmax arguments are in the manuscript only."
+    },
+    {
+      "label": "eq:selected-head",
+      "reference": "\\eqref{eq:selected-head}\\par Selection",
+      "modules": {
+        "PLDRGeometry.CommonRows": [
+          "PLDR.CommonRows.selected_head"
+        ]
+      },
+      "scope": "One index for all contexts given the local squared loss estimate and nonnegative weights."
+    },
+    {
+      "label": "sec:pilot",
+      "reference": "\\S\\ref{sec:pilot}.2",
+      "modules": {
+        "PLDRGeometry.Panel": [
+          "PLDR.Panel.right_gram"
+        ]
+      },
+      "scope": "Column Gram after removing a factor with orthonormal columns. Exact arithmetic only."
+    },
+    {
+      "label": "sec:pilot-transfer",
+      "reference": "\\S\\ref{sec:pilot-transfer}",
+      "modules": {
+        "PLDRGeometry.OutputFit": [
+          "PLDR.OutputFit.retention_boundary"
+        ]
+      },
+      "scope": "Undefined fraction for a zero map. For a nonzero map the fraction vanishes exactly on its kernel."
+    },
+    {
+      "label": "eq:output-loss",
+      "reference": "\\eqref{eq:output-loss}\\par\\eqref{eq:prefix-gain}",
+      "modules": {
+        "PLDRGeometry.OutputFit": [
+          "PLDR.OutputFit.residual",
+          "PLDR.OutputFit.constant_output",
+          "PLDR.OutputFit.pooled_loss"
+        ]
+      },
+      "scope": "Unit direction and finite arrays. The residual applies per prediction, the mean to a nonempty panel. No measured gains."
+    },
+    {
+      "label": "eq:scaled-gain",
+      "reference": "\\eqref{eq:prefix-gain}\\par\\eqref{eq:scaled-gain}",
+      "modules": {
+        "PLDRGeometry.OutputFit": [
+          "PLDR.OutputFit.scaled_loss_gain"
+        ]
+      },
+      "scope": "Gain numerator for finite real arrays with one multiplier per call. The choice of scales and the measurements are separate."
+    },
+    {
+      "label": "eq:scale-gaps",
+      "reference": "\\eqref{eq:scale-gaps}",
+      "modules": {
+        "PLDRGeometry.OutputFit": [
+          "PLDR.OutputFit.scale_square",
+          "PLDR.OutputFit.scale_variance",
+          "PLDR.OutputFit.scale_nonneg"
+        ]
+      },
+      "scope": "Square completion, weighted variance and the nonnegative scale bound for positive predicted energies. No measurements."
+    },
+    {
+      "label": "eq:fixed-map",
+      "reference": "\\eqref{eq:fixed-map}\\par \\S\\ref{sec:output-checks}",
+      "modules": {
+        "PLDRGeometry.OutputFit": [
+          "PLDR.OutputFit.fixed_map_loss"
+        ]
+      },
+      "scope": "Coordinatewise sum of squared residuals about a common map on a nonempty panel. Supplied real arrays only."
+    },
+    {
+      "label": "eq:operator-bound",
+      "reference": "\\eqref{eq:operator-bound}",
+      "modules": {
+        "PLDRGeometry.OutputFit": [
+          "PLDR.OutputFit.sensitivity"
+        ]
+      },
+      "scope": "Two continuous linear maps and a positive divisor. No rounding analysis."
+    },
+    {
+      "label": "eq:score-square",
+      "reference": "\\eqref{eq:score-square}\\par Numerators",
+      "modules": {
+        "PLDRGeometry.OutputFit": [
+          "PLDR.OutputFit.score_numerators"
+        ]
+      },
+      "scope": "Nonempty score array. The squared numerator sum equals the centered sum of squares times the squared count."
+    },
+    {
+      "label": "eq:score-square",
+      "reference": "\\eqref{eq:score-square}\\par Pairs",
+      "modules": {
+        "PLDRGeometry.OutputFit": [
+          "PLDR.OutputFit.score_pairs"
+        ]
+      },
+      "scope": "Ordered pair formula with twice the unordered denominator for positive width and a nonempty array. No rounding claim."
+    },
+    {
+      "label": "sec:finite-examples",
+      "reference": "\\S\\ref{sec:finite-examples}\\par \\S\\ref{sec:synthetic-states}",
+      "modules": {
+        "PLDRGeometry.Examples": [
+          "PLDR.diameter_tie_85",
+          "PLDR.ridge_square",
+          "PLDR.balanced_gain"
+        ]
+      },
+      "scope": "Three squared distances, the balanced ridge objective and its gain over the mean. Exact real identities only."
+    },
+    {
+      "label": "sec:scaled-control",
+      "reference": "\\S\\ref{sec:scaled-control}",
+      "modules": {
+        "PLDRGeometry.Response": [
+          "PLDR.Response.anchor_difference"
+        ]
+      },
+      "scope": "Linearity of a weighted correction. No precision guarantee."
+    },
+    {
+      "label": "eq:invariantwidth",
+      "reference": "\\eqref{eq:invariantwidth}\\par \\S\\ref{sec:diagnostics}",
+      "modules": {
+        "PLDRGeometry.Examples": [
+          "PLDR.scaled_segment",
+          "PLDR.shifted_loss"
+        ]
+      },
+      "scope": "Segment Gram at any scale and weighted loss under translation of a free intercept. Real arithmetic only."
+    },
+    {
+      "label": "sec:penalty-only",
+      "reference": "\\S\\ref{sec:penalty-only}",
+      "modules": {
+        "PLDRGeometry.Consequences": [
+          "PLDR.Consequences.tuned_gain"
+        ]
+      },
+      "scope": "Paired risk identity at two penalties. No fitting or assessment procedure."
+    },
+    {
+      "label": "eq:calibration-mass",
+      "reference": "\\eqref{eq:calibration-mass}",
+      "modules": {
+        "PLDRGeometry.OutputFit": [
+          "PLDR.OutputFit.prompt_mass"
+        ]
+      },
+      "scope": "Normalization of retained multiplicities at positive total mass. Eligibility and resampling are separate."
+    },
+    {
+      "label": "eq:paired-risk",
+      "reference": "\\eqref{eq:paired-risk}",
+      "modules": {
+        "PLDRGeometry.OutputFit": [
+          "PLDR.OutputFit.paired_risk"
+        ]
+      },
+      "scope": "Weighted loss difference on common records. Supplied residuals."
+    },
+    {
+      "label": "eq:unscaled-ridge",
+      "reference": "\\eqref{eq:unscaled-ridge}",
+      "modules": {
+        "PLDRGeometry.OutputFit": [
+          "PLDR.OutputFit.unscaled_ridge"
+        ]
+      },
+      "scope": "Slope rescaling and variance penalty for supplied positive scales."
+    },
+    {
+      "label": "eq:survival",
+      "reference": "\\eqref{eq:survival}",
+      "modules": {
+        "PLDRGeometry.OutputFit": [
+          "PLDR.OutputFit.minimizer_survives"
+        ]
+      },
+      "scope": "A minimizer survives strict elimination given sound lower bounds."
+    },
+    {
+      "label": "sec:appendix",
+      "reference": "App.~\\ref{sec:appendix}\\par Masks",
+      "modules": {
+        "PLDRGeometry.Mask": [
+          "PLDR.score_factor",
+          "PLDR.causal_bounds"
+        ]
+      },
+      "scope": "Regrouping and causal rectangles under the mask law."
+    },
+    {
+      "label": "thm:maskprice",
+      "reference": "Thm.~\\ref{thm:maskprice}",
+      "modules": {
+        "PLDRGeometry.Consequences": [
+          "PLDR.Consequences.middle_mask"
+        ]
+      },
+      "scope": "Coincidence of the two objectives in the middle placement. No optimization over laws."
+    },
+    {
+      "label": "thm:maskrate",
+      "reference": "Thm.~\\ref{thm:maskrate}",
+      "modules": {
+        "PLDRGeometry.Consequences": [
+          "PLDR.Consequences.mask_gap",
+          "PLDR.Consequences.component_gap"
+        ]
+      },
+      "scope": "Scalar differences of both rate bounds given the entropy splits. No coding or converse argument."
+    },
+    {
+      "label": "thm:maskrate",
+      "reference": "Thm.~\\ref{thm:maskrate}\\par Support",
+      "modules": {
+        "PLDRGeometry.Consequences": [
+          "PLDR.Consequences.uniform_component_iff"
+        ]
+      },
+      "scope": "On active vertices the uniform edge law factors exactly for complete support. The entropy argument is separate."
+    },
+    {
+      "label": "eq:edge-gap",
+      "reference": "\\eqref{eq:edge-gap}",
+      "modules": {
+        "PLDRGeometry.Consequences": [
+          "PLDR.Consequences.edge_label_gap"
+        ]
+      },
+      "scope": "Scalar gap given the joint entropy split for a deterministic label. No coding argument."
+    },
+    {
+      "label": "eq:stochastic-gap",
+      "reference": "\\eqref{eq:stochastic-gap}",
+      "modules": {
+        "PLDRGeometry.Consequences": [
+          "PLDR.Consequences.stochastic_label_gap"
+        ]
+      },
+      "scope": "Scalar gap with common rate given by joint entropy minus conditional entropy. No coding argument."
+    },
+    {
+      "label": "prop:bridge",
+      "reference": "Prop.~\\ref{prop:bridge}\\par\\eqref{eq:bridge-saving}",
+      "modules": {
+        "PLDRGeometry.Consequences": [
+          "PLDR.Consequences.bridge_incidence",
+          "PLDR.Consequences.bridge_saving"
+        ]
+      },
+      "scope": "Counts by vertex and scalar simplification given the conditional entropies. The optimality proof is separate."
+    },
+    {
+      "label": "eq:bridge-pair",
+      "reference": "\\eqref{eq:bridge-pair}",
+      "modules": {
+        "PLDRGeometry.Consequences": [
+          "PLDR.Consequences.two_edge_ratio"
+        ]
+      },
+      "scope": "Exact rational comparison given the class sizes and degree products. No partition enumeration."
+    },
+    {
+      "label": "eq:block-description",
+      "reference": "\\eqref{eq:block-description}",
+      "modules": {
+        "PLDRGeometry.Consequences": [
+          "PLDR.Consequences.block_lower"
+        ]
+      },
+      "scope": "Weighted sum given the chain rule, entropy inequalities and individual minima. No covering argument."
+    },
+    {
+      "label": "prop:causal",
+      "reference": "Prop.~\\ref{prop:causal}\\par\\eqref{eq:causal-prefix}\\par\\eqref{eq:causal-moment}\\par\\eqref{eq:causal-increment}",
+      "modules": {
+        "PLDRGeometry.Consequences": [
+          "PLDR.Consequences.causal_moment",
+          "PLDR.Consequences.causal_increment",
+          "PLDR.Consequences.causal_telescope"
+        ]
+      },
+      "scope": "Scalar steps given the moment bound and index sum. Summing the supplied increments and testing equality at the last step."
+    },
+    {
+      "label": "prop:rate",
+      "reference": "Prop.~\\ref{prop:rate}\\par Arrays",
+      "modules": {
+        "PLDRGeometry.Dense": [
+          "PLDR.Coding.dense_split",
+          "PLDR.Coding.both_mask",
+          "PLDR.Coding.masked_wire",
+          "PLDR.Coding.both_contracts",
+          "PLDR.Coding.both_overlap"
+        ]
+      },
+      "scope": "Separate token equalities, masked wire and local feature projections preserving overlap and bounding the norm."
+    },
+    {
+      "label": "prop:rate",
+      "reference": "Prop.~\\ref{prop:rate}\\par Rate",
+      "modules": {
+        "PLDRGeometry.Typical": [
+          "PLDR.Coding.Source.tail_limit"
+        ],
+        "PLDRGeometry.Blocks": [
+          "PLDR.Coding.cosine_bound",
+          "PLDR.Coding.rescale_good"
+        ],
+        "PLDRGeometry.Model": [
+          "PLDR.Coding.fixed_penalty",
+          "PLDR.Coding.converse",
+          "PLDR.Coding.achievability"
+        ],
+        "PLDRGeometry.Rate": [
+          "PLDR.Coding.eventual_lower",
+          "PLDR.Coding.dense_rate"
+        ],
+        "PLDRGeometry.Scores": [
+          "PLDR.Coding.score_rate",
+          "PLDR.Coding.score_eventual_lower"
+        ]
+      },
+      "scope": "Concentration, rescaling, the infimum over finite upper limits and the eventual bound for every admissible sequence in singular coordinates under the wire laws."
+    },
+    {
+      "label": "eq:blowup",
+      "reference": "\\eqref{eq:blowup}",
+      "modules": {
+        "PLDRGeometry.OneWire": [
+          "PLDR.Wires.eval_row"
+        ]
+      },
+      "scope": "Row expansion by symmetry and exchange of sums. No assertion of surjectivity."
+    },
+    {
+      "label": "prop:corners",
+      "reference": "Prop.~\\ref{prop:corners}\\par App.~\\ref{sec:corner-proof}",
+      "modules": {
+        "PLDRGeometry.AllWidths": [
+          "PLDR.AllWidths.thresholds",
+          "PLDR.AllWidths.rounding",
+          "PLDR.AllWidths.normalize_count",
+          "PLDR.AllWidths.uniform_contradiction"
+        ]
+      },
+      "scope": "Thresholds, rounding, normalization and contradiction given the scalar bounds. No dimension or probability proof."
+    },
+    {
+      "label": "prop:pivot",
+      "reference": "Prop.~\\ref{prop:pivot}",
+      "modules": {
+        "PLDRGeometry.AllWidths": [
+          "PLDR.AllWidths.rectangular"
+        ]
+      },
+      "scope": "Scalar bound from the corner mass and size assumptions. No matrix existence proof."
+    },
+    {
+      "label": "thm:integral",
+      "reference": "Thm.~\\ref{thm:integral}",
+      "modules": {
+        "PLDRGeometry.Integral": [
+          "PLDR.Integral.row_lift_zero",
+          "PLDR.Integral.lift_symmetrizes",
+          "PLDR.Integral.integer_lift_slice",
+          "PLDR.Integral.rectangular_slack"
+        ]
+      },
+      "scope": "Integer lift and rectangular slack given the size and corner bounds. The shift and sieve are separate."
+    },
+    {
+      "label": "thm:integral",
+      "reference": "Thm.~\\ref{thm:integral}",
+      "modules": {
+        "PLDRGeometry.Integral": [
+          "PLDR.Integral.high_gap",
+          "PLDR.Integral.low_gap",
+          "PLDR.Integral.grid_cuts"
+        ]
+      },
+      "scope": "Two scalar rank estimates under hypotheses and three cutoff comparisons. No incidence count, sieve or finite search."
+    },
+    {
+      "label": "eq:integral-compose",
+      "reference": "\\eqref{eq:integral-compose}",
+      "modules": {
+        "PLDRGeometry.Integral": [
+          "PLDR.Integral.compose_entry"
+        ]
+      },
+      "scope": "Integer entry formula for two stages. Both spanning hypotheses are separate."
+    },
+    {
+      "label": "eq:bezout",
+      "reference": "\\eqref{eq:bezout}",
+      "modules": {
+        "PLDRGeometry.Integral": [
+          "PLDR.Integral.bezout_inverse"
+        ]
+      },
+      "scope": "Integer right inverse given the determinant identity. No computation of minors."
+    },
+    {
+      "label": "thm:distortion",
+      "reference": "Thm.~\\ref{thm:distortion}",
+      "modules": {
+        "PLDRGeometry.Integral": [
+          "PLDR.Integral.two_stage_loss"
+        ]
+      },
+      "scope": "Rounding loss for a split. The arithmetic rank theorem and lattice realization are separate."
+    },
+    {
+      "label": "thm:distortion",
+      "reference": "Thm.~\\ref{thm:distortion}",
+      "modules": {
+        "PLDRGeometry.Consequences": [
+          "PLDR.Consequences.distortion_cap"
+        ]
+      },
+      "scope": "Retained fraction gives the scalar upper bound. No proof of convergence."
+    },
+    {
+      "label": "thm:distortion",
+      "reference": "After\\par Thm.~\\ref{thm:distortion}",
+      "modules": {
+        "PLDRGeometry.Integral": [
+          "PLDR.Integral.width64_split"
+        ]
+      },
+      "scope": "Width 64, ten copies. Both floors, size tests, deficit and rounding for the fixed split. No spanning claim."
+    },
+    {
+      "label": "eq:integer-direction",
+      "reference": "\\eqref{eq:integer-direction}",
+      "modules": {
+        "PLDRGeometry.Consequences": [
+          "PLDR.Consequences.centered_pair"
+        ]
+      },
+      "scope": "Centering identity in two integer coordinates. Rank, gains and the array certificate are separate."
+    },
+    {
+      "label": "eq:fit-distance",
+      "reference": "\\eqref{eq:fit-distance}",
+      "modules": {
+        "PLDRGeometry.OutputFit": [
+          "PLDR.OutputFit.fit_signed_sq",
+          "PLDR.OutputFit.fit_distance_iff"
+        ]
+      },
+      "scope": "Signed squares and the squared test for a positive bracket. Decoding and integer evaluation are separate."
+    },
+    {
+      "label": "eq:centered-core",
+      "reference": "\\eqref{eq:centered-core}",
+      "modules": {
+        "PLDRGeometry.Consequences": [
+          "PLDR.Consequences.centered_symmetric_pair"
+        ]
+      },
+      "scope": "Centering identity for a symmetric two by two integer matrix. No rank or distance test."
+    },
+    {
+      "label": "eq:retention-error",
+      "reference": "\\eqref{eq:retention-error}",
+      "modules": {
+        "PLDRGeometry.OutputFit": [
+          "PLDR.OutputFit.retained_energy_bound"
+        ]
+      },
+      "scope": "Squared norm difference for a contraction given a unit reference and a distance bound."
+    },
+    {
+      "label": "eq:entry-score",
+      "reference": "\\eqref{eq:entry-score}",
+      "modules": {
+        "PLDRGeometry.OutputFit": [
+          "PLDR.OutputFit.entry_score"
+        ]
+      },
+      "scope": "Squared norm sum for a single column correction given its factors. No readout derivative or selection test."
+    },
+    {
+      "label": "eq:gain-sign",
+      "reference": "\\eqref{eq:gain-sign}",
+      "modules": {
+        "PLDRGeometry.OutputFit": [
+          "PLDR.OutputFit.gain_negative_iff",
+          "PLDR.OutputFit.scaled_gain_pos_iff"
+        ]
+      },
+      "scope": "Negative gain at unit scale and positive gain at a positive scale, given positive total and predicted energies."
+    },
+    {
+      "label": "eq:gain-sign",
+      "reference": "After\\par\\eqref{eq:gain-sign}",
+      "modules": {
+        "PLDRGeometry.OutputFit": [
+          "PLDR.OutputFit.all_scaled_gain_pos_iff"
+        ]
+      },
+      "scope": "Common positive scale threshold for positive energies given a minimizing head."
+    },
+    {
+      "label": "eq:gain-sign",
+      "reference": "After\\par\\eqref{eq:gain-sign}",
+      "modules": {
+        "PLDRGeometry.OutputFit": [
+          "PLDR.OutputFit.sqrt_gain_sign"
+        ]
+      },
+      "scope": "Sign including ties for positive scale, energies, inner product and length satisfying the scale relation. No stored data."
+    }
+  ]
+}

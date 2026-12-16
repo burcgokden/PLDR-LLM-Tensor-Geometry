@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Lean and Lake generated files
+.lake/
+.elan/
+*.olean
+*.ilean
+*.trace
+
+# Optional local model and corpus downloads
+/pilot/[1-5]/
+/pilot/*.parquet
+/pilot/*.partial
+/direct_ranks
+/integer_minors
+
+# Keep locally downloaded copies of the article out of the research release.
+/*.pdf

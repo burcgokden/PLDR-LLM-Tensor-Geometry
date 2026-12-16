@@ -1,0 +1,87 @@
+[
+  {
+    "path": "1/model.safetensors",
+    "url": "https://huggingface.co/fromthesky/PLDR-LLM-v51-SOC-110M-1/resolve/7a34e2ca9aa78038683677cfda17fe3a9fe6da8a/model.safetensors",
+    "sha256": "7a1987a214f418831e6981c8cdf873101144820db845694f2f2d1231188a891d"
+  },
+  {
+    "path": "1/config.json",
+    "url": "https://huggingface.co/fromthesky/PLDR-LLM-v51-SOC-110M-1/resolve/7a34e2ca9aa78038683677cfda17fe3a9fe6da8a/config.json",
+    "sha256": "0896185036d5010f41cab56b6cff66479251e6517d12b7d72169138114102284"
+  },
+  {
+    "path": "1/tokenizer.json",
+    "url": "https://huggingface.co/fromthesky/PLDR-LLM-v51-SOC-110M-1/resolve/7a34e2ca9aa78038683677cfda17fe3a9fe6da8a/tokenizer.json",
+    "sha256": "3bf58672c12be6bf8c4e326da46ffde1414bbac376a6e5d3cdb6747436fd09aa"
+  },
+  {
+    "path": "2/model.safetensors",
+    "url": "https://huggingface.co/fromthesky/PLDR-LLM-v51-SOC-110M-2/resolve/5e6f3164f6aef7878743f92725364860931047a0/model.safetensors",
+    "sha256": "9fe3862d9f9dbd38219fa3b0b85d3f24e08908e144b29fbd7b7d53ce960905d8"
+  },
+  {
+    "path": "2/config.json",
+    "url": "https://huggingface.co/fromthesky/PLDR-LLM-v51-SOC-110M-2/resolve/5e6f3164f6aef7878743f92725364860931047a0/config.json",
+    "sha256": "0896185036d5010f41cab56b6cff66479251e6517d12b7d72169138114102284"
+  },
+  {
+    "path": "2/tokenizer.json",
+    "url": "https://huggingface.co/fromthesky/PLDR-LLM-v51-SOC-110M-2/resolve/5e6f3164f6aef7878743f92725364860931047a0/tokenizer.json",
+    "sha256": "3bf58672c12be6bf8c4e326da46ffde1414bbac376a6e5d3cdb6747436fd09aa"
+  },
+  {
+    "path": "3/model.safetensors",
+    "url": "https://huggingface.co/fromthesky/PLDR-LLM-v51-SOC-110M-3/resolve/5b6c6e8f299d166386176728792c6803c3a6a51e/model.safetensors",
+    "sha256": "4f6bf5c3e06a235445222a31287cf8ccc8a73f762247c045346ceca8d9e82446"
+  },
+  {
+    "path": "3/config.json",
+    "url": "https://huggingface.co/fromthesky/PLDR-LLM-v51-SOC-110M-3/resolve/5b6c6e8f299d166386176728792c6803c3a6a51e/config.json",
+    "sha256": "0896185036d5010f41cab56b6cff66479251e6517d12b7d72169138114102284"
+  },
+  {
+    "path": "3/tokenizer.json",
+    "url": "https://huggingface.co/fromthesky/PLDR-LLM-v51-SOC-110M-3/resolve/5b6c6e8f299d166386176728792c6803c3a6a51e/tokenizer.json",
+    "sha256": "3bf58672c12be6bf8c4e326da46ffde1414bbac376a6e5d3cdb6747436fd09aa"
+  },
+  {
+    "path": "4/model.safetensors",
+    "url": "https://huggingface.co/fromthesky/PLDR-LLM-v51-SOC-110M-4/resolve/c377be06f2294aeccb56d19ea5f52640b1850daf/model.safetensors",
+    "sha256": "b1c0bbdd6d2e26b52e774780fb0ad690d44734dd00dc55912fb0af32dfd72097"
+  },
+  {
+    "path": "4/config.json",
+    "url": "https://huggingface.co/fromthesky/PLDR-LLM-v51-SOC-110M-4/resolve/c377be06f2294aeccb56d19ea5f52640b1850daf/config.json",
+    "sha256": "0896185036d5010f41cab56b6cff66479251e6517d12b7d72169138114102284"
+  },
+  {
+    "path": "4/tokenizer.json",
+    "url": "https://huggingface.co/fromthesky/PLDR-LLM-v51-SOC-110M-4/resolve/c377be06f2294aeccb56d19ea5f52640b1850daf/tokenizer.json",
+    "sha256": "3bf58672c12be6bf8c4e326da46ffde1414bbac376a6e5d3cdb6747436fd09aa"
+  },
+  {
+    "path": "5/model.safetensors",
+    "url": "https://huggingface.co/fromthesky/PLDR-LLM-v51-SOC-110M-5/resolve/de8e539c0ba1829072f4b8c2c5fae3bde0a3a2d2/model.safetensors",
+    "sha256": "cda94017b69e22ad920d3f9be75767a2e5494d7435f9eabcfb3430fe19b53d55"
+  },
+  {
+    "path": "5/config.json",
+    "url": "https://huggingface.co/fromthesky/PLDR-LLM-v51-SOC-110M-5/resolve/de8e539c0ba1829072f4b8c2c5fae3bde0a3a2d2/config.json",
+    "sha256": "0896185036d5010f41cab56b6cff66479251e6517d12b7d72169138114102284"
+  },
+  {
+    "path": "5/tokenizer.json",
+    "url": "https://huggingface.co/fromthesky/PLDR-LLM-v51-SOC-110M-5/resolve/de8e539c0ba1829072f4b8c2c5fae3bde0a3a2d2/tokenizer.json",
+    "sha256": "3bf58672c12be6bf8c4e326da46ffde1414bbac376a6e5d3cdb6747436fd09aa"
+  },
+  {
+    "path": "validation.parquet",
+    "url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/validation-00000-of-00001.parquet",
+    "sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+  },
+  {
+    "path": "test.parquet",
+    "url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet",
+    "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+  }
+]
