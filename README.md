@@ -1,10 +1,8 @@
-# Tensor restriction and next-token response in Power Law Graph Attention
+# Tensor Restriction and Next-Token Response in Power Law Graph Attention
 
-[Checkpoint data and reproduction](pilot/README.md) · [Numerical controls](NUMERICAL_CONTROLS.md) · [Formal checks](PLDRGeometry.lean)
+[arXiv:2612.25854](https://arxiv.org/abs/2612.25854) · [PDF](https://arxiv.org/pdf/2612.25854) · [Citation](#citation) · [Checkpoint data and reproduction](pilot/README.md) · [Numerical controls](NUMERICAL_CONTROLS.md) · [Formal checks](PLDRGeometry.lean)
 
-Burc Gokden · Fromthesky Research Labs LLC, Oregon, USA · [burc@fromtheskyresearchlabs.com](mailto:burc@fromtheskyresearchlabs.com)
-
-This repository contains the Lean proofs, research code and data for the article *Tensor restriction and next-token response in Power Law Graph Attention*. The manuscript is distributed separately.
+This repository contains Lean proofs of selected results, research code and data for the preprint. [Version 1](https://arxiv.org/abs/2612.25854v1) cites [commit `423284a`](https://github.com/burcgokden/PLDR-LLM-Tensor-Geometry/tree/423284acdc9763b8d3bf08ec21499f97377474fa).
 
 ## What reaches the next token?
 
@@ -92,10 +90,10 @@ The [correspondence checker](verify_correspondence.py) validates the [proof map]
 
 ### Optional comparison with the article
 
-If you have the separate PDF, install Poppler’s `pdftotext` and point the checker to your copy. To check only the correspondence with Lean, omit the PDF option. To run the full regression suite, pass the same external path through `PLDR_MANUSCRIPT_PDF`.
+To check the proof map against the preprint, download the [arXiv v1 PDF](https://arxiv.org/pdf/2612.25854v1) and install Poppler’s `pdftotext`. Set `PDF` to the downloaded file and use the same path for the regression tests.
 
 ```sh
-PDF=/path/to/article.pdf
+PDF=/path/to/2612.25854v1.pdf
 python3 verify_correspondence.py --pdf "$PDF"
 PLDR_MANUSCRIPT_PDF="$PDF" python3 -m unittest test_correspondence
 ```
@@ -116,3 +114,21 @@ The PDF comparison reads the numbered headings, the normalized half mixed deriva
 | [Scores](PLDRGeometry/Scores.lean) | Dense rate under the stated wire and approximation laws |
 
 [Audit.lean](Audit.lean) traverses theorem dependencies twice. The namespace traversal covers 653 theorem declarations and the module traversal covers 688 in 37 modules, including generated lemmas and private theorems. The counts overlap. Both traversals permit only `propext`, `Classical.choice` and `Quot.sound`. The proofs in the article stand on their own. The generic decoder argument, full all-width dimension proof, prime sieve, general mask bounds, model execution and experimental conclusions fall outside the formalization.
+
+## Citation
+
+If you use the proofs, code or data, please cite the preprint.
+
+Burc Gokden (2026). [*Tensor Restriction and Next-Token Response in Power Law Graph Attention*](https://arxiv.org/abs/2612.25854). arXiv:2612.25854 [cs.LG].
+
+```bibtex
+@misc{gokden2026tensorrestrictionnexttokenresponse,
+  title         = {Tensor Restriction and Next-Token Response in {Power Law Graph Attention}},
+  author        = {Burc Gokden},
+  year          = {2026},
+  eprint        = {2612.25854},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.25854}
+}
+```

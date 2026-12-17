@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use the proofs, code or data, please cite the accompanying arXiv preprint."
+type: software
+title: "PLDR-LLM Tensor Geometry"
+authors:
+  - family-names: Gokden
+    given-names: Burc
+repository-code: "https://github.com/burcgokden/PLDR-LLM-Tensor-Geometry"
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: "Tensor Restriction and Next-Token Response in Power Law Graph Attention"
+  authors:
+    - family-names: Gokden
+      given-names: Burc
+  journal: "arXiv"
+  number: "2612.25854"
+  year: 2026
+  month: 12
+  url: "https://arxiv.org/abs/2612.25854"
