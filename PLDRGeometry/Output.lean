@@ -1,4 +1,8 @@
-import PLDRGeometry.Bridge
+module
+
+public import PLDRGeometry.Bridge
+
+@[expose] public section
 
 /-! The two output indices belong to one party. We work with one token block.
 The shared token wire contributes to the calibrated price and cancels from
@@ -57,10 +61,9 @@ theorem output_action (P : Mat I) :
   funext a i
   ext j b
   simp only [post, symRight, LinearMap.coe_mk, AddHom.coe_mk, polar, mid,
-    slice, full, wire_apply, swapped, of_apply, smul_apply, smul_eq_mul, add_mul,
-    Matrix.add_apply, Matrix.mul_apply, transpose_apply, ite_apply, Matrix.zero_apply,
-    Matrix.one_apply, ite_mul, zero_mul, one_mul]
-  simp [ite_mul, mul_ite, Finset.sum_ite_eq', Finset.sum_ite_eq]
+    slice, full, wire_apply, swapped, of_apply, add_mul,
+    Matrix.one_apply]
+  simp [Matrix.mul_apply, Function.swap, ite_mul, Finset.sum_ite_eq']
   ring
 
 /-- On a symmetric slice L, R = LC recovers the projection L - ELE. -/
@@ -92,9 +95,9 @@ theorem constant_block (a b i j : I) :
     (average I * slice (polar (1 : Mat I)) a b * average I) i j =
       (1 / (Fintype.card I : ℝ))^2 := by
   simp only [Matrix.mul_apply, average, of_apply, slice, polar, mid, wire_apply, swapped,
-    ite_apply, Matrix.zero_apply, Matrix.one_apply, add_div, mul_add, Finset.sum_add_distrib,
-    add_mul, ite_div, zero_div, mul_ite, ite_mul, mul_zero, zero_mul]
-  simp [Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mul_sum, mul_ite, ite_mul]
+    Matrix.one_apply, add_div, mul_add, Finset.sum_add_distrib,
+    add_mul, ite_div, zero_div, mul_ite, mul_zero]
+  simp [Finset.sum_ite_eq', ite_mul]
   ring
 
 theorem center_slice (a b : I) :
@@ -113,7 +116,7 @@ theorem recover_centered :
   ext j b
   change recover (average I) (slice (polar (centering I)) a b) i j =
     slice (polar (1 : Mat I)) a b i j - (1 / (Fintype.card I : ℝ))^2
-  rw [center_slice, recover_identity _ _ (sym_slice _ _) h, sub_apply, constant_block]
+  rw [center_slice, recover_identity _ _ (sym_slice _ _) h, Matrix.sub_apply, constant_block]
 
 variable [Nonempty I]
 
@@ -135,8 +138,8 @@ theorem flat_overlap :
   have hd : (Fintype.card I : ℝ) ≠ 0 := by positivity
   simp only [dot_entries,flat,full,wire_apply,swapped,of_apply,Matrix.one_apply,
     mul_ite,mul_zero,mul_one]
-  simp [sum_ite_eq, sum_ite_eq', mul_ite, ite_mul]
-  constructor <;> field_simp <;> ring
+  simp [sum_ite_eq, sum_ite_eq']
+  constructor <;> field_simp
 
 theorem centered_overlap :
     let Z := post (recover (average I)) (polar (centering I))
@@ -189,7 +192,7 @@ theorem projected_lower (law : OutputLaw H s) (hc : FullCorrelation H)
     rw [pow_two]
     exact canonical_norm I I
   rw [law.product,hm,hn,ho, show r * (Fintype.card I : ℝ)^2 / r^2 =
-      (Fintype.card I : ℝ)^2 / r by field_simp; ring] at h
+      (Fintype.card I : ℝ)^2 / r by field_simp] at h
   exact h
 
 /-- Instantiate H with the real supremum. The spanning proof for a
@@ -208,7 +211,7 @@ theorem centered_interval (law : OutputLaw H s) (hc : FullCorrelation H)
     fullPrice I s - 3/2 * bits ((Fintype.card I : ℝ)^2 / (symDim I - 1)) ≤
       H (polar (centering I)) ∧ H (polar (centering I)) ≤ fullPrice I s := by
   have h : (3 : ℝ) ≤ Fintype.card I := by exact_mod_cast hd
-  haveI : Nonempty I := Fintype.card_pos_iff.mp (by omega)
+  have : Nonempty I := Fintype.card_pos_iff.mp (by omega)
   have hr : 0 < symDim I - 1 := by unfold symDim; nlinarith
   obtain ⟨ho,hn⟩ := centered_overlap (I := I)
   let Z := post (recover (average I)) (polar (centering I))

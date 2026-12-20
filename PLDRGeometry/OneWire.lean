@@ -1,4 +1,8 @@
-import PLDRGeometry.Output
+module
+
+public import PLDRGeometry.Output
+
+@[expose] public section
 
 /-! The rows of a slice matrix are input pairs. Each column describes one
 output coordinate. The token wire, common to source and target, is suppressed.
@@ -40,8 +44,8 @@ theorem uses_one_wire [DecidableEq J] (X : Matrix (I × I) O ℝ)
     (A : J → Mat I) (B : Mat I) :
     (selectFirst A ⊗ₖ B) * attachWire J X = translatedSlices X A B := by
   ext ⟨a,b⟩ ⟨j,o⟩
-  simp [translatedSlices, selectFirst, attachWire, Matrix.mul_apply, kronecker_apply,
-    Fintype.sum_prod_type, mul_ite, ← Finset.ite_sum_zero]
+  simp [translatedSlices, selectFirst, attachWire, Matrix.mul_apply,
+    Fintype.sum_prod_type, mul_ite]
 
 variable [DecidableEq I] [Fintype O]
 
@@ -53,7 +57,7 @@ theorem recover_product [DecidableEq J] (X : Matrix (I × I) O ℝ)
     ∃ L : Matrix (I × I) (J × O) ℝ,
       (selectFirst A ⊗ₖ B) * attachWire J X * Lᵀ = blockSlices (full I) := by
   have onto : LinearMap.range (translatedSlices X A B).mulVecLin = ⊤ :=
-    Submodule.eq_top_of_finrank_eq (by rw [Module.finrank_pi]; exact span)
+    Submodule.eq_top_of_finrank_eq (by rw [Module.finrank_pi, Matrix.finrank_range_mulVecLin]; exact span)
   obtain ⟨R,hR⟩ := Matrix.mulVec_surjective_iff_exists_right_inverse.mp
     (show Function.Surjective (translatedSlices X A B).mulVec from
       LinearMap.range_eq_top.mp onto)

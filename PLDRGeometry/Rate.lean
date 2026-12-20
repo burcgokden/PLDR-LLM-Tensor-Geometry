@@ -1,4 +1,8 @@
-import PLDRGeometry.Model
+module
+
+public import PLDRGeometry.Model
+
+@[expose] public section
 
 /-! The lower limit is expressed by eventual lower bounds, including when costs
 per copy are unbounded. Only the infimum calculation uses finite limsups. -/
@@ -81,7 +85,6 @@ theorem eventual_lower (hl : 0 ≤ ell) (hw : 0 ≤ W)
   change q + W * (bits (m n) / n) + D / n < b + ell * (P.entropy - δ) at pn
   dsimp only [D] at pn
   field_simp at pn
-  rw [div_lt_iff₀ hn'] at pn
   apply (lt_div_iff₀ hn').mpr
   linarith only [h,pn]
 
@@ -99,7 +102,6 @@ theorem lower_rate (hl : 0 ≤ ell) (hw : 0 ≤ W)
 as arguments. Both the achievable infimum and its converse are proved. -/
 theorem dense_rate (hl : 0 ≤ ell) (hw : 0 ≤ W) :
     sInf (rates P law) = b + ell * P.entropy := by
-  obtain ⟨r,hr,_⟩ := upper_rate P law hl (by norm_num : (0:ℝ) < 1)
   have glb : IsGLB (rates P law) (b + ell * P.entropy) := by
     refine ⟨fun _ h => lower_rate P law hl hw h,?_⟩
     intro x hx
@@ -112,7 +114,7 @@ theorem dense_rate (hl : 0 ≤ ell) (hw : 0 ≤ W) :
     intro n
     obtain ⟨y,hy,hb⟩ := upper_rate P law hl (by positivity : (0:ℝ)<1/((n:ℝ)+1))
     exact (hx hy).trans hb
-  exact glb.csInf_eq ⟨r,hr⟩
+  exact glb.sInf_eq
 
 /-- Form the distribution on the support of the singular values. -/
 def singularSource [Nonempty A] (σ : A → ℝ) (hs : ∀ a, 0 < σ a) : Source A where

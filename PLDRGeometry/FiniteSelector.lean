@@ -1,4 +1,8 @@
-import PLDRGeometry.OneCopy
+module
+
+public import PLDRGeometry.OneCopy
+
+@[expose] public section
 
 /-! Products of exact feature recoveries. Each pair of selector indices
 is available to input one and the output. Only the second feature maps

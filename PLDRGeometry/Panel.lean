@@ -1,4 +1,8 @@
-import PLDRGeometry.Response
+module
+
+public import PLDRGeometry.Response
+
+@[expose] public section
 
 /-! Finite algebra behind a minimal panel. A column a receives moments at
 the t+1 cyclic successors of a. Invertible windows suffice. One specialization uses distinct real nodes. The

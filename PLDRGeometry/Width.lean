@@ -1,4 +1,8 @@
-import PLDRGeometry.Rows
+module
+
+public import PLDRGeometry.Rows
+
+@[expose] public section
 
 /-! Width estimates using a symmetric projection law. The probability space can be
 arbitrary. Only second moments, the range formula, and the two-site calibration
@@ -14,10 +18,10 @@ theorem width_lower [DecidableEq I] [Nonempty I] (X : I → J → ℝ)
   have e (i j : I) : distSq (X i) (X j) ≤ w^2 - (if j = i then w^2 else 0) := by
     by_cases hj : j = i
     · subst j; simp [distSq,sq]
-    · simpa only [if_neg hj,sub_zero] using (Real.sqrt_le_iff.mp (pair i j)).2
+    · simpa only [ite_eq_right hj,sub_zero] using (Real.sqrt_le_iff.mp (pair i j)).2
   have he := sum_le_sum (s := univ) fun i _ => sum_le_sum (s := univ) fun j _ => e i j
   rw [all_pairs] at he
-  simp only [sum_sub_distrib, sum_ite_eq',mem_univ,if_true,sum_const,card_univ,
+  simp only [sum_sub_distrib, sum_ite_eq',mem_univ,ite_true,sum_const,card_univ,
     nsmul_eq_mul] at he
   apply le_of_mul_le_mul_left _ (show 0 < (Fintype.card I : ℝ) by positivity)
   linarith
@@ -43,7 +47,7 @@ theorem range_moment (z : I → Ω → ℝ) (r : Ω → ℝ)
   let m := ∫ x, r x ∂μ
   let f (i : I) (x : Ω) := z i x ^ 2
   have hi : Integrable (fun x => ∑ i, f i x) μ :=
-    integrable_finset_sum _ fun i _ => hz i
+    integrable_finsetSum _ fun i _ => hz i
   have hineq : (fun x => 2 * m * r x - m^2) ≤ (fun x => 2 * ∑ i, f i x) := by
     intro x
     obtain ⟨i,j,he⟩ := realized x
@@ -56,7 +60,7 @@ theorem range_moment (z : I → Ω → ℝ) (r : Ω → ℝ)
     (hi.const_mul 2) hineq
   change (∫ x, 2 * m * r x - m^2 ∂μ) ≤ (∫ x, 2 * (∑ i, f i x) ∂μ) at hint
   rw [integral_sub (hr.const_mul _) (integrable_const _), integral_const_mul,
-    integral_const, integral_const_mul, integral_finset_sum _ (fun i _ => hz i)] at hint
+    integral_const, integral_const_mul, integral_finsetSum _ (fun i _ => hz i)] at hint
   simp at hint
   unfold m at hint
   linarith

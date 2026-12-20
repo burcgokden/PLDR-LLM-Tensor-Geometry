@@ -1,0 +1,32 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PLDRAffine.fiber",
+    "PLDRAffine.fixedLength",
+    "PLDRAffine.missingPair",
+    "PLDRAffine.gainThreshold",
+    "PLDRAffine.longCollision",
+    "PLDRAffine.residualInput",
+    "PLDRAffine.compatibleGrams",
+    "PLGAStability.gain_floor",
+    "PLGAStability.unit_gain",
+    "PLGAStability.completion",
+    "PLGAStability.sharp",
+    "PLGAStability.stability",
+    "PLGAStability.certificate",
+    "PLGAStability.unique",
+    "PLGAStability.inverse_square",
+    "PLGAStability.margin_limit",
+    "PLGAStability.factor_lt",
+    "PLGAStability.optimal_completion",
+    "PLGAStability.factor_le",
+    "PLGAStability.improved"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

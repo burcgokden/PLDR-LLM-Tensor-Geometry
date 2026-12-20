@@ -1,0 +1,226 @@
+version: v0.4
+project:
+  name: Identifiability and stability of normalized Gram matrices
+  description: At fixed query length the centered query rank decides whether compatible Grams form a ray
+    or a singleton. This description assumes common gains and shifts, at most one zero gain and a positive
+    normalization floor. The optimal squared completion constant depends on a Schur radius. The normalized
+    inverse also needs a radial margin and a lower bound for the gain on centered directions.
+  authors:
+  - Burc Gokden
+  license: Apache-2.0
+  responsible_maintainers:
+  - Burc Gokden
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.RA
+  - cs.LG
+  - math.NA
+  msc2020:
+  - 15A63
+  - 68T07
+  - 15A12
+sources:
+- title: Tensor Restriction and Next-Token Response in Power Law Graph Attention
+  authors:
+  - Burc Gokden
+  type: paper
+  id: arXiv:2612.25854v1
+  location: https://arxiv.org/abs/2612.25854v1
+  relationship: formalizes
+  note: Theorem 3.1 and Corollary 3.3 describe the fixed-length problem. Equation (3.5) and the
+    family in §3.3 motivate the stability estimate. Proofs.Optimal splits the cross and centered
+    terms and proves the sharp completion factor with width-two secants. The full normalized
+    inverse also involves gain and margin.
+- title: Geometry and dynamics of LayerNorm
+  authors:
+  - P. M. Riechers
+  id: arXiv:2405.04134v1
+  type: paper
+  relationship: background
+  note: Geometry of radial normalization.
+- title: 'W_K,W_V is probably all you need: On the necessity of the query, key, and value weight triplet in self-attention
+    transformers'
+  authors:
+  - M. Karbevski
+  - A. Mijoski
+  id: https://openreview.net/pdf?id=MymWOsYUAC
+  type: paper
+  relationship: background
+  note: Lemma C.1 on inversion of the centered stage.
+- title: 'PLDR-LLM: Large language model from power law decoder representations'
+  authors:
+  - Burc Gokden
+  id: arXiv:2410.16703v1
+  type: paper
+  relationship: background
+  note: Section 2.1 on the model setting.
+related_formalizations:
+- id: https://github.com/burcgokden/PLDR-LLM-Tensor-Geometry/tree/423284acdc9763b8d3bf08ec21499f97377474fa
+  relationship: builds-on
+  note: The radial inverse, Gram symmetry, missing-gain example and fixed-length translation adapt the Gram, Examples
+    and FixedLength developments. The stability analysis reuses the normalized Gram definitions.
+status:
+  scope: At fixed query length the centered query rank decides whether compatible Grams form a ray or a
+    singleton. This description assumes common gains and shifts, at most one zero gain and a positive
+    normalization floor. The optimal squared completion constant depends on a Schur radius. The normalized
+    inverse also needs a radial margin and a lower bound for the gain on centered directions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.3-Astra
+    framework: OpenAI Codex
+    tool_setup: The original paper discloses assistance with arguments, writing, Lean proofs and numerical tests.
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Codex ported selected proofs to Lean and Mathlib 4.37.0, developed new proofs and prepared
+      independent statements. It combined related projects and compared the results with the earlier statements.
+      Codex helped derive the two-component estimate and the width-two lower bound in Proofs.Optimal.
+    prompting_notes: Burc Gokden requested complete formalizations of selected manuscript results and
+      related extensions in one repository.
+  spend_usd: not tracked
+  notes: Burc Gokden is the source author and directed the scope. An AI agent prepared this port and the additional
+    proofs. The new equivalence characterizes admissible gains by universal tests at length one. A further theorem
+    produces a same-length collision for every query with at least as many rows as columns. The additional proofs
+    treat the residual input and downstream collision, construct a symmetric pseudoinverse, and realize every
+    admissible completion. All matrices use the original feature coordinates. Witness uses p equal to the Schur
+    vector times the square root of the width, so the kernel equation is D(1−p)=0. The bound holds for every pair
+    of such certificates. Choosing minimum-norm solutions gives the manuscript parameter. In GainFloor one distinguished
+    index can be omitted, so g can equal the second smallest absolute gain. The definition of kappa uses the infimum
+    of the squared norm on the centered unit sphere followed by a square root.
+fidelity:
+  divergences: Theorem 3.1 and Corollary 3.3 hold for the dimensions in the paper. The proof permits arbitrary
+    nonempty finite feature sets for the fiber and fixed-length results. The residual statement uses a nontrivial
+    feature set. Subsequent row operations are arbitrary fixed functions. The downstream collision uses zero gains
+    in the final normalization. Identification concerns the Gram, with no uniqueness claim for a factor. An algebraic
+    two-point inequality replaces integration of the inverse derivative. The Schur comparison follows from the
+    kernel equations and Cauchy–Schwarz. The inverse-square example uses a rationalized secant, without any asymptotic
+    expansion. No projection of rounded observations onto the feasible set is assumed. The four results in Proofs.Optimal
+    extend Section 3.3 with a two-component estimate and a matching rank-one example in width two.
+    Optimality concerns completion alone.
+review:
+  status: agent-reviewed
+  notes: OpenAI Codex checked the theorem statements and Lean proofs.
+alignment:
+  statements:
+  - source: Theorem 3.1, three equivalent conditions
+    lean: PLDRAffine.fiber
+    module: Proofs.Fiber
+    status: proved
+    note: Equality across possibly different query lengths is equivalent to a single offset shared by every Gram
+      entry. The equivalent geometric data are pairwise squared distances and the centered diagonal.
+  - source: Corollary 3.3
+    lean: PLDRAffine.fixedLength
+    module: Proofs.Fiber
+    status: proved
+    note: At fixed query length, a normalized observation identifies the Gram precisely when the centered query
+      matrix has full row rank. The query factor itself need not be unique.
+  - source: Theorem 3.1, failure with two zeros
+    lean: PLDRAffine.missingPair
+    module: Proofs.Fiber
+    status: proved
+    note: Any two different zero gains admit a pair of length-one queries with identical observations but squared
+      distances zero and four.
+  - source: Theorem 3.1, gain threshold
+    lean: PLDRAffine.gainThreshold
+    module: Proofs.Fiber
+    status: proved
+    note: Distance identifiability for every length-one pair characterizes the allowed gain patterns.
+  - source: Corollary 3.3, long-query consequence
+    lean: PLDRAffine.longCollision
+    module: Proofs.Fiber
+    status: proved
+    note: At length at least the number of features, every query admits a different Gram at that same length and
+      with the same observation.
+  - source: Theorem 3.1, full statement
+    lean: PLDRAffine.residualInput
+    module: Proofs.Fiber
+    status: proved
+    note: All clauses of the information theorem, including both failures of the converse implications.
+  - source: Corollary 3.3, completion formula in the proof
+    lean: PLDRAffine.compatibleGrams
+    module: Proofs.Fiber
+    status: proved
+    note: With a positive floor and at most one missing gain, the fixed-length fiber consists of the
+      Moore–Penrose completion plus a nonnegative constant offset. Full row rank of the centered query
+      forces zero offset.
+  - source: Section 3.3, equation (3.5) and its sharpness family
+    lean: PLGAStability.gain_floor
+    module: Proofs.Gain
+    status: proved
+    note: The gain lower bound permits one arbitrarily small or zero gain.
+  - source: Section 3.3, equation (3.5) and its sharpness family
+    lean: PLGAStability.unit_gain
+    module: Proofs.Gain
+    status: proved
+    note: For unit gains the sharper factor is one.
+  - source: Section 3.3, equation (3.5) and its sharpness family
+    lean: PLGAStability.completion
+    module: Proofs.Schur
+    status: proved
+    note: The original squared completion estimate uses 2 + 4τ² + τ⁴.
+  - source: Section 3.3, equation (3.5) and its sharpness family
+    lean: PLGAStability.sharp
+    module: Proofs.Stability
+    status: proved
+    note: The bound with the least stretch on centered vectors.
+  - source: Section 3.3, equation (3.5) and its sharpness family
+    lean: PLGAStability.stability
+    module: Proofs.Stability
+    status: proved
+    note: Equation (3.5) for every common lower margin and every lower bound on the second smallest absolute gain.
+  - source: Section 3.3, equation (3.5) and its sharpness family
+    lean: PLGAStability.certificate
+    module: Proofs.Stability
+    status: proved
+    note: Full centered row rank gives a Schur certificate.
+  - source: Section 3.3, equation (3.5) and its sharpness family
+    lean: PLGAStability.unique
+    module: Proofs.Amplification
+    status: proved
+    note: Each positive parameter uniquely identifies the Gram at length one.
+  - source: Section 3.3, equation (3.5) and its sharpness family
+    lean: PLGAStability.inverse_square
+    module: Proofs.Amplification
+    status: proved
+    note: The scaled ratio tends to four for the two specified curves.
+  - source: Section 3.3, equation (3.5) and its sharpness family
+    lean: PLGAStability.margin_limit
+    module: Proofs.Amplification
+    status: proved
+    note: Each radial margin tends to one.
+  - source: Extension of Section 3.3 in stability.md, strict improvement of the completion factor
+    lean: PLGAStability.factor_lt
+    module: Proofs.Optimal
+    status: proved
+    note: The new squared completion factor strictly improves the original estimate for every witness radius,
+      including zero.
+  - source: Extension of Section 3.3 in stability.md, two-component completion bound
+    lean: PLGAStability.optimal_completion
+    module: Proofs.Optimal
+    status: proved
+    note: The squared completion bound holds for two symmetric arrays with centered kernel witnesses.
+  - source: Extension of Section 3.3 in stability.md, width-two rank-one lower bound
+    lean: PLGAStability.factor_le
+    module: Proofs.Optimal
+    status: proved
+    note: Any uniform squared completion factor on the displayed width-two rank-one family is at least the stated
+      factor.
+  - source: Extension of Section 3.3 in stability.md, normalized inverse bound
+    lean: PLGAStability.improved
+    module: Proofs.Optimal
+    status: proved
+    note: The normalized inverse combines the squared completion factor with a positive row margin,
+      normalization floor and least centered gain.
+acknowledgements: We thank the maintainers of Lean, Mathlib and the Lean formalization template.
+  The repository NOTICE identifies the upstream revisions.

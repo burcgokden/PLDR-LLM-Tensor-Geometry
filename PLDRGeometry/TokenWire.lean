@@ -1,4 +1,8 @@
-import PLDRGeometry.SliceProjectors
+module
+
+public import PLDRGeometry.SliceProjectors
+
+@[expose] public section
 
 /-! Restoring the common token factor of the Gram coefficient arrays.
 It connects the inputs, independently of the selector on input one and
@@ -28,7 +32,7 @@ theorem token_action (T : Mat S) (X : Matrix (I × J) O ℝ)
   have inputs : (((1 : Mat S) ⊗ₖ A) ⊗ₖ ((1 : Mat S) ⊗ₖ B)) * tokenBlocks T X =
       tokenBlocks T ((A ⊗ₖ B) * X) := by
     ext ⟨⟨s,k⟩,⟨t,m⟩⟩ o
-    simp [mul_apply, tokenBlocks, kronecker_apply, Matrix.one_apply,
+    simp [Matrix.mul_apply, tokenBlocks, Matrix.one_apply,
       Fintype.sum_prod_type, ite_mul, mul_ite, Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro i _
@@ -38,7 +42,7 @@ theorem token_action (T : Mat S) (X : Matrix (I × J) O ℝ)
   rw [inputs]
   generalize (A ⊗ₖ B) * X = Y
   ext p v
-  simp only [mul_apply, tokenBlocks, of_apply, Finset.mul_sum, mul_assoc]
+  simp only [Matrix.mul_apply, tokenBlocks, of_apply, Finset.mul_sum, mul_assoc]
 
 /-- Pick the selectors and output map before choosing the token index type.
 For N copies that type can be the words of length N on the token alphabet. -/
@@ -117,7 +121,7 @@ theorem raw_cut_with_tokens [DecidableEq I] [DecidableEq J] [Nonempty S]
   classical
   let f := X.mulVecLin
   let e : LinearMap.range f ≃ₗ[ℝ] (Fin X.rank → ℝ) :=
-    LinearEquiv.ofFinrankEq _ _ (by simp [Matrix.rank, f])
+    LinearEquiv.ofFinrankEq _ _ (by simp [Matrix.finrank_range_mulVecLin, f])
   let a := (LinearMap.range f).subtype.comp e.symm.toLinearMap
   let b := e.toLinearMap.comp f.rangeRestrict
   let A := LinearMap.toMatrix' a
@@ -125,17 +129,17 @@ theorem raw_cut_with_tokens [DecidableEq I] [DecidableEq J] [Nonempty S]
   have hab : a.comp b = f := by ext v; simp [a,b]
   have hf : A * B = X := by
     unfold A B
-    rw [← LinearMap.toMatrix'_comp, hab, show f = Matrix.toLin' X from rfl,
-        LinearMap.toMatrix'_toLin']
+    rw [← LinearMap.toMatrix'_comp, hab, show f = X.mulVecLin from rfl,
+        Matrix.toMatrix'_mulVecLin]
   let D : Matrix (J × Fin X.rank) (J × O) ℝ :=
     Matrix.of fun i j => if i.1 = j.1 then B i.2 j.2 else 0
   let Y := tokenBlocks (1 : Mat S) (attachWire J A)
   have eq : Y * D = tokenBlocks (1 : Mat S) (attachWire J X) := by
     ext ⟨⟨s,j,i⟩,⟨t,k⟩⟩ ⟨l,o⟩
     have he := congrArg (fun M => M (i,k) o) hf
-    simp only [mul_apply] at he
+    simp only [Matrix.mul_apply] at he
     by_cases hst : s = t <;> by_cases hjl : j = l <;>
-      simp [Y, D, tokenBlocks, attachWire, Matrix.mul_apply, one_apply,
+      simp [Y, D, tokenBlocks, attachWire, Matrix.mul_apply, Matrix.one_apply,
         Fintype.sum_prod_type, hst, hjl, ite_mul, mul_ite, he]
   have hr : F * Y * (L * Dᵀ)ᵀ = tokenBlocks (1 : Mat S) (blockSlices (full I)) := by
     rw [transpose_mul, transpose_transpose, ← Matrix.mul_assoc,

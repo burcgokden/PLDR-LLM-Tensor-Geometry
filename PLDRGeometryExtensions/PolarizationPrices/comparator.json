@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PLGACover.recovery",
+    "PLGACover.sliceRank",
+    "PLGACover.necessaryLabels",
+    "PLGACover.optimalRate",
+    "PLGACover.oneFails",
+    "PLGACover.twoSuffice",
+    "PLGACover.extendScalars",
+    "PLGACover.finiteBounds",
+    "PLGACover.exactMinimum",
+    "PLGACover.firstAndSecond",
+    "PLGACover.blockMinimum",
+    "PLGACover.finiteWindow",
+    "PLGACover.allPowers",
+    "PLGAPrice.flattening_price",
+    "PLGAPrice.tight_scalar",
+    "PLGAPrice.polarized_prices",
+    "PLGAPrice.centered_optimum",
+    "PLGAPrice.centered_price"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

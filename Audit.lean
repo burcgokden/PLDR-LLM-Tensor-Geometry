@@ -1,4 +1,43 @@
+module
+
 import PLDRGeometry
+import all PLDRGeometry.AllWidths
+import all PLDRGeometry.Balance
+import all PLDRGeometry.BalancedRecovery
+import all PLDRGeometry.Blocks
+import all PLDRGeometry.Bridge
+import all PLDRGeometry.Center
+import all PLDRGeometry.CommonRows
+import all PLDRGeometry.Consequences
+import all PLDRGeometry.Coverage
+import all PLDRGeometry.Dense
+import all PLDRGeometry.Examples
+import all PLDRGeometry.FiniteSelector
+import all PLDRGeometry.FixedLength
+import all PLDRGeometry.Gram
+import all PLDRGeometry.Identities
+import all PLDRGeometry.Integral
+import all PLDRGeometry.Mask
+import all PLDRGeometry.Model
+import all PLDRGeometry.OneCopy
+import all PLDRGeometry.OneWire
+import all PLDRGeometry.Output
+import all PLDRGeometry.OutputFit
+import all PLDRGeometry.Panel
+import all PLDRGeometry.Polar
+import all PLDRGeometry.Rank
+import all PLDRGeometry.Rate
+import all PLDRGeometry.RecordedPairs
+import all PLDRGeometry.Response
+import all PLDRGeometry.Rows
+import all PLDRGeometry.Scores
+import all PLDRGeometry.SliceProjectors
+import all PLDRGeometry.TokenWire
+import all PLDRGeometry.Transfer
+import all PLDRGeometry.Typical
+import all PLDRGeometry.Width
+import all PLDRGeometry.WireRate
+import all PLDRGeometry.Wires
 
 /-! Check theorem dependencies by namespace and by defining module.
 The module traversal also reaches private names outside PLDR.
@@ -209,11 +248,11 @@ run_cmd do
   logInfo m!"Found theorems in {modules.toList.length} PLDRGeometry modules."
   for (source, names) in #[("PLDR namespace", byPrefix), ("PLDRGeometry modules", byModule)] do
     if names.isEmpty then throwError "No theorems loaded for {source}"
-    -- Share the visited set across roots within each independent traversal.
-    let traversal : CollectAxioms.M Unit := names.forM CollectAxioms.collect
-    let state := ((traversal.run env).run {}).2
-    for axName in state.axioms do
-      unless #[``propext, ``Classical.choice, ``Quot.sound].contains axName do
-        throwError "Unexpected axiom in {source}: {axName}"
+    let mut used : NameSet := {}
+    for name in names do
+      for axName in ← collectAxioms name do
+        unless #[``propext, ``Classical.choice, ``Quot.sound].contains axName do
+          throwError "Unexpected axiom in {source} for {name}: {axName}"
+        used := used.insert axName
     logInfo m!"Checked {names.size} theorem declarations in {source}, including generated lemmas."
-    logInfo m!"Combined dependencies: {state.axioms}"
+    logInfo m!"Combined dependencies: {used.toList}"

@@ -1,5 +1,9 @@
-import PLDRGeometry.Transfer
-import PLDRGeometry.Center
+module
+
+public import PLDRGeometry.Transfer
+public import PLDRGeometry.Center
+
+@[expose] public section
 
 /-! From the coordinate model to the matrix and singular-value notation of §5. -/
 noncomputable section
@@ -18,14 +22,14 @@ theorem centered_right (X : Matrix S I ℝ) :
     Matrix.of (rowCenter X) = X * Wires.centering I := by
   ext i j
   simp [rowCenter,center,mean,Matrix.mul_apply,Wires.centering,mul_sub,mul_ite,
-    sum_sub_distrib,← sum_div,div_eq_mul_inv,← sum_mul]
+    sum_sub_distrib,div_eq_mul_inv,← sum_mul]
 
 omit [Fintype S] in
 theorem centered_left (X : Matrix I S ℝ) :
     Matrix.of (centerRows X) = Wires.centering I * X := by
   ext i j
   simp [centerRows,center,mean,Matrix.mul_apply,Wires.centering,sub_mul,ite_mul,
-    sum_sub_distrib,← sum_div,div_eq_mul_inv,← mul_sum]
+    sum_sub_distrib,div_eq_mul_inv,← mul_sum]
   ring
 
 theorem centering_star :
@@ -42,7 +46,7 @@ theorem centered_gram (Q : Matrix S I ℝ) :
 
 /-- Singular values with zero padding up to the number of columns. -/
 def sv (Q : Matrix S I ℝ) (i : I) : ℝ :=
-  Real.sqrt ((Matrix.isHermitian_transpose_mul_self Q).eigenvalues i)
+  Real.sqrt ((Matrix.isHermitian_conjTranspose_mul_self Q).eigenvalues i)
 
 omit [DecidableEq I] in
 theorem frob_trace (X : Matrix S I ℝ) : frobSq X = (X * Xᴴ).trace := by
@@ -50,7 +54,7 @@ theorem frob_trace (X : Matrix S I ℝ) : frobSq X = (X * Xᴴ).trace := by
 
 theorem sv_trace (Q : Matrix S I ℝ) :
     frobSq Q = ∑ i, sv Q i ^ 2 := by
-  let h := Matrix.isHermitian_transpose_mul_self Q
+  let h := Matrix.isHermitian_conjTranspose_mul_self Q
   let U : Matrix I I ℝ := h.eigenvectorUnitary
   have hu : star U * U = 1 := h.eigenvectorUnitary.property.1
   have hs : Qᴴ * Q = U * diagonal (RCLike.ofReal ∘ h.eigenvalues) * star U := h.spectral_theorem
@@ -61,7 +65,7 @@ theorem sv_trace (Q : Matrix S I ℝ) :
 
 theorem sv_fourth (Q : Matrix S I ℝ) :
     frobSq (Qᴴ * Q) = ∑ i, sv Q i ^ 4 := by
-  let h := Matrix.isHermitian_transpose_mul_self Q
+  let h := Matrix.isHermitian_conjTranspose_mul_self Q
   let U : Matrix I I ℝ := h.eigenvectorUnitary
   let D : Matrix I I ℝ := diagonal (RCLike.ofReal ∘ h.eigenvalues)
   have hu : star U * U = 1 := h.eigenvectorUnitary.property.1

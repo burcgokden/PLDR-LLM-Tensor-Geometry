@@ -1,4 +1,8 @@
-import PLDRGeometry.Gram
+module
+
+public import PLDRGeometry.Gram
+
+@[expose] public section
 
 /-! Row scatter, double centering, and the error of a fixed cache. -/
 noncomputable section
@@ -84,12 +88,11 @@ theorem right_center (D : I → I → ℝ) (i j : I) :
       (center (diag D) j - rowCenter (delta D) i j) / 2 := by
   have h (i : I) : mean (delta D i) =
       D i i + mean (diag D) - 2 * mean (D i) := by
-    haveI : Nonempty I := ⟨i⟩
+    have : Nonempty I := ⟨i⟩
     have hp : (Fintype.card I : ℝ) ≠ 0 := by positivity
     simp only [mean, diag, delta, sum_sub_distrib, sum_add_distrib, sum_const,
       card_univ, nsmul_eq_mul, ← mul_sum]
     field_simp
-    ring
   unfold rowCenter center
   rw [h]
   unfold delta diag
@@ -97,7 +100,7 @@ theorem right_center (D : I → I → ℝ) (i j : I) :
 
 theorem double_center (D : I → I → ℝ) (i j : I) :
     centerRows (rowCenter D) i j = -centerRows (rowCenter (delta D)) i j / 2 := by
-  haveI : Nonempty I := ⟨i⟩
+  have : Nonempty I := ⟨i⟩
   have hn : (Fintype.card I : ℝ) ≠ 0 := by positivity
   simp only [centerRows,center,mean,right_center D, ← sum_div,
     sum_sub_distrib, sum_const, card_univ, nsmul_eq_mul]

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Partial traces and first-input translations for the symmetric Gram slices.
 For d features, the density p is the slice dimension divided by d².
@@ -26,7 +30,6 @@ theorem symmetric_balance (T : PairMatrix I) (d : ℝ) (hd : d = Fintype.card I)
   · subst l
     simp [entries, Finset.sum_add_distrib, ← hd]
     field_simp
-    ring
   · simp [entries, h]
 
 /-- In the centered case none denotes the constant feature direction.
@@ -47,7 +50,7 @@ theorem centered_balance (T : PairMatrix (Option I))
   · subst l
     have hc : (Fintype.card I : ℝ) = d-1 := by linarith
     have hdpos : 0 < d := by linarith
-    simp only [entries, if_true, Fintype.sum_option]
+    simp only [entries, ite_true, Fintype.sum_option]
     cases j <;> simp [diagonalWeight, sum_add_distrib, hc] <;> field_simp <;> ring
   · simp [entries,h]
 
@@ -81,7 +84,7 @@ theorem sign_sum (i k : I) :
   by_cases h : i = k
   · subst k
     simp [polarity_sq]
-  rw [if_neg h]
+  rw [ite_eq_right h]
   let flip : Equiv.Perm (I → Bool) :=
     Equiv.piCongrRight fun a => if a = i then Equiv.swap true false else Equiv.refl Bool
   let f (s : I → Bool) := polarity (s i) * polarity (s k)
@@ -111,10 +114,10 @@ theorem signed_average [Nonempty I] {T : PairMatrix I} {p : ℝ} (hb : Balanced 
       ((Fintype.card (Signed I) : ℝ) * p) • (1 : PairMatrix I) := by
   ext ⟨i,j⟩ ⟨k,l⟩
   simp only [Matrix.sum_apply, Fintype.sum_prod_type, translateFirst, Matrix.of_apply,
-    ← Finset.sum_mul, sign_sum, smul_apply, smul_eq_mul, Matrix.one_apply, Prod.mk.injEq]
+    ← Finset.sum_mul, sign_sum]
   by_cases hi : i = k
   · subst k
-    simp only [if_true, true_and, ← Finset.mul_sum]
+    simp only [ite_true, ← Finset.mul_sum]
     have h := permutation_sum i (fun a => T (a,j) (a,l))
     rw [hb j l] at h
     apply mul_left_cancel₀ (show (Fintype.card I : ℝ) ≠ 0 by positivity)

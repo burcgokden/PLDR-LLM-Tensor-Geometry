@@ -1,0 +1,357 @@
+version: v0.4
+project:
+  name: Exact integer recovery and fixed-grid distortion of polarized Gram tensors
+  description: Integer recovery reaches the sharp label count with input two unchanged. The feature maps
+    can be chosen before the token type, even at power zero. For width w ≥ 3, N ≥ 1 and a finite nonempty
+    token set, the minimum for recovering XᵀY from ordinary or right-centered polarization is ⌈(w²/r)^N⌉,
+    where r = w(w+1)/2 minus one for centering. The label acts on input one and the output. One splitting
+    on extracted slices works over every commutative ring with identity. Relative squared loss attains a
+    minimum on each fixed dyadic grid. For a > 0 the fixed grid forces a positive loss below threshold.
+    For N ≥ 1 and a > 0 the minimum is zero exactly at or above the threshold. The uniform asymptotic law
+    assumes a_N > 0 and b_N/a_N → 0.
+  authors:
+  - Burc Gokden
+  license: Apache-2.0
+  responsible_maintainers:
+  - Burc Gokden
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.RA
+  msc2020:
+  - 15A69
+  - 15B36
+sources:
+- title: Tensor Restriction and Next-Token Response in Power Law Graph Attention
+  authors:
+  - Burc Gokden
+  type: paper
+  id: arXiv:2612.25854v1
+  location: https://arxiv.org/abs/2612.25854v1
+  relationship: formalizes
+  note: Theorems C.1 and C.2 in Appendix C give the integer threshold and the distortion law. For a > 0, the fixed-grid lower
+    bound and its zero-loss consequence at N ≥ 1 extend these results.
+- title: On non-commutative rank and tensor rank
+  authors:
+  - Harm Derksen
+  - Visu Makam
+  id: arXiv:1606.06701
+  type: paper
+  relationship: background
+  note: Definition 1.5 on rectangular blow-ups.
+- title: Arithmetic tensor geometry
+  authors:
+  - OpenAI
+  type: paper
+  location: https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf
+  relationship: background
+  note: The two-error argument in Theorem 2.1 motivates the minor and determinant estimates.
+related_formalizations:
+- id: https://github.com/burcgokden/PLDR-LLM-Tensor-Geometry/tree/423284acdc9763b8d3bf08ec21499f97377474fa
+  relationship: builds-on
+  note: The earlier Lean release supplies a zero-sum lift. The integer threshold and distortion estimates use
+    the same integral slice construction. The fixed-grid equivalence combines the exact construction with the
+    fixed-grid lower bound for a > 0 in Proofs.Grid. The attainment argument is independent of that equivalence.
+status:
+  scope: Integer recovery reaches the sharp label count with input two unchanged. The feature maps can be
+    chosen before the token type, even at power zero. For width w ≥ 3, N ≥ 1 and a finite nonempty token
+    set, the minimum for recovering XᵀY from ordinary or right-centered polarization is ⌈(w²/r)^N⌉, where
+    r = w(w+1)/2 minus one for centering. The label acts on input one and the output. One splitting on
+    extracted slices works over every commutative ring with identity. Relative squared loss attains a
+    minimum on each fixed dyadic grid. For a > 0 the fixed grid forces a positive loss below threshold.
+    For N ≥ 1 and a > 0 the minimum is zero exactly at or above the threshold. The uniform asymptotic law
+    assumes a_N > 0 and b_N/a_N → 0.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.3-Astra
+    framework: OpenAI Codex
+    tool_setup: The original paper discloses assistance with arguments, writing, Lean proofs and numerical tests.
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Codex ported selected proofs to Lean and Mathlib 4.37.0, developed new proofs and prepared
+      independent statements. It combined related projects and compared the results with the earlier statements.
+      Codex helped derive the rank bound for a > 0, its zero-loss criterion at N ≥ 1 and the
+      integer scaling argument for attainment, which also covers a = 0 and N = 0.
+      It also formalized the construction that keeps the second input fixed.
+    prompting_notes: Burc Gokden requested complete formalizations of selected manuscript results and
+      related extensions in one repository.
+  spend_usd: not tracked
+  notes: Burc Gokden wrote the paper and directed this work. The agent developed and checked the additional arguments
+    in Lean. We use the extraction and one-copy shift from Appendix C. The additional argument composes rectangular
+    systems, uses a path with an invertible commutator on triples, packs constraints from the deleted corner into
+    a shared row and bounds the total rounding loss. The proof tests cokernels in arbitrary abelian groups and
+    treats the token contraction explicitly. Kernel elements from one factor supply a row at the next. This gives
+    direct integer constructions for the exceptional small powers. At centered width four and power four the kernel
+    checks an integer right inverse for a 1024 by 1098 residual system. The proofs bound the threshold at large
+    widths, propagate an additional row at centered widths from four onwards, and reduce the fixed system test
+    to finitely many primes. We also prove the image count by a block filtration and a two-variable inequality,
+    and deduce the rank bound on the linear map induced by each rectangular annihilator test. A transcendence
+    degree argument, eigenvectors of the stabilized chain, integer specialization and two Chinese remainder steps
+    give a single integral surjection under the rectangular tests. A separate rank estimate handles ordinary width
+    eight at power four. The square argument proves joint image and low-rank bounds, grid multiplicities, finite-field
+    sampling, double counting and the characteristic-zero incidence estimate. The true width is d+2. The parameter
+    c selects centering, ints requires integer site maps and noG forces the divisible error to vanish. T may be
+    any nonempty finite token space at each power. The density is the reciprocal of the exponential base w²/r.
+    The cost per copy is −log₂ δ bits. The grid is imposed on the realized tensor in the original coordinates.
+    The lemmas slice_mass and target_mass identify the two sums with squared Frobenius norms. The integer rectangular
+    construction from Theorem C.1 gives a partial identity by retaining rows. Iterating its rounding bound gives
+    an upper remainder of density to the Nth power, independent of m.
+    Codex adapted the identity construction to the existing extraction modules and checked the zero-power
+    and free-correction examples. Codex also checked module replay, theorem ownership and the earlier
+    statements.
+    Codex also derived a correction-free estimate from the finite bound at arbitrary exponents and
+    proved grid saturation by clearing denominators and applying Bézout.
+fidelity:
+  divergences: The conclusion is the all-powers threshold. The proof uses alternate rectangular constructions
+    and integral specialization. In particular it uses a new ten-label construction for the centered fourth power
+    at width four, independent of the paper's determinant archive. The converse follows the determinant method
+    in [OpenAI, Arithmetic tensor geometry, Theorem 2.1](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf).
+    For a > 0 the determinant estimate is max(0, 1 − mδ^N − 2b/a). Binary rank suffices for b = 0.
+    For b > 0 the proof uses divisibility of minors. With a = 0 a free correction can absorb the entire target.
+    The identity on input two follows by moving the square second factor to the output over the rationals.
+    The integral feature maps work even for the empty token type. Necessity uses a singleton.
+review:
+  status: agent-reviewed
+  notes: OpenAI Codex checked the theorem statements and Lean proofs.
+alignment:
+  statements:
+  - source: Theorem C.1, lattice extraction
+    lean: IntegralSlices.centeredExtraction
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: Two mutually inverse integer matrices realize every symmetric zero-corner slice by congruence from a
+      row-centered integral test in the rational polarization.
+  - source: Theorem C.1, repetition over the integral presentation
+    lean: IntegralSlices.everyPower
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: One integer right inverse works by tensor powers over every commutative ring. The statement concerns
+      the extracted presentation.
+  - source: Theorem C.1, output obstruction
+    lean: IntegralSlices.capacity
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: Any integer right inverse with one copy of the slice coordinates per label obeys the dimension bound,
+      even with unrestricted columns.
+  - source: Theorem C.1, case where rounding gives 2^N
+    lean: IntegralSlices.optimalWhenRounded
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: Whenever one fewer than two to the N labels has insufficient capacity, the Boolean-word construction
+      has minimum label count.
+  - source: Theorem C.1, width 64 specialization
+    lean: IntegralSlices.fourCopies
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: The rounding hypothesis holds at feature width 64 through the fourth power, with either choice of slots.
+  - source: Theorem C.1, output cut for integer site maps
+    lean: IntegralSlices.allSitesBound
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: The lower bound allows arbitrary token mixing and arbitrary integer input maps.
+  - source: Theorem C.1, weakened upper bound for all parameters
+    lean: IntegralSlices.uniformOneExtra
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: One label above the output cut suffices at every power for both polarizations. After extraction the
+      same integral coefficients work in every commutative ring.
+  - source: Theorem C.1, odd ordinary widths
+    lean: IntegralSlices.ordinaryOddAllPowers
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: For every odd width at least three, the integer threshold for the ordinary form equals the ceiling at
+      every power.
+  - source: Theorem C.1, rectangular composition
+    lean: IntegralSlices.exactByGrowth
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: The explicit integer recurrence gives a sufficient arithmetic test for sharpness on the rational tensor
+      and on its integral presentation.
+  - source: Theorem C.1, width 64
+    lean: IntegralSlices.exactWidth64
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: Both forms attain the sharp threshold at every positive power through 79 at width 64.
+  - source: Theorem C.1, primitive integer systems
+    lean: IntegralSlices.primeCriterion
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: For a fixed family of integer left matrices, testing every prime suffices for integral recovery. The
+      same family must work at all primes.
+  - source: Theorem C.1, centered width-three recurrence
+    lean: IntegralSlices.exactThreeCarry
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: A second arithmetic test reuses kernel elements to gain a row in the next tensor factor.
+  - source: Theorem C.1, centered width three
+    lean: IntegralSlices.exactThreeCentered
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: The centered form has the sharp threshold through power eleven at width three, including six labels
+      at power three and nineteen at power five.
+  - source: Theorem C.1, ordinary width six
+    lean: IntegralSlices.exactSixOrdinary
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: The ordinary form has the sharp threshold through power 41 at width six. The square uses three labels.
+  - source: Theorem C.1, centered width four
+    lean: IntegralSlices.exactFourCentered
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: The minimum at centered width four is six labels at power three and eighteen at power five.
+  - source: Theorem C.1, one and two copies
+    lean: IntegralSlices.firstTwoPowers
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: The first and second powers attain the dimension bound at every width for both forms.
+  - source: Theorem C.1, third power at every width
+    lean: IntegralSlices.cubeThreshold
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: The third power attains the dimension bound at every width for both forms.
+  - source: Theorem C.1, sufficient condition for repetition
+    lean: IntegralSlices.wideThreshold
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: The repeated pair is optimal whenever the width is at least N times two to the power N.
+  - source: Theorem C.1, additional exact family
+    lean: IntegralSlices.exactByTransfer
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: At centered widths from four onward, carrying one row across adjacent factors yields another sufficient
+      arithmetic test for exactness.
+  - source: Theorem C.1, combined exact range
+    lean: IntegralSlices.exactThreshold
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: The site problem and the extracted ring problem have the same exact threshold throughout the stated
+      arithmetic range.
+  - source: Theorem C.1, finite local criterion
+    lean: IntegralSlices.finitePrimeTest
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: One nonzero compressed determinant reduces the integral right inverse test for that family to its finitely
+      many prime divisors.
+  - source: Theorem C.1, sufficient pencil criterion
+    lean: IntegralSlices.pencilThreshold
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: A full row rank convolution and separate local solutions at the specified primes suffice to attain the
+      ceiling. The existence of the pencil is an explicit hypothesis.
+  - source: Appendix C, counting slices with restricted image
+    lean: IntegralSlices.restrictedImage
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: Over any field, a common column subspace bounds the dimension of an arbitrary family of box slices at
+      every tensor power.
+  - source: Appendix C, uniform local estimate for the rectangular sieve
+    lean: IntegralSlices.uniformLocalRank
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: Under both rectangular inequalities, the rank of the box map after a linear test gives the required
+      codimension bound for all labels.
+  - source: Appendix C, uniform local estimate
+    lean: IntegralSlices.finiteFieldRectangle
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: Over every finite field the proportion of non-surjective systems is at most 4/(p^4-1) under the two
+      rectangular hypotheses. A surjective system exists.
+  - source: Appendix C, finite part of the rectangular sieve
+    lean: IntegralSlices.finitePrimeRectangle
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: One integral tuple has full rational rank and works simultaneously at any prescribed finite set of primes
+      under the rectangular hypotheses.
+  - source: Appendix C, integral rectangular surjection
+    lean: IntegralSlices.integralRectangle
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: Under the two rectangular inequalities, a single integral tuple has a right inverse over the integers.
+      Its reduction works at every prime.
+  - source: Theorem C.1, two integral rectangles
+    lean: IntegralSlices.blockThreshold
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: Every split satisfying the two integral rectangular tests attains the exact threshold, including both
+      the original site maps and the extracted identity over commutative rings.
+  - source: Theorem C.1, finite ranges
+    lean: IntegralSlices.windowThreshold
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: Both forms attain the threshold at every width through power 11 and at widths 3 through 64 through power
+      256, except centered width 4 at power 4.
+  - source: Theorem C.1, all powers outside one case
+    lean: IntegralSlices.exactExceptFourth
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: For every width at least three and every power, the site and extracted integer problems both attain
+      the sharp threshold, except possibly at centered width four and power four.
+  - source: Theorem C.1, exact reduction
+    lean: IntegralSlices.allPowersIffFourth
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: The conjunction of the full site and extracted thresholds is equivalent to the extracted ten-label statement
+      for centered width four and power four.
+  - source: Theorem C.1, centered fourth power at width four
+    lean: IntegralSlices.centeredFourTen
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: Ten labels suffice over the integers. An integral right inverse supplies the last four output rows of
+      a 256-row construction.
+  - source: Theorem C.1, all powers
+    lean: IntegralSlices.integerAllPowers
+    module: SliceCore.IntegralSolution
+    status: proved
+    note: For both forms at every width at least three and every positive power, the original integer site problem
+      and the extracted problem each admit recovery exactly at or above the ceiling.
+  - source: Theorem C.2 of Appendix C
+    lean: PLGADistortion.finite_bounds
+    module: Proofs.Uniform
+    status: proved
+    note: For a > 0 and N ≥ 0 both polarizations satisfy finite upper and lower bounds on the minimum.
+  - source: Theorem C.2 of Appendix C
+    lean: PLGADistortion.uniform
+    module: Proofs.Uniform
+    status: proved
+    note: For a_N > 0 and b_N/a_N → 0 the additive error tends to zero uniformly over budgets and token spaces.
+  - source: Theorem C.2 of Appendix C
+    lean: PLGADistortion.half
+    module: Proofs.Uniform
+    status: proved
+    note: For a_N > 0 and b_N/a_N → 0 the loss tends to one half at half the exact label scale.
+  - source: Extension of Theorem C.2 in distortion.md, lower bound on a fixed grid for a > 0
+    lean: PLGADistortion.grid_lower
+    module: Proofs.Grid
+    status: proved
+    note: For a > 0 and N ≥ 0 the minimum is at least the clipped deficit divided by 4^b for both forms and all four flag settings.
+  - source: Corollary of Theorem C.1 and the bound in Proofs.Grid for a > 0
+    lean: PLGADistortion.zero_loss_iff
+    module: Proofs.ZeroLoss
+    status: proved
+    note: For N ≥ 1 and a > 0 the infimum is zero exactly when the label budget reaches the ceiling. This holds
+      for all four flag choices and any dyadic exponent b. The forward implication uses a uniform lower bound
+      and needs no minimizer.
+  - source: Extension of Theorem C.2 in distortion.md, attainment on a fixed grid
+    lean: PLGADistortion.distortion_mem_lossSet
+    module: Proofs.Attainment
+    status: proved
+    note: Every fixed grid admits a minimizing feasible loss for either polarization and all flag choices, even when N or a is zero.
+  - source: Extension of Theorem C.1 in integer.md, identity on the second input
+    lean: IntegralSlices.fixedSecond
+    module: Proofs.FixedSecond
+    status: proved
+    note: At every N ≥ 0 the sharp threshold is equivalent to integral feature maps chosen uniformly in the
+      finite token type, with input two fixed to the identity on the original rational coefficients.
+acknowledgements: We thank the maintainers of Lean, Mathlib and the Lean formalization template.
+  The repository NOTICE identifies the upstream revisions.

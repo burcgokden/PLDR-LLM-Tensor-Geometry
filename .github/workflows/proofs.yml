@@ -1,0 +1,249 @@
+name: Check manuscript proofs and extensions
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  manuscript:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Record the tested source and runner capacity
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence"
+          {
+            git rev-parse HEAD 'HEAD^{tree}'
+            printf '%s\n' "$GITHUB_WORKFLOW_REF" "$GITHUB_JOB" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            nproc
+            free -h
+            df -h .
+          } | tee "$RUNNER_TEMP/evidence/start.log"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12.16'
+      - name: Install numerical dependencies
+        run: |
+          exec > >(tee -a "$RUNNER_TEMP/evidence/steps.log") 2>&1
+          trap 'echo "exit=$? elapsed=$SECONDS"; free -h; df -h .' EXIT
+          python3 -m venv "$RUNNER_TEMP/article"
+          "$RUNNER_TEMP/article/bin/python3" -m pip install numpy==2.3.5
+          "$RUNNER_TEMP/article/bin/python3" -m pip check
+          echo "$RUNNER_TEMP/article/bin" >> "$GITHUB_PATH"
+      - name: Check fixtures, archived inputs and integer witnesses
+        run: |
+          exec > >(tee -a "$RUNNER_TEMP/evidence/steps.log") 2>&1
+          trap 'echo "exit=$? elapsed=$SECONDS"; free -h; df -h .' EXIT
+          python3 -c 'import sys, numpy; print(sys.version, numpy.__version__)'
+          python3 PLDRGeometryExtensions/scripts/check-dependencies.py
+          python3 PLDRGeometryExtensions/scripts/inventory.py
+          python3 verify_examples.py
+          cd pilot
+          sha256sum --check SHA256SUMS
+          python3 check_ranks.py
+          python3 -m unittest test_precision test_panel test_ranks
+          python3 audit_ranks.py
+          for flags in -O -OO; do
+            python3 $flags -m unittest test_panel test_ranks
+            python3 $flags audit_panel.py
+          done
+          python3 audit_panel.py
+      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          build: false
+          use-mathlib-cache: true
+          use-github-cache: false
+      - name: Build and audit the Appendix E library
+        run: |
+          exec > >(tee -a "$RUNNER_TEMP/evidence/steps.log") 2>&1
+          trap 'echo "exit=$? elapsed=$SECONDS"; free -h; df -h .' EXIT
+          ./check-lean.sh
+          LEAN_NUM_THREADS=1 python3 PLDRGeometryExtensions/scripts/replay.py manuscript "$RUNNER_TEMP/evidence/replay"
+      - name: Check the pinned article and require the complete test suite
+        run: |
+          exec > >(tee -a "$RUNNER_TEMP/evidence/steps.log") 2>&1
+          trap 'echo "exit=$? elapsed=$SECONDS"; free -h; df -h .' EXIT
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils
+          export PLDR_MANUSCRIPT_PDF="$RUNNER_TEMP/2612.25854v1.pdf"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://arxiv.org/pdf/2612.25854v1 -o "$PLDR_MANUSCRIPT_PDF"
+          python3 -m unittest test_article
+          python3 check_article.py
+      - name: Record final capacity and status
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence"
+          {
+            echo "${{ job.status }}"
+            free -h
+            df -h .
+          } | tee "$RUNNER_TEMP/evidence/finish.log"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: manuscript-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence
+          retention-days: 14
+          if-no-files-found: error
+  shared:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    outputs:
+      modules: ${{ steps.replay.outputs.modules }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Record the tested source and runner capacity
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence"
+          {
+            git rev-parse HEAD 'HEAD^{tree}'
+            printf '%s\n' "$GITHUB_WORKFLOW_REF" "$GITHUB_JOB" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            nproc
+            free -h
+            df -h .
+          } | tee "$RUNNER_TEMP/evidence/start.log"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12.16'
+      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          lake-package-directory: PLDRGeometryExtensions/Shared
+          build: false
+          use-mathlib-cache: true
+          use-github-cache: false
+      - name: Build and replay all shared libraries
+        id: replay
+        working-directory: PLDRGeometryExtensions/Shared
+        run: |
+          exec > >(tee -a "$RUNNER_TEMP/evidence/steps.log") 2>&1
+          trap 'echo "exit=$? elapsed=$SECONDS"; free -h; df -h .' EXIT
+          lake build
+          LEAN_NUM_THREADS=1 python3 ../scripts/replay.py shared "$RUNNER_TEMP/evidence/replay"
+          python3 ../scripts/check-shared.py "$RUNNER_TEMP/evidence/replay/replay.log"
+      - name: Record final capacity and status
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence"
+          {
+            echo "${{ job.status }}"
+            free -h
+            df -h .
+          } | tee "$RUNNER_TEMP/evidence/finish.log"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: Shared-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence
+          retention-days: 14
+          if-no-files-found: error
+  extensions:
+    needs: shared
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [IntegralRecovery, PolarizationPrices, GramIdentifiability, CyclicObservability, ResponseSpectrum, RecoveryRates]
+    defaults:
+      run:
+        working-directory: PLDRGeometryExtensions/${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Record the tested source and runner capacity
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence"
+          {
+            git rev-parse HEAD 'HEAD^{tree}'
+            printf '%s\n' "$GITHUB_WORKFLOW_REF" "$GITHUB_JOB" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            nproc
+            free -h
+            df -h .
+          } | tee "$RUNNER_TEMP/evidence/start.log"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12.16'
+      - name: Check source, provenance and selected targets
+        run: |
+          exec > >(tee -a "$RUNNER_TEMP/evidence/steps.log") 2>&1
+          trap 'echo "exit=$? elapsed=$SECONDS"; free -h; df -h .' EXIT
+          python3 -m venv "$RUNNER_TEMP/validation"
+          echo "$RUNNER_TEMP/validation/bin" >> "$GITHUB_PATH"
+          source "$RUNNER_TEMP/validation/bin/activate"
+          python3 -m pip install -r ../scripts/requirements.txt
+          python3 -m pip check
+          python3 ../scripts/check-lean-sources.py
+          python3 ../scripts/metadata.py
+          ruby ../scripts/validate-formalization.rb
+      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          lake-package-directory: PLDRGeometryExtensions/${{ matrix.project }}
+          build: false
+          use-mathlib-cache: true
+          use-github-cache: false
+      - name: Build and audit the proofs
+        env:
+          SHARED_REPLAY: ${{ needs.shared.outputs.modules }}
+        run: |
+          exec > >(tee -a "$RUNNER_TEMP/evidence/steps.log") 2>&1
+          trap 'echo "exit=$? elapsed=$SECONDS"; free -h; df -h .' EXIT
+          lake build
+          for flags in "" -O -OO; do
+            python3 $flags ../scripts/test-checks.py
+            python3 $flags ../scripts/examples.py
+          done
+          set -o pipefail
+          python3 ../scripts/check-axioms.py | tee "$RUNNER_TEMP/evidence/owners.log"
+          LEAN_NUM_THREADS=1 python3 ../scripts/replay.py project "$RUNNER_TEMP/evidence"
+      - name: Check the pinned Verso preview
+        run: |
+          exec > >(tee -a "$RUNNER_TEMP/evidence/steps.log") 2>&1
+          trap 'echo "exit=$? elapsed=$SECONDS"; free -h; df -h .' EXIT
+          python3 ../scripts/render.py
+      - name: Check Bubblewrap on the disposable hosted runner
+        run: |
+          exec > >(tee -a "$RUNNER_TEMP/evidence/steps.log") 2>&1
+          trap 'echo "exit=$? elapsed=$SECONDS"; free -h; df -h .' EXIT
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          if ! bwrap --ro-bind / / --unshare-user -- true; then
+            test "$RUNNER_ENVIRONMENT" = github-hosted
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+            bwrap --ro-bind / / --unshare-user -- true
+          fi
+      - name: Run the local sandboxed Comparator with the bundled kernels
+        run: |
+          exec > >(tee -a "$RUNNER_TEMP/evidence/steps.log") 2>&1
+          trap 'echo "exit=$? elapsed=$SECONDS"; free -h; df -h .' EXIT
+          python3 ../scripts/staged_comparator.py "$RUNNER_TEMP/evidence/comparator"
+      - name: Record final capacity and status
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence"
+          {
+            echo "${{ job.status }}"
+            free -h
+            df -h .
+          } | tee "$RUNNER_TEMP/evidence/finish.log"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: ${{ matrix.project }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence
+          retention-days: 14
+          if-no-files-found: error

@@ -1,5 +1,9 @@
-import PLDRGeometry.Coverage
-import PLDRGeometry.OneWire
+module
+
+public import PLDRGeometry.Coverage
+public import PLDRGeometry.OneWire
+
+@[expose] public section
 
 /-! A balanced projector gives a spanning family of first-input translates.
 The columns of each translated projector come from one block of the recovery
@@ -16,19 +20,19 @@ variable {A : Type} [Fintype A] [DecidableEq A]
 
 /-- Matrix of the orthogonal projection onto a subspace in Euclidean coordinates. -/
 def projection (V : Submodule ℝ (EuclideanSpace ℝ A)) : Matrix A A ℝ :=
-  toEuclideanLin.symm (V.subtypeL.comp V.orthogonalProjection).toLinearMap
+  toEuclideanLin.symm (V.subtypeL.comp V.orthogonalProjectionOnto).toLinearMap
 
 theorem as_map (V : Submodule ℝ (EuclideanSpace ℝ A)) :
     toEuclideanLin (projection V) =
-      (V.subtypeL.comp V.orthogonalProjection).toLinearMap :=
+      (V.subtypeL.comp V.orthogonalProjectionOnto).toLinearMap :=
   LinearEquiv.apply_symm_apply _ _
 
 theorem projection_trace (V : Submodule ℝ (EuclideanSpace ℝ A)) :
     (projection V).trace = (finrank ℝ V : ℝ) := by
   have isProj : LinearMap.IsProj V (toEuclideanLin (projection V)) := by
     rw [as_map]
-    exact ⟨fun x => (V.orthogonalProjection x).property,
-      fun _ hx => Submodule.orthogonalProjection_eq_self_iff.mpr hx⟩
+    exact ⟨fun x => (V.orthogonalProjectionOnto x).property,
+      fun _ hx => Submodule.starProjection_eq_self_iff.mpr hx⟩
   have ht := isProj.trace
   rw [LinearMap.trace_eq_matrix_trace ℝ (EuclideanSpace.basisFun A ℝ).toBasis,
       toEuclideanLin_eq_toLin_orthonormal, LinearMap.toMatrix_toLin] at ht
@@ -38,7 +42,7 @@ theorem symmetric (V : Submodule ℝ (EuclideanSpace ℝ A)) :
     (projection V)ᵀ = projection V := by
   apply toEuclideanLin.injective
   rw [← conjTranspose_eq_transpose_of_trivial, toEuclideanLin_conjTranspose_eq_adjoint, as_map]
-  exact (LinearMap.isSymmetric_iff_isSelfAdjoint _).mp V.orthogonalProjection_isSymmetric
+  exact (LinearMap.isSymmetric_iff_isSelfAdjoint _).mp V.starProjection_isSymmetric
 
 theorem compose (M N : Matrix A A ℝ) :
     toEuclideanLin (M * N) = (toEuclideanLin M).comp (toEuclideanLin N) := by
@@ -51,7 +55,7 @@ theorem absorb (h : U ≤ V) : projection V * projection U = projection U := by
   rw [compose, as_map, as_map]
   apply LinearMap.ext
   intro x
-  exact Submodule.orthogonalProjection_eq_self_iff.mpr (h (U.orthogonalProjection x).property)
+  exact Submodule.starProjection_eq_self_iff.mpr (h (U.orthogonalProjectionOnto x).property)
 
 /-- The increment is itself an orthogonal projection. -/
 theorem difference (h : U ≤ V) :
@@ -71,7 +75,7 @@ theorem projects_to_zero (M : Matrix A A ℝ) (h : LinearMap.range (toEuclideanL
   apply LinearMap.ext
   intro x
   have hx : toEuclideanLin M x ∈ U := h (LinearMap.mem_range_self _ _)
-  have zero := Submodule.orthogonalProjection_mem_subspace_orthogonal_precomplement_eq_zero hx
+  have zero := Submodule.orthogonalProjectionOnto_orthogonal_apply_eq_zero hx
   exact congrArg Uᗮ.subtype zero
 
 end Recovery
@@ -104,7 +108,6 @@ theorem full_span [Nonempty I] {T : PairMatrix I} {p : ℝ}
   obtain ⟨s, hlen, hzero⟩ := coverage pos bound bal sym idem
     (fun s => Recovery.projection (gap s)) (fun s => finrank ℝ (gap s))
     (by
-      change 0 < finrank ℝ (gap [])
       rw [initial]
       exact Fintype.card_pos)
     (fun s => Recovery.projection_trace (gap s))
@@ -123,7 +126,7 @@ theorem conjugate (T : PairMatrix I) (g : Signed I) :
     translateFirst T g =
       (firstAction g ⊗ₖ (1 : Mat I)) * T * (firstAction g ⊗ₖ (1 : Mat I))ᵀ := by
   ext ⟨i,j⟩ ⟨k,l⟩
-  simp [translateFirst, mul_apply, Fintype.sum_prod_type, kronecker_apply, firstAction,
+  simp [translateFirst, Matrix.mul_apply, Fintype.sum_prod_type, firstAction,
     Matrix.one_apply, ite_mul, mul_ite]
   ring
 
@@ -145,8 +148,7 @@ theorem range_le {M : PairMatrix I} {Y : Matrix (I × I) (J × O) ℝ}
   rintro _ ⟨v, rfl⟩
   obtain ⟨w, hw⟩ := h (LinearMap.mem_range_self M.mulVecLin (WithLp.equiv 2 _ v))
   refine ⟨(WithLp.equiv 2 _).symm w, ?_⟩
-  rw [toEuclideanLin_apply_piLp_equiv_symm, toEuclideanLin_apply]
-  exact congrArg _ hw
+  exact congrArg (WithLp.equiv 2 _).symm hw
 
 end Recovery
 

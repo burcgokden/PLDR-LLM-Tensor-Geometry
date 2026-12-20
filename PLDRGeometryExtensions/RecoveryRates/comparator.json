@@ -1,0 +1,39 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PLGAInterpolation.triangular_entry",
+    "PLGASeparation.endpoint",
+    "PLGASeparation.endpoint64",
+    "PLGASeparation.three_ranks",
+    "PLGASeparation.same_diagonal",
+    "PLGASeparation.symmetry_iff",
+    "PLGASeparation.generic",
+    "PLGASeparation.simultaneous",
+    "PLGASeparation.instability",
+    "PLGASeparation.explicit",
+    "PLGASeparation.tenth_power",
+    "PLGASeparation.norm_example",
+    "PLGASeparation.approach",
+    "BilinearRates.expansion_minimum",
+    "BilinearRates.gamma_tensor",
+    "BilinearRates.gamma_power",
+    "BilinearRates.recovery_bound",
+    "BilinearRates.power_lower",
+    "BilinearRates.zero_impossible",
+    "BilinearRates.field_rate",
+    "BilinearRates.worst_prime",
+    "BilinearRates.integral_lower",
+    "BilinearRates.star_zero",
+    "BilinearRates.integral_system",
+    "BilinearRates.integer_rate",
+    "BilinearRates.polar_expansion",
+    "BilinearRates.triangular_expansion"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

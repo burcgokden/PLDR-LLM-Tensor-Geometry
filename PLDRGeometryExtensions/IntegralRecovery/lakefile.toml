@@ -1,0 +1,23 @@
+name = "IntegralRecovery"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.0"
+
+[[require]]
+name = "PLGAShared"
+path = "../Shared"
+
+[[lean_lib]]
+name = "Proofs"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Integral slice extraction and the dimension inequalities used in
 the rectangular sieve. The probability estimates and sieve are separate. -/

@@ -1,4 +1,8 @@
-import PLDRGeometry.Rows
+module
+
+public import PLDRGeometry.Rows
+
+@[expose] public section
 
 /-! Paired observations of two finite arrays. The outputs need not come
 from a function of the recorded inputs. Distances are squared throughout. -/

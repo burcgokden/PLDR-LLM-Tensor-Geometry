@@ -1,8 +1,26 @@
 # Tensor Restriction and Next-Token Response in Power Law Graph Attention
 
-[arXiv:2612.25854](https://arxiv.org/abs/2612.25854) · [PDF](https://arxiv.org/pdf/2612.25854) · [Citation](#citation) · [Checkpoint data and reproduction](pilot/README.md) · [Numerical controls](NUMERICAL_CONTROLS.md) · [Formal checks](PLDRGeometry.lean)
+[arXiv:2612.25854](https://arxiv.org/abs/2612.25854) · [Citation](#citation) · [Checkpoint data and reproduction](pilot/README.md) · [Numerical controls](NUMERICAL_CONTROLS.md) · [Formal checks](PLDRGeometry.lean)
 
 This repository contains Lean proofs of selected results, research code and data for the preprint. [Version 1](https://arxiv.org/abs/2612.25854v1) cites [commit `423284a`](https://github.com/burcgokden/PLDR-LLM-Tensor-Geometry/tree/423284acdc9763b8d3bf08ec21499f97377474fa).
+
+## Two independent Lean developments
+
+| Scope | Start here | Checks |
+| --- | --- | --- |
+| Results mapped in Appendix E | [Manuscript library](PLDRGeometry/) and [proof map](correspondence.json) | [Rebuild and audit](#check-the-formal-correspondence) |
+| Expanded proofs of manuscript results and follow-ups | [Six project guides](PLDRGeometryExtensions/README.md) and [shared libraries](PLDRGeometryExtensions/Shared/) | [Check an extension](PLDRGeometryExtensions/README.md#local-checks) |
+
+Both developments use Lean and Mathlib 4.37.0. The root Lake project builds the manuscript library alone. The six nested projects have independent Lake manifests and select 169 distinct statements for comparison. Their scope overlaps the 221 named theorems in the manuscript map. These counts should not be added. For $a>0$ and $N\ge1$, the [fixed-grid zero-loss criterion](PLDRGeometryExtensions/IntegralRecovery/Proofs/ZeroLoss.lean#L38), for example, uses the exact integral construction developed after the paper.
+
+For a joint import of the real and integral all-powers results, use `RealCore.Square.AllPowers` and `SliceCore.IntegralSolution` in `Shared`. Keep `PLDRGeometry` in its own Lake environment. The [import map](PLDRGeometryExtensions/Shared/README.md#import-map) lists overlapping declarations and a check for both supported import orders.
+
+For the original Lean and Mathlib 4.19.0 environment, use the immutable commit cited in [Appendix E](https://arxiv.org/pdf/2612.25854v1#page=111). From a local clone you can reproduce that code in a separate directory.
+
+```sh
+git worktree add --detach ../pldr-manuscript-v1 423284acdc9763b8d3bf08ec21499f97377474fa
+(cd ../pldr-manuscript-v1 && ./check-lean.sh && python3 verify_correspondence.py)
+```
 
 ## What reaches the next token?
 
@@ -13,7 +31,7 @@ In one final-layer head, hold the last query, all keys and values, incoming resi
 | Question | Result | Where to look |
 | --- | --- | --- |
 | What survives row normalization? | Under the gain and floor hypotheses the Gram is visible up to a common constant. Full row rank of the feature-centered query decides uniqueness at fixed length. | Section 3 |
-| Which directions affect predictions? | For $d\ge3$ the minimum panel has $\lfloor d/2\rfloor+1$ calls generically in each of two specified families. At odd widths the final rotary coordinate stays fixed. At $d=64$ with two probe rows, both constructions use 33 calls. The untied panel needs 67 positions and the nested tied stream needs 99 under the specified prefix constraints. Under the rotation hypotheses in Theorem 4.3, repeating symbols attains these counts at vocabulary size and model width 64. Conditioning at trained weights is a separate question. The spectrum controls linear output compression. | Section 4 |
+| Which directions affect predictions? | At $d\ge3$, the linear panel needs $\lfloor d/2\rfloor+1$ calls of $d$ coordinates. The [decoder layouts and hypotheses](PLDRGeometryExtensions/CyclicObservability/observability.md#layouts-and-implementation) specify the analytic trainable families, ordered positions, free query bias and distinct rotary nodes needed for simultaneous frames. At $d=64$ with two probe rows, 33 calls use 67 positions each untied, or 99 positions at the final tied endpoint. Recompute each prefix before score masking. Reuse at model width and vocabulary 64 also needs the rotation composition and offset conditions of Theorem 4.3. Generic visibility gives no conditioning guarantee at trained weights. | Section 4 |
 | Does row collapse imply one operator for all contexts? | The common row can still depend on context. A reversible coefficient change can reverse a key preference. | Sections 5 and 7 |
 | What does recovery cost? | For the regrouped $N$-fold tensor power of the full product $X^{\mathsf T}Y$, width $d\ge3$ and at least two contracted rows, the minimum shared dimension on the first-input to output edge is $\lceil(d^2/r)^N\rceil$. The output rank $r$ is $d(d+1)/2$ for ordinary polarization and one less for row centering. | Section 6 and Appendix B |
 | What changes under masking or integral constraints? | The price on a line is exact when the output lies between the inputs. For a positive output weight, the component label closes the norm gap exactly when every connected component containing an edge is complete bipartite. At zero output weight the bounds agree for every mask. On a connected nine-edge mask two labels attain the largest saving over all finite stochastic common descriptions. Deterministic partitions of long edge words can approach that saving per edge. For uniform causal edges the weighted prefix inequality gives the hypercontractivity ribbon point $(2/3,2/3)$. On the unit equilateral triangle a finite common label is optimal exactly when independent of the edge word. A deterministic minimizer is constant on the support. The unrestricted tensor rates for these two masks remain open. Integer site matrices on the rational coefficient tensor attain the ceiling at every power. A real decoder inverse need not preserve a lattice. A distortion law describes smaller budgets on the specified grids. | Appendices A and C |
@@ -27,7 +45,9 @@ For an exact rank-two matrix $W$, the bilinear coefficient $I_2\otimes W$ has ra
 
 [Scale bounds](pilot/prefix_scales.csv) use test responses. Fitting one constant per head raised model 1's primary pooled gain by just 0.26 percentage points. [One-row corrections](pilot/README.md#one-fresh-row-of-the-gram) select a row on validation and update the tangent at each call. The variation rule improved 60 of 70 primary head gains, while model 1's pooled gain fell by 0.045 points. These are exploratory comparisons.
 
-[Updating one readout derivative entry per head](pilot/README.md#one-entry-of-the-readout-derivative) increased model 1's primary pooled gain from **39.42% to 83.91%**. The median across 70 heads moved by less than 0.004 percentage points. This is a post hoc test on the same prefixes. The rule was devised after observing the pooled loss and its coordinates were selected on validation.
+[Updating one readout derivative entry per head](pilot/README.md#one-entry-of-the-readout-derivative) increased model 1's primary pooled gain from **39.42% to 83.91%**. The pool across all 70 heads gives the same rounded figures because model 1 carries 0.999999999419 of total energy. On the original denominator its heads 4 and 1 add 41.13930 and 3.34926 percentage points. Removing both and recomputing the denominator leaves a change of −0.00280 points. The median across heads moved by less than 0.004 points. This is a post hoc test on the same prefixes. The rule was devised after observing the pooled loss and its coordinates were selected on validation.
+
+The 64 calls per split come from 59 validation and 58 test articles. Calls and heads are dependent. After retrospective scaling by $\sqrt{128/L}$, the mean and one-entry rules respectively lost to zero on [49 and 40 of 4,480 head–call pairs](pilot/README.md#individual-calls-after-scaling) at 512 tokens, despite positive gains for all heads in aggregate. At 1,024 tokens the counts were 235 and 233.
 
 [Varying the prefix length](pilot/README.md#calibration-length-and-test-length) separates retaining a direction from predicting its output. At the same 64 targets, each call restarted rotary positions at zero. The last input position changed from 127 to 511. At 512 tokens median native retention was **88.69%**. Without rescaling the 128-token tangent, the mean rule lost to zero on **69 of 70 heads** and the post hoc one-entry update on **all 70**, with median gains of **−72.05%** and **−71.81%**. A post hoc check halving each prediction on the same calls gave positive gains on all 70 heads under both rules, with medians of **84.65%** and **85.47%**. Recalibrating on 512-token validation prefixes with the same directions gave **88.07%** and **88.25%**, respectively. With 128-token calibration and the post hoc multiplier $\sqrt{128/L}$, both rules lost to zero on **3 of 70 heads at 1,024 tokens**. Median gain was **77.05%** for each rule and the worst was **−126.08%**. The [25 paired comparisons](pilot/length_summary.csv) and [scale diagnostic](pilot/length_scales.csv) reuse targets and checkpoints and concern local derivatives only.
 
@@ -78,24 +98,26 @@ The pilot's offline summary uses the archived numeric arrays. Full inference has
 
 ## Check the formal correspondence
 
-With Elan, Lean 4.19.0, Mathlib v4.19.0 and the dependencies recorded in [the Lake manifest](lake-manifest.json), run the following from the repository root. The first run may fetch the toolchain, dependencies and Mathlib cache.
+With Elan, Lean 4.37.0, Mathlib v4.37.0 and the dependencies recorded in [the Lake manifest](lake-manifest.json), run the following from the repository root. The first run may fetch the toolchain, dependencies and Mathlib cache.
 
 ```sh
 ./check-lean.sh
+python3 PLDRGeometryExtensions/scripts/replay.py manuscript "$(mktemp -d)"
 python3 verify_correspondence.py
-python3 -m unittest test_correspondence
+python3 -m unittest test_correspondence test_certificates
 ```
 
 The [correspondence checker](verify_correspondence.py) validates the [proof map](correspondence.json) and [reference numbers](pdf-labels.json), then resolves each theorem and its defining module in Lean. These checks run without a manuscript. Appendix E of the article maps 25 numbered results and 103 table rows to 221 named theorems and specifies the assumptions and exclusions.
 
 ### Optional comparison with the article
 
-To check the proof map against the preprint, download the [arXiv v1 PDF](https://arxiv.org/pdf/2612.25854v1) and install Poppler’s `pdftotext`. Set `PDF` to the downloaded file and use the same path for the regression tests.
+The offline commands above omit 33 article tests when the PDF is absent. For a full check, install Poppler’s `pdftotext` and run the following commands. CI uses this mode. The [runner](check_article.py) requires the [v1 article](https://arxiv.org/pdf/2612.25854v1) with SHA-256 `28e4a545ab87108540352b293d4ebe9d0ec62de6629794cf8f07e72753e4a48f`. It sets the absolute path before importing the tests and requires all 47 tests to pass without skips.
 
 ```sh
-PDF=/path/to/2612.25854v1.pdf
-python3 verify_correspondence.py --pdf "$PDF"
-PLDR_MANUSCRIPT_PDF="$PDF" python3 -m unittest test_correspondence
+export PLDR_MANUSCRIPT_PDF="$PWD/2612.25854v1.pdf"
+curl -fsSL --retry 3 https://arxiv.org/pdf/2612.25854v1 -o "$PLDR_MANUSCRIPT_PDF"
+python3 -m unittest test_article
+python3 check_article.py
 ```
 
 The PDF comparison reads the numbered headings, the normalized half mixed derivative in (4.1) and the correspondence table in Appendix E. The checker identifies the table by its caption and compares its printed number with both references and the continued headings. Tests that require the article are skipped when the path is unset. Neither check establishes mathematical equivalence.
@@ -113,7 +135,13 @@ The PDF comparison reads the numbered headings, the normalized half mixed deriva
 | [TokenWire](PLDRGeometry/TokenWire.lean), [SliceProjectors](PLDRGeometry/SliceProjectors.lean) and [FiniteSelector](PLDRGeometry/FiniteSelector.lean) | Token factors, covering and cuts, plus conditional checks of finite sufficient bounds |
 | [Scores](PLDRGeometry/Scores.lean) | Dense rate under the stated wire and approximation laws |
 
-[Audit.lean](Audit.lean) traverses theorem dependencies twice. The namespace traversal covers 653 theorem declarations and the module traversal covers 688 in 37 modules, including generated lemmas and private theorems. The counts overlap. Both traversals permit only `propext`, `Classical.choice` and `Quot.sound`. The proofs in the article stand on their own. The generic decoder argument, full all-width dimension proof, prime sieve, general mask bounds, model execution and experimental conclusions fall outside the formalization.
+[Audit.lean](Audit.lean) traverses theorem dependencies twice. On Lean 4.37.0 the namespace traversal covers 559 theorem declarations. The module traversal covers 795 across 37 modules, including generated lemmas and private theorems. The corresponding counts on the cited 4.19.0 release were 653 and 688. These totals overlap and vary with compiler-generated declarations. The 221 mapped theorems retain their names and defining modules. Both traversals permit only `propext`, `Classical.choice` and `Quot.sound`. The proofs in the article stand on their own. The generic decoder argument, full all-width dimension proof, prime sieve, general mask bounds, model execution and experimental conclusions fall outside the Appendix E formalization.
+
+The [six additional Lean projects](PLDRGeometryExtensions/README.md) extend the proofs listed in Appendix E. They establish the exact integer recovery threshold at every tensor power with the second input unchanged and show when cyclic measurements determine all visible Gram perturbations.
+
+### Reproducing the rank certificates
+
+The [pilot instructions](pilot/README.md#checking-the-128-token-rank-bounds) separate the offline integer-record audit from full verification of the 4,480 matrix actions. For the specified binary64 panel, the strict count cannot reach 2,079 on any head at $10^{-8}$. At $10^{-9}$ exactly one head reaches that count with equal call weights. The [panel theorems](PLDRGeometryExtensions/ResponseSpectrum/Proofs/Panel.lean) establish general implications over real matrices. The numerical hypotheses are checked separately.
 
 ## Citation
 

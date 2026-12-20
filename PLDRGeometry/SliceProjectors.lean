@@ -1,4 +1,8 @@
-import PLDRGeometry.BalancedRecovery
+module
+
+public import PLDRGeometry.BalancedRecovery
+
+@[expose] public section
 
 /-!
 # Concrete projectors for polarized Gram slices
@@ -52,7 +56,7 @@ variable [Fintype I]
 
 theorem mix_apply (f g : I × I → ℝ) (M : PairMatrix I) (x y : I × I) :
     (mix f g * M) x y = f x * M x y + g x * M x.swap y := by
-  simp [mul_apply, mix, add_mul, ite_mul, sum_add_distrib]
+  simp [Matrix.mul_apply, mix, add_mul, ite_mul, sum_add_distrib]
 
 theorem mix_mul (f g h k : I × I → ℝ) :
     mix f g * mix h k =
@@ -183,7 +187,7 @@ theorem adapted_projector (t d : ℝ) (hd : d = Fintype.card K + (1:ℝ)) (h3 : 
   have hd0 : 0 < d := by linarith
   have h2 : 0 < d-2 := by linarith
   have den : 0 < 1+t^2 := by positivity
-  have hA : 1/(1+t^2) = (d-2)/(2*d) := by rw [ht]; field_simp; ring_nf; simp
+  have hA : 1/(1+t^2) = (d-2)/(2*d) := by rw [ht]; field_simp; ring_nf
   have hB : t^2/(1+t^2) = (d+2)/(2*d) := by
     rw [← mul_one_div, hA, ht]; field_simp
   refine ⟨div_pos (by nlinarith) (by positivity), (div_le_iff₀ (by positivity : 0 < d^2)).mpr
@@ -200,7 +204,6 @@ theorem adapted_projector (t d : ℝ) (hd : d = Fintype.card K + (1:ℝ)) (h3 : 
     cases i <;> cases j <;> rfl
   · apply mix_idem <;> rintro ⟨i,j⟩ <;> cases i <;> cases j <;>
       simp only [projDiag, projSwap, Prod.swap_prod_mk] <;> field_simp <;> ring_nf
-    simp
   · unfold adaptedT adaptedR
     rw [polar_diag, left_scale, mix_mul]
     apply congrArg₂ mix <;> funext ⟨i,j⟩ <;> cases i <;> cases j <;>
@@ -241,7 +244,7 @@ def rotate (U : Mat I) (T : PairMatrix I) : PairMatrix I :=
 
 theorem kron_left (hu : U * Uᵀ = 1) : (U ⊗ₖ U)ᵀ * (U ⊗ₖ U) = 1 := by
   have e : (U ⊗ₖ U)ᵀ = Uᵀ ⊗ₖ Uᵀ := rfl
-  rw [e, ← mul_kronecker_mul, Matrix.mul_eq_one_comm.mp hu, one_kronecker_one]
+  rw [e, ← mul_kronecker_mul, mul_eq_one_comm.mp hu, one_kronecker_one]
 
 theorem rotate_mul (hu : U * Uᵀ = 1) (T R : PairMatrix I) :
     rotate U (T * R) = rotate U T * rotate U R := by
@@ -280,7 +283,7 @@ theorem rotate_polar (hu : U * Uᵀ = 1) (P : Mat I) (hp : Pᵀ = P) :
   have h : rotate U (mix (fun _ => 1/2) (fun _ => 1/2)) =
       mix (fun _ => 1/2) (fun _ => 1/2) := by
     unfold rotate
-    rw [commute_swap, Matrix.mul_assoc, Matrix.mul_eq_one_comm.mp (kron_left hu), Matrix.mul_one]
+    rw [commute_swap, Matrix.mul_assoc, mul_eq_one_comm.mp (kron_left hu), Matrix.mul_one]
   rw [h]
 
 /-- Orthogonality contracts the first two copies of U in the partial trace.
@@ -293,7 +296,7 @@ theorem rotate_balance (hu : U * Uᵀ = 1) {T : PairMatrix I} {p : ℝ}
         if a = c then U j b * T (a,b) (c,e) * U l e else 0 := by
     have eq : ∑ i, U i a * U i c = if a = c then 1 else 0 := by
       simpa only [Matrix.mul_apply, transpose_apply, Matrix.one_apply] using
-        congrArg (fun M => M a c) (Matrix.mul_eq_one_comm.mp hu)
+        congrArg (fun M => M a c) (mul_eq_one_comm.mp hu)
     calc
       _ = (∑ i, U i a * U i c) * (U j b * T (a,b) (c,e) * U l e) := by
         rw [Finset.sum_mul]
@@ -314,7 +317,7 @@ theorem rotate_balance (hu : U * Uᵀ = 1) {T : PairMatrix I} {p : ℝ}
   simp_rw [expand]
   rw [reorder]
   simp only [Fintype.sum_prod_type, inner, ← Finset.ite_sum_zero, Finset.sum_ite_eq,
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
   have block (b e : I) :
       ∑ a, U j b * T (a,b) (a,e) * U l e =
         U j b * (if b = e then Fintype.card I * p else 0) * U l e := by
@@ -391,7 +394,7 @@ theorem regroup_projectors {X R T : PairMatrix I} {Y S V : PairMatrix K}
     {B : Mat I} {D : Mat K} {p q : ℝ}
     (h : SliceProjector X p B R T) (k : SliceProjector Y q D S V) :
     SliceProjector (regroup X Y) (p*q) (B ⊗ₖ D) (regroup R S) (regroup T V) := by
-  refine ⟨mul_pos h.pos k.pos, mul_le_one₀ h.bound k.pos.le k.bound,
+  refine ⟨mul_pos h.pos k.pos, ((mul_le_of_le_one_left k.pos.le h.bound).trans k.bound),
     balanced_product h.bal k.bal, ?_, ?_, ?_⟩
   · change regroup Tᵀ Vᵀ = _
     rw [h.sym, k.sym]
@@ -419,10 +422,10 @@ theorem polar_two_copies (h3 : 3 ≤ Fintype.card (Option K)) (centered : Bool) 
     let X := blockSlices (polar P)
     ∃ B, FeatureRecovery (regroup X X) (p*p) (B ⊗ₖ B) := by
   cases centered
-  · simp only [Bool.false_eq_true, if_false, sub_zero]
+  · simp only [Bool.false_eq_true, ite_false, sub_zero]
     have h := polar_projector (I := Option K)
     exact ⟨_, recover_certificate (regroup_projectors h h)⟩
-  · simp only [if_true]
+  · simp only [ite_true]
     have h := centered_projector h3
     exact ⟨_, recover_certificate (regroup_projectors h h)⟩
 
@@ -445,7 +448,7 @@ theorem relabel_projector {X R T : PairMatrix I} {B : Mat I} {p : ℝ}
   · rw [relabel, submatrix_mul_equiv, h.idem]
   · have a : (1 : Mat K) ⊗ₖ B.submatrix e e = relabel e ((1 : Mat I) ⊗ₖ B) := by
       ext ⟨i,j⟩ ⟨k,l⟩
-      simp [relabel, kronecker_apply, Matrix.one_apply]
+      simp [relabel, Matrix.one_apply]
     rw [a, h.factor]
     unfold relabel
     rw [submatrix_mul_equiv, submatrix_mul_equiv]
@@ -501,9 +504,9 @@ theorem polar_recovery (h3 : 3 ≤ Fintype.card (Option K)) (centered : Bool) :
     let X := blockSlices (polar P)
     ∃ B, ∀ N : ℕ, FeatureRecovery (power X N) (p^N) (secondPower B N) := by
   cases centered
-  · simp only [Bool.false_eq_true, if_false, sub_zero]
+  · simp only [Bool.false_eq_true, ite_false, sub_zero]
     exact ⟨1, fun N => recover_certificate (power_projector (polar_projector (I := Option K)) N)⟩
-  · simp only [if_true]
+  · simp only [ite_true]
     exact ⟨_, fun N => recover_certificate (power_projector (centered_projector h3) N)⟩
 
 end PLDR.Wires

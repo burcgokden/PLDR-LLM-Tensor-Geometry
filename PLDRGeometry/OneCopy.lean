@@ -1,4 +1,8 @@
-import PLDRGeometry.OneWire
+module
+
+public import PLDRGeometry.OneWire
+
+@[expose] public section
 
 /-! One copy of the polarized feature block. The common token wire is suppressed.
 The first input selects the identity or a diagonal map. The second input
@@ -21,11 +25,11 @@ theorem eval_slice (x : I × I → ℝ) (f : I → ℝ) (P : Mat I) (i j : I) :
       = (∑ b, (entry x f i b) * P j b) / 2 := by
   simp only [mulVec, dotProduct, transpose_apply, Matrix.mul_apply,
     kronecker_apply, diagonal_apply, Matrix.one_apply, Fintype.sum_prod_type,
-    ite_mul, mul_ite, one_mul, mul_one, zero_mul, mul_zero, mem_univ, if_true, sum_ite_eq, sum_ite_eq']
+    ite_mul, mul_ite, mul_one, zero_mul, mul_zero, mem_univ, ite_true, sum_ite_eq]
   simp only [blockSlices, of_apply, polar, mid, wire_apply, swapped, add_div,
     ite_div, zero_div, mul_add, add_mul, ite_mul, mul_ite, zero_mul, mul_zero,
-    Finset.sum_add_distrib, sum_ite_eq', sum_ite_eq, mem_univ, if_true, entry]
-  simp only [Finset.sum_div, ← Finset.ite_sum_zero, sum_ite_eq, sum_ite_eq', mem_univ, if_true]
+    Finset.sum_add_distrib, sum_ite_eq, mem_univ, ite_true, entry]
+  simp only [Finset.sum_div, ← Finset.ite_sum_zero, sum_ite_eq, mem_univ, ite_true]
   congr 1 <;> apply Finset.sum_congr rfl <;> intros <;> ring
 
 theorem constant_row (x : I × I → ℝ) (f : I → ℝ) (P : Mat I)
@@ -73,7 +77,7 @@ theorem two [Nontrivial I] (d : I → ℝ) (hd : Function.Injective d) (P : Mat 
         linear_combination hv i j - d j * hu i j + (2*d i - 2*d j)*hz i
       exact (mul_eq_zero.mp w).resolve_left (sub_ne_zero.mpr (hd.ne h))
   change T.rank = _
-  rw [← Matrix.rank_transpose, Matrix.rank,
+  rw [← Matrix.rank_transpose, ← Matrix.finrank_range_mulVecLin,
       LinearMap.finrank_range_of_inj (LinearMap.ker_eq_bot.mp ker), Module.finrank_pi]
 
 /-- One selector value cannot suffice even with an arbitrary joint input
@@ -85,14 +89,14 @@ theorem one_fails [Nontrivial I] (P : Mat I) (F L : Mat (I × I)) :
   rw [full_slices, Matrix.mul_assoc] at h
   have right : S * (Lᵀ * F) = 1 := by
     rw [← Matrix.mul_assoc]
-    exact Matrix.mul_eq_one_comm.mp h
+    exact mul_eq_one_comm.mp h
   obtain ⟨i,j,hij⟩ := exists_pair_ne I
   have eq (a : I × I) : S (i,j) a = S (j,i) a := by
     simp only [S, blockSlices, polar, mid, swapped, wire_apply, Matrix.of_apply]
     rw [add_comm]
   have e : (S * (Lᵀ * F)) (i,j) (i,j) = (S * (Lᵀ * F)) (j,i) (i,j) := by
     simp only [Matrix.mul_apply, eq]
-  simp [right, Matrix.one_apply, hij] at e
+  simp [right, hij] at e
 
 /-- Two selector values suffice for either projection. The argument uses
 only distinct diagonal entries, so the enumeration may start at zero. -/

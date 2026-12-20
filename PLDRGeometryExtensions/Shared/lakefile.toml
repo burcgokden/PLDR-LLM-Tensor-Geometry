@@ -1,0 +1,20 @@
+name = "PLGAShared"
+version = "0.1.0"
+defaultTargets = ["SliceCore", "RealCore", "SpectralCore"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "SliceCore"
+globs = ["SliceCore.+"]
+
+[[lean_lib]]
+name = "RealCore"
+globs = ["RealCore.+"]
+
+[[lean_lib]]
+name = "SpectralCore"
+globs = ["SpectralCore.+"]

@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PLGACompression.evaluate",
+    "PLGACompression.covariance",
+    "PLGACompression.direction",
+    "PLGACompression.spectrum_and_rate",
+    "PLGASelection.smallest",
+    "PLGASelection.deletion",
+    "PLGASelection.weighted",
+    "PLGASelection.zero_stack",
+    "PLGASelection.repetitions",
+    "PLGASelection.inverse_bound",
+    "PLGASelection.coupled",
+    "PLGASelection.coupled_mixture"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

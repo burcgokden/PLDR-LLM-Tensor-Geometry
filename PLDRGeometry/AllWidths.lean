@@ -1,9 +1,13 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 /- Scalar steps in the one-edge dimension theorem.
    The rank and probability inequalities are hypotheses, and the rounding
@@ -58,7 +62,6 @@ theorem normalize_count (n t u s L V H c : ℝ)
   apply lt_of_mul_lt_mul_left _ (show 0 ≤ n^2*c by positivity)
   have hleft : n^2*c*((1-u/n)*(s/n)) = c*(n-u)*s := by
     field_simp
-    ring
   have hright : n^2*c*(H-(u/n)^2+L/c*V) = (H*n^2-u^2)*c+L*V*n^2 := by
     field_simp
   rw [hleft, hright]

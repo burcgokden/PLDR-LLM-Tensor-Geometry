@@ -1,4 +1,8 @@
-import PLDRGeometry.Rows
+module
+
+public import PLDRGeometry.Rows
+
+@[expose] public section
 
 /-! Quantitative propagation through LayerNorm and through a shared row map.
 The final estimates use the placement transport law of the Euclidean paper. -/
@@ -87,7 +91,7 @@ theorem normalize_bound {ε g : ℝ} (he : 0 < ε) (γ β x y : I → ℝ)
   let v := radial ε (center y)
   calc
     _ ≤ g^2 * distSq u v := gain_bound ε γ β x y hg
-    _ = g^2 / ε * (ε * distSq u v) := by field_simp; ring
+    _ = g^2 / ε * (ε * distSq u v) := by field_simp
     _ ≤ _ := mul_le_mul_of_nonneg_left (radial_bound he _ _) (by positivity)
 
 /-- Keep the two observed denominators in every unordered pair. -/

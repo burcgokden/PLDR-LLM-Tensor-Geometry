@@ -1,4 +1,8 @@
-import PLDRGeometry.Rows
+module
+
+public import PLDRGeometry.Rows
+
+@[expose] public section
 
 /-! Two rank examples illustrating the difference between coefficient
 restriction and movement of sites. -/
@@ -17,14 +21,14 @@ theorem perturbed_rank {η : ℝ} (h : 0 < η) :
     ((if i = j then 1 else 0) - 1/(η+n)) / η
   have hp : 0 < η + n := by unfold n; positivity
   apply Matrix.rank_of_isUnit
-  apply Matrix.isUnit_of_left_inverse (B := B)
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
+  apply Matrix.isUnit_det_of_left_inverse (B := B)
   ext i j
   simp only [Matrix.mul_apply,B,Matrix.of_apply,perturbed,mul_add,mul_one,mul_ite,mul_zero,
-    sum_add_distrib,sum_ite_eq',mem_univ,if_true,← sum_div,sum_sub_distrib,sum_const,
+    sum_add_distrib,sum_ite_eq',mem_univ,ite_true,← sum_div,sum_sub_distrib,sum_const,
     sum_ite_eq,card_univ,nsmul_eq_mul,Matrix.one_apply]
   change (1 - n / (η+n)) / η + ((if i = j then 1 else 0) - 1/(η+n)) / η * η = _
-  split <;> field_simp
-  ring
+  split <;> field_simp <;> ring
 
 theorem perturbed_energy [Nonempty I] (η : ℝ) :
     energy (perturbed I η) = ((Fintype.card I : ℝ)-1) * η^2 := by
@@ -41,7 +45,7 @@ theorem perturbed_energy [Nonempty I] (η : ℝ) :
       simp [perturbed,h₁,Ne.symm h₁,h₂,Ne.symm h₂]
     simp [distSq,sq,hh,h,sum_add_distrib,two_mul]
   have hp := all_pairs (perturbed I η)
-  simp only [hd,sum_sub_distrib,sum_ite_eq',mem_univ,if_true,sum_const,card_univ,nsmul_eq_mul] at hp
+  simp only [hd,sum_sub_distrib,sum_ite_eq',mem_univ,ite_true,sum_const,card_univ,nsmul_eq_mul] at hp
   apply mul_left_cancel₀ (by positivity : 2*(Fintype.card I : ℝ) ≠ 0)
   linarith only [hp]
 

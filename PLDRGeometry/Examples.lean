@@ -1,5 +1,9 @@
-import PLDRGeometry.Transfer
-import PLDRGeometry.RecordedPairs
+module
+
+public import PLDRGeometry.Transfer
+public import PLDRGeometry.RecordedPairs
+
+@[expose] public section
 
 /-! Worked examples and identities used outside the numbered proofs. -/
 noncomputable section

@@ -1,4 +1,8 @@
-import PLDRGeometry.Identities
+module
+
+public import PLDRGeometry.Identities
+
+@[expose] public section
 
 /-! Fixed token count in Corollary 3.3. Right centering and the Gram offset
 equivalence reduce the question to rigidity of two factors of the same shape. -/
@@ -15,7 +19,7 @@ theorem gram_eq_of_centered_full_rank (Q T : Matrix S I ℝ) (h : Offset (gram Q
   classical
   let C := Wires.centering I
   have ht : LinearMap.range (Q * C).mulVecLin = ⊤ :=
-    Submodule.eq_top_of_finrank_eq (by rw [Module.finrank_pi]; exact hr)
+    Submodule.eq_top_of_finrank_eq (by rw [Module.finrank_pi, Matrix.finrank_range_mulVecLin]; exact hr)
   obtain ⟨R, hR⟩ := Matrix.mulVec_surjective_iff_exists_right_inverse.mp
     (show Function.Surjective (Q * C).mulVec from (LinearMap.range_eq_top.mp ht))
   let Z := C * R
@@ -30,7 +34,6 @@ theorem gram_eq_of_centered_full_rank (Q T : Matrix S I ℝ) (h : Offset (gram Q
   let O := T * Z
   have ho : Qᵀ = Tᵀ * O := by
     have hh := congrArg (fun M : Matrix I I ℝ => M * R) hc
-    dsimp only at hh
     simp only [Matrix.mul_assoc] at hh
     change Qᵀ * (Q * Z) = Tᵀ * O at hh
     rwa [hz, Matrix.mul_one] at hh
@@ -43,7 +46,7 @@ theorem gram_eq_of_centered_full_rank (Q T : Matrix S I ℝ) (h : Offset (gram Q
   rw [gram_matrix, gram_matrix, conjTranspose_eq_transpose_of_trivial,
     conjTranspose_eq_transpose_of_trivial, ho]
   conv_lhs => rhs; rw [hq]
-  rw [Matrix.mul_assoc, ← Matrix.mul_assoc O, Matrix.mul_eq_one_comm.mp hO, Matrix.one_mul]
+  rw [Matrix.mul_assoc, ← Matrix.mul_assoc O, mul_eq_one_comm.mp hO, Matrix.one_mul]
 
 omit [DecidableEq I] [Fintype I] in
 /-- Under uniqueness, translating every column by a vector with constant
@@ -69,7 +72,9 @@ theorem fixed_length (Q : Matrix S I ℝ) {ε : ℝ} (he : 0 < ε)
     {γ : I → ℝ} (hg : AtMostOneZero γ) (β : I → ℝ) :
     (∀ T : Matrix S I ℝ, normalized ε γ β (gram Q) = normalized ε γ β (gram T) →
       gram Q = gram T) ↔ (Q * Wires.centering I).rank = Fintype.card S := by
-  simp_rw [(gram_fiber_one_zero he hg β Q _).1]
+  have fiber (T : Matrix S I ℝ) : normalized ε γ β (gram Q) = normalized ε γ β (gram T) ↔
+      Offset (gram Q) (gram T) := (gram_fiber_one_zero he hg β Q T).1
+  simp_rw [fiber]
   refine ⟨?_, fun h T off => gram_eq_of_centered_full_rank Q T off h⟩
   intro uniq
   let A := Q * Wires.centering I
@@ -93,6 +98,6 @@ theorem fixed_length (Q : Matrix S I ℝ) {ε : ℝ} (he : 0 < ε)
     rw [neg_dotProduct, dotProduct_neg, neg_neg] at h₂
     exact sub_eq_zero.mp (dotProduct_self_eq_zero.mp (show w ⬝ᵥ w = 0 by linarith))
   change A.rank = _
-  rw [← Matrix.rank_transpose A, Matrix.rank, LinearMap.finrank_range_of_inj inj, Module.finrank_pi]
+  rw [← Matrix.rank_transpose A, ← Matrix.finrank_range_mulVecLin, LinearMap.finrank_range_of_inj inj, Module.finrank_pi]
 
 end PLDR

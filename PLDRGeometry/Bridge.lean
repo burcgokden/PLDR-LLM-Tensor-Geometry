@@ -1,5 +1,9 @@
-import PLDRGeometry.Polar
-import PLDRGeometry.Identities
+module
+
+public import PLDRGeometry.Polar
+public import PLDRGeometry.Identities
+
+@[expose] public section
 
 /-! Contraction of the coefficient arrays from §6 with the actual inputs.
 The normal and centered projectors are both instantiated. -/
@@ -17,14 +21,14 @@ theorem contract (P : Matrix I I ℝ) (X Y : Matrix S I ℝ) :
     by_cases h : i = a <;> simp [wire,h]
   ext i j
   simp only [evaluate,Matrix.of_apply,he,mul_ite,mul_zero,← ite_sum_zero,
-    sum_ite_eq,mem_univ,if_true,Matrix.mul_apply,transpose_apply,sum_mul]
+    sum_ite_eq,mem_univ,ite_true,Matrix.mul_apply,transpose_apply,sum_mul]
   rw [sum_comm]
 
 theorem contract_swap (P : Matrix I I ℝ) (X Y : Matrix S I ℝ) :
     evaluate (swapped P) X Y = Yᵀ * X * Pᵀ := by
   ext i j
   simp only [evaluate,Matrix.of_apply,swapped,mul_ite,mul_zero,
-    sum_ite_eq,mem_univ,if_true,Matrix.mul_apply,transpose_apply,sum_mul]
+    sum_ite_eq,mem_univ,ite_true,Matrix.mul_apply,transpose_apply,sum_mul]
   rw [sum_comm]
   exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ring
 

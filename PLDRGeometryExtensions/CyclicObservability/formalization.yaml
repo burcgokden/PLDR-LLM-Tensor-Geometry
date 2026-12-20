@@ -1,0 +1,414 @@
+version: v0.4
+project:
+  name: Minimal cyclic measurements for centered Gram responses
+  description: At width d ≥ 3, cyclic moments attain the minimum floor(d/2)+1 calls with d coordinates
+    each. Specified trainable analytic decoders realize visibility on an open dense parameter set under
+    layout, rotation and frame hypotheses. Orthogonal changes to earlier queries reveal the centered Gram
+    response through a mixed derivative. With nonempty probes, full rank on the symmetric quotient
+    characterizes reversibility and preserves every feasible label count.
+  authors:
+  - Burc Gokden
+  license: Apache-2.0
+  responsible_maintainers:
+  - Burc Gokden
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.RA
+  - cs.LG
+  msc2020:
+  - 15A03
+  - 68T07
+sources:
+- title: Tensor Restriction and Next-Token Response in Power Law Graph Attention
+  authors:
+  - Burc Gokden
+  type: paper
+  id: arXiv:2612.25854v1
+  location: https://arxiv.org/abs/2612.25854v1
+  relationship: formalizes
+  note: Theorems 4.1, 4.2 and 4.3, selected differential, measurement and dimension arguments.
+- title: 'PLDR-LLM: Large language model from power law decoder representations'
+  authors:
+  - Burc Gokden
+  id: arXiv:2410.16703v1
+  type: paper
+  relationship: background
+  note: Section 2.1 on the model setting.
+- title: 'Power Law Graph Attention and PLDR-LLMs: Mathematical Foundations, Training Dynamics, and Predictive
+    Inference'
+  authors:
+  - Burc Gokden
+  id: ISBN:979-8-9984065-6-0
+  type: book
+  relationship: background
+  note: Volume I, equations 2.3 to 2.8, for the operator underlying the application.
+related_formalizations:
+- id: https://github.com/burcgokden/PLDR-LLM-Tensor-Geometry/tree/423284acdc9763b8d3bf08ec21499f97377474fa
+  relationship: builds-on
+  note: The earlier Response and Panel modules establish Gram expansion, a general quadratic derivative, Vandermonde
+    inversion, cyclic kernel and anchored mean results. The shared real recovery modules supply the label threshold.
+status:
+  scope: At width d ≥ 3, cyclic moments attain the minimum floor(d/2)+1 calls with d coordinates each.
+    Specified trainable analytic decoders realize visibility on an open dense parameter set under layout,
+    rotation and frame hypotheses. Orthogonal changes to earlier queries reveal the centered Gram response
+    through a mixed derivative. With nonempty probes, full rank on the symmetric quotient characterizes
+    reversibility and preserves every feasible label count.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.3-Astra
+    framework: OpenAI Codex
+    tool_setup: The original paper discloses assistance with arguments, writing, Lean proofs and numerical tests.
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Codex ported selected proofs to Lean and Mathlib 4.37.0, developed new proofs and prepared
+      independent statements. It combined related projects and compared the results with the earlier statements.
+    prompting_notes: Burc Gokden requested complete formalizations of selected manuscript results and
+      related extensions in one repository.
+  spend_usd: not tracked
+  notes: Burc Gokden is the source author and directed the scope. An AI agent prepared this port and the additional
+    proofs. The new proofs differentiate the actual Gram perturbation, define the augmented measurement matrix,
+    derive a call bound for arbitrary linear measurements, prove analytic transfer from a convergent sequence
+    of left transforms, and complete the orientation and anchor argument. Additional proofs construct orthonormal
+    frames, compute derivatives and quotient dimensions, handle tensor powers, and derive the metric limits, covariance
+    and suffix lemmas and the generic window implication. We group equal token values in the softmax, differentiate
+    their masses, recover the active score differential and realize both panels by shared projections with a query
+    bias. Analyticity then gives generic injectivity.
+fidelity:
+  divergences: Theorem 4.1 is proved through full-rank reversibility, ordinary monotone prices and equality of
+    feasible auxiliary dimensions. The full-rank numerical minimum is proved at every tensor power for width at
+    least three. For Theorems 4.2 and 4.3 the network proof uses analytic branch functions and scalar weights.
+    The family must allow the indicated weight settings with inactive branch output matrices zero. The proof derives
+    the forward identities and joint analyticity of the logits. The repeated panels use orthogonal rotations composing
+    by addition of offsets, without eigenvalue minus one at the specified offsets. The adjacent-plane formula
+    proves the rotation identities, and distinct frequency nodes give simultaneous generic query ranks for chronological
+    calls in all three schedules. The weight construction includes the two SwiGLU blocks per metric residual unit.
+    A routed model derives the regularity assumptions for earlier attention and gated blocks and parallel heads.
+    Weight selectors are continuous linear maps. The allowed finite masks include the current position and admit
+    a causal choice. The additional logOdds identity relates the measurement coordinates without any derivative
+    or metric-preservation assumption.
+review:
+  status: agent-reviewed
+  notes: OpenAI Codex checked the theorem statements and Lean proofs.
+alignment:
+  statements:
+  - source: Theorem 4.1, mixed derivative
+    lean: PLGAVisibility.mixedResponse
+    module: Solution
+    status: proved
+    note: For an orthonormal perturbation frame perpendicular to Q, the mixed derivative of a smooth Gram readout
+      is its differential on the symmetric cross term.
+  - source: Theorem 4.2, cyclic test
+    lean: PLGAVisibility.cyclicInjective
+    module: Solution
+    status: proved
+    note: Distinct real nodes make the augmented cyclic measurement injective on the full symmetric coordinate
+      space.
+  - source: Theorem 4.2, dimension bound
+    lean: PLGAVisibility.callMinimum
+    module: Solution
+    status: proved
+    note: A linear array with d readings per call and one scalar constraint can be injective only with at least
+      floor(d/2)+1 calls.
+  - source: Theorem 4.2, analytic continuation step
+    lean: PLGAVisibility.analyticTransfer
+    module: Solution
+    status: proved
+    note: An entrywise real analytic family is injective on an open dense set if a sequence of left transforms
+      converges to the cyclic array.
+  - source: Theorem 4.3, selected entries
+    lean: PLGAVisibility.anchorKernel
+    module: Solution
+    status: proved
+    note: For a symmetric matrix of total sum zero, vanishing centered entries along the anchor row off the diagonal
+      and at least one orientation of each remaining pair, including the remaining diagonal, force zero.
+  - source: Theorem 4.3, reduced output dimension
+    lean: PLGAVisibility.narrowCount
+    module: Solution
+    status: proved
+    note: With d minus one readings per call, the dimension inequality has the exact threshold floor((d+3)/2).
+  - source: Theorem 4.1, both differentials
+    lean: PLGAVisibility.centeredResponse
+    module: Solution
+    status: proved
+    note: The first differential vanishes and half the mixed derivative equals the differential on the centered
+      symmetric projection. Constant-shift invariance is explicit.
+  - source: Theorem 4.1, dimension
+    lean: PLGAVisibility.centeredDimension
+    module: Solution
+    status: proved
+    note: The symmetric space perpendicular to the constant matrix has one fewer dimension than the unordered-pair
+      space.
+  - source: Theorem 4.1, reversibility
+    lean: PLGAVisibility.reversible
+    module: Solution
+    status: proved
+    note: For a nonempty finite probe type, mutual restriction by linear maps holds exactly at full
+      projected rank.
+  - source: Theorem 4.1, ordinary prices
+    lean: PLGAVisibility.priceEquality
+    module: Solution
+    status: proved
+    note: Full rank forces agreement of every ordinary price monotone under the two sitewise restrictions.
+  - source: Theorem 4.1, finite-power cost equivalence
+    lean: PLGAVisibility.sameWireSizes
+    module: Solution
+    status: proved
+    note: Full rank gives identical feasible auxiliary dimensions at each regrouped tensor power for the two coefficient
+      arrays.
+  - source: Theorem 4.2 and 4.3, per-call obstruction
+    lean: PLGAVisibility.throughCalls
+    module: Solution
+    status: proved
+    note: An injective differential factoring through k rows of b numbers each requires at least the dimension
+      of the quotient.
+  - source: Theorem 4.2, exact dimension threshold
+    lean: PLGAVisibility.wideCount
+    module: Solution
+    status: proved
+    note: The dimension inequality with all feature columns gives the threshold floor of half the width plus one.
+  - source: Theorem 4.3, dimension constraints
+    lean: PLGAVisibility.modelAndVocab
+    module: Solution
+    status: proved
+    note: At the fewest calls with full score rows, the dimension inequality gives the sharp arithmetic thresholds
+      for model width and vocabulary.
+  - source: Theorem 4.3, window necessity at maximal rank
+    lean: PLGAVisibility.windowBound
+    module: Solution
+    status: proved
+    note: At maximal query rank, an orthonormal earlier-query frame with the specified number of columns needs
+      at least the sum of that count and the feature width in earlier positions.
+  - source: Theorem 4.3, repeated-symbol test
+    lean: PLGAVisibility.anchorArray
+    module: Solution
+    status: proved
+    note: The explicit Vandermonde panel with one inactive column is injective after adding the scalar constraint,
+      including two active columns.
+  - source: Theorem 4.2 and 4.3, metric limit
+    lean: PLGAVisibility.activationLimit
+    module: Solution
+    status: proved
+    note: For either tying choice and any nonempty stack of positive floors, the normalized score-row differential
+      converges to the masked centered row test.
+  - source: Theorem 4.2, metric witness for both tying choices
+    lean: PLGAVisibility.wideWitness
+    module: Solution
+    status: proved
+    note: With the cyclic bias or exponent mask, the normalized metric differential has independent columns for
+      all sufficiently small native Grams along the sequence.
+  - source: Theorem 4.3, metric witness for both tying choices
+    lean: PLGAVisibility.narrowWitness
+    module: Solution
+    status: proved
+    note: The corresponding metric differential with one inactive column converges to the anchor array and is
+      eventually injective.
+  - source: Theorem 4.3, repeated keys
+    lean: PLGAVisibility.keyCovariance
+    module: Solution
+    status: proved
+    note: Positive mass on the zero symbol and all active symbols yields invertible key-value covariance when
+      the relative orthogonal rotation has no minus-one eigenvector.
+  - source: Theorem 4.2 and 4.3, suffix factors up to positive scale
+    lean: PLGAVisibility.suffixCompression
+    module: Solution
+    status: proved
+    note: Compressing two radial factors with a shared radial direction to an isometric key span preserves injectivity.
+  - source: Theorem 4.2 and 4.3, analytic transfer with postprocessing
+    lean: PLGAVisibility.postprocessed
+    module: Solution
+    status: proved
+    note: An analytic matrix family is generically injective when its transformed values factor through a panel
+      and a postprocessing map with injective limits.
+  - source: Theorem 4.1, existence of intervention frames
+    lean: PLGAVisibility.orthogonalFrame
+    module: Solution
+    status: proved
+    note: At the sufficient window length there is an orthonormal left-null frame, and the entire Gram increment
+      is the probe Gram.
+  - source: Theorem 4.3, generic window bound with a rotary witness
+    lean: PLGAVisibility.genericWindow
+    module: Solution
+    status: proved
+    note: An analytic query family with a complex Vandermonde witness has maximal rank on an open dense set. The
+      intervention then needs at least the sum of feature width and probe count in earlier positions.
+  - source: Theorem 4.2, cyclic decoder realization
+    lean: PLGAVisibility.decoderWitness
+    module: Solution
+    status: proved
+    note: A centered orthonormal embedding and shared query, key and value projections yield an injective centered
+      logit differential for the explicit cyclic decoder.
+  - source: Theorem 4.2, genericity for the explicit decoder
+    lean: PLGAVisibility.genericDecoder
+    module: Solution
+    status: proved
+    note: The explicit cyclic decoder has an injective centered Gram derivative on an open dense set of embeddings
+      and shared projections.
+  - source: Theorem 4.2, transfer to larger analytic families
+    lean: PLGAVisibility.genericExtension
+    module: Solution
+    status: proved
+    note: Generic injectivity passes to an analytic family that realizes the decoder outputs on the selected symbols
+      up to a common shift.
+  - source: Theorem 4.3, affine rotary query and generic window bound
+    lean: PLGAVisibility.affineWindow
+    module: Solution
+    status: proved
+    note: For arbitrary fixed hidden states and distinct rotary nodes the affine query projection generically
+      has maximal rank. Repeated hidden states are allowed.
+  - source: Theorems 4.1 and 4.3, exact generic frame criterion
+    lean: PLGAVisibility.allFrames
+    module: Solution
+    status: proved
+    note: For analytic hidden states and distinct rotary nodes, one open dense set of parameters supports exactly
+      the frame sizes allowed by the earlier window length.
+  - source: Theorem 4.3, cyclic panel with repeated symbols
+    lean: PLGAVisibility.repeatedCyclic
+    module: Solution
+    status: proved
+    note: The repeated cyclic panel has an injective centered Gram derivative on an open dense set of embeddings
+      and shared projections including a query bias.
+  - source: Theorem 4.3, anchor panel with repeated symbols
+    lean: PLGAVisibility.repeatedAnchor
+    module: Solution
+    status: proved
+    note: The anchor panel has generic full rank with one unused feature coordinate and includes the zero-symbol
+      endpoint when there are two positive symbols.
+  - source: Theorem 4.2, trainable network with distinct probes
+    lean: PLGAVisibility.networkDistinct
+    module: Solution
+    status: proved
+    note: For either tying choice and any vocabulary containing the specified symbols, the assigned panel has
+      generically injective centered logit differential.
+  - source: Theorem 4.3, repeated cyclic probes in the network
+    lean: PLGAVisibility.networkCyclic
+    module: Solution
+    status: proved
+    note: The repeated cyclic panel has generic full rank in the analytic residual network with at least one more
+      model coordinate than feature coordinates.
+  - source: Theorem 4.3, repeated anchor probes in the network
+    lean: PLGAVisibility.networkAnchor
+    module: Solution
+    status: proved
+    note: With one unused feature coordinate, the anchor panel has generic full rank even at one head and the
+      smallest prescribed vocabulary.
+  - source: Theorems 4.2 and 4.3, necessary call count
+    lean: PLGAVisibility.networkBound
+    module: Solution
+    status: proved
+    note: Every injective panel satisfies the simultaneous score, centered model dimension and centered vocabulary
+      bounds at every choice of weights.
+  - source: Theorem 4.1, native Gram intervention
+    lean: PLGAVisibility.networkResponse
+    module: Solution
+    status: proved
+    note: The first derivative vanishes and half the mixed derivative equals the projected Gram differential.
+      The initial metric layer applies row normalization before the trainable residual units.
+  - source: Theorems 4.2 and 4.3, adjacent rotary coordinates
+    lean: PLGAVisibility.adjacentRotation
+    module: Solution
+    status: proved
+    note: The concrete adjacent rotations act on the reindexed vector by the prescribed two-coordinate formula,
+      fix the unpaired coordinate and are orthogonal.
+  - source: Theorem 4.3, relative positions
+    lean: PLGAVisibility.adjacentReuse
+    module: Solution
+    status: proved
+    note: The adjacent rotations satisfy the repeated-panel rotation laws under the stated exclusion of the eigenvalue
+      minus one at positive offsets.
+  - source: Theorem 4.3, earlier query windows
+    lean: PLGAVisibility.networkFrames
+    module: Solution
+    status: proved
+    note: For distinct rotary nodes the actual earlier query matrices simultaneously have maximal rank on one
+      open dense set of network parameters. All frame lengths have the sharp threshold there.
+  - source: Theorems 4.1 to 4.3, analytic decoder weights
+    lean: PLGAVisibility.trainableWeights
+    module: Solution
+    status: proved
+    note: The independent weight coordinates admit all required settings. Two SwiGLU blocks per metric residual
+      unit, a gated suffix and finite scalar computations for the other heads and earlier branches satisfy the
+      regularity hypotheses.
+  - source: Theorem 4.1, full-rank response at every power
+    lean: PLGAVisibility.exactResponse
+    module: Solution
+    status: proved
+    note: For nonempty probes, width at least three and a nonempty finite token alphabet, full rank gives
+      exactly the budgets at or above the centered ceiling.
+  - source: Theorem 4.3, chronology of the repeated probes
+    lean: PLGAVisibility.repeatedOrder
+    module: Solution
+    status: proved
+    note: The cyclic and anchor schedules give consecutive positions with the displayed endpoint, including the
+      last zero of the smallest anchor panel.
+  - source: Theorem 4.2, chronology of the distinct probes
+    lean: PLGAVisibility.distinctOrder
+    module: Solution
+    status: proved
+    note: The tied prefixes and untied calls use exactly the specified rotations and position sums.
+  - source: Theorems 4.2 and 4.3, chronological query matrices
+    lean: PLGAVisibility.orderedFrames
+    module: Solution
+    status: proved
+    note: On one open dense set the earlier query matrices in chronological order have maximal rank and the frame
+      threshold is exact.
+  - source: Theorems 4.2 and 4.3, input states
+    lean: PLGAVisibility.routedStates
+    module: Solution
+    status: proved
+    note: The states used in the network readout agree with a recursive evaluation of the earlier residual layers.
+  - source: Theorems 4.2 and 4.3, regularity of the routed model
+    lean: PLGAVisibility.routedTraining
+    module: Solution
+    status: proved
+    note: Earlier attention and feed-forward blocks and parallel heads have analytic dependence on trainable weights.
+      The required settings are attainable.
+  - source: Theorems 4.2 and 4.3, necessary dimension
+    lean: PLGAVisibility.routedDimension
+    module: Solution
+    status: proved
+    note: For any routed panel with an injective readout differential, the number of calls times the per-call
+      capacity bounds the centered dimension.
+  - source: Theorem 4.3, simultaneous visibility and query frames
+    lean: PLGAVisibility.routedFrames
+    module: Solution
+    status: proved
+    note: In the trainable family with free query bias, an observable ordered panel with distinct rotary
+      nodes gives a common open dense set for injectivity and the rank and frame criterion in every
+      earlier window.
+  - source: Theorem 4.2, distinct symbols
+    lean: PLGAVisibility.routedDistinct
+    module: Solution
+    status: proved
+    note: The distinct panel has generic full rank with trainable earlier and parallel heads, for either tying
+      choice.
+  - source: Theorem 4.3, cyclic repetition
+    lean: PLGAVisibility.routedCyclic
+    module: Solution
+    status: proved
+    note: With d ≥ 3, at least two probes, model width ≥ d + 1 and the specified rotation law, the
+      repeated cyclic panel has generic full rank in the routed family.
+  - source: Theorem 4.3, anchor repetition
+    lean: PLGAVisibility.routedAnchor
+    module: Solution
+    status: proved
+    note: The anchor panel has generic full rank in the routed model, including the smallest anchor schedule.
+  - source: Supplement to Theorem 4.1, log odds
+    lean: PLGAVisibility.logOdds
+    module: Solution
+    status: proved
+    note: For a finite nonempty vocabulary, centering log probabilities gives centered logits. Log odds are their
+      pairwise differences and averaging those differences recovers each centered logit.
+acknowledgements: We thank the maintainers of Lean, Mathlib and the Lean formalization template.
+  The repository NOTICE identifies the upstream revisions.

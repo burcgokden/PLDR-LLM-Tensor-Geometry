@@ -1,4 +1,8 @@
-import PLDRGeometry.Wires
+module
+
+public import PLDRGeometry.Wires
+
+@[expose] public section
 
 /-! The symmetric polarization of the Gram calculation. All inner products
 below are for one token block. The common replication factor s cancels
@@ -19,8 +23,7 @@ theorem wire_norm (P : Matrix I I ℝ) :
 
 theorem swapped_norm (P : Matrix I I ℝ) :
     dot (swapped P) (swapped P) = Fintype.card I * (P * Pᵀ).trace := by
-  simp only [dot_entries,swapped,Matrix.of_apply,ite_mul,mul_ite,zero_mul,mul_zero,
-    ite_self]
+  simp only [dot_entries,swapped,Matrix.of_apply,ite_mul,mul_ite,zero_mul,mul_zero]
   simp
   rw [← Finset.mul_sum, sum_comm]
   simp [trace,Matrix.mul_apply]
@@ -100,7 +103,7 @@ structure Equilateral (I : Type) [DecidableEq I] [Fintype I] (base : ℝ)
 theorem canonical_norm (I K : Type) [Fintype I] [Fintype K] [DecidableEq I] [DecidableEq K] :
     dot (wire (1 : Matrix K K ℝ) : Block I K) (wire 1) =
       (Fintype.card I : ℝ) * Fintype.card K := by
-  simp [dot,wire,ite_mul,mul_ite,apply_ite Matrix.trace,apply_ite Matrix.transpose]
+  simp [dot,wire,mul_ite,apply_ite Matrix.trace,apply_ite Matrix.transpose]
 
 variable [Nonempty I] [Nonempty K]
 
@@ -148,7 +151,7 @@ theorem polar_bounds {s : ℝ} (hs : 0 < s)
       apply (Real.logb_le_logb (by norm_num : (1:ℝ) < 2) (by positivity) (by positivity)).mpr
       calc
         _ ≤ ((d+1)*k/2) * (d*k) / ((d+1)*k/2)^2 := by gcongr
-        _ = _ := by field_simp; ring
+        _ = _ := by field_simp
     have hc := p.corr V hvp
     have hm := p.local_map Jᵀ Z (nonzero_of_pair hvp)
     change p.H K V ≤ p.H I Z at hm

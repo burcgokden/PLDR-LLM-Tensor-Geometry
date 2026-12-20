@@ -1,0 +1,231 @@
+version: v0.4
+project:
+  name: Real recovery and Euclidean price bounds for polarized Gram tensors
+  description: One fixed second map and signed permutations at input one give a cover at the optimal
+    exponential rate. For width w ≥ 3, a finite nonempty token set and N ≥ 0, the unrestricted real label
+    minimum is ⌈(w²/r)^N⌉ for r = w(w+1)/2 minus one for centering. Under the local price axioms, the
+    optimal centered support entropy improves the lower bound on Euclidean price. The exact price remains
+    open.
+  authors:
+  - Burc Gokden
+  license: Apache-2.0
+  responsible_maintainers:
+  - Burc Gokden
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.RA
+  msc2020:
+  - 15A69
+  - 15A03
+  - 94A17
+sources:
+- title: Tensor Restriction and Next-Token Response in Power Law Graph Attention
+  authors:
+  - Burc Gokden
+  type: paper
+  id: arXiv:2612.25854v1
+  location: https://arxiv.org/abs/2612.25854v1
+  relationship: formalizes
+  note: Section 6.4, Corollary 6.5 and the slice ranks in Theorem 6.4. Section 6.3, Proposition 6.2, Lemma 6.3
+    and Theorem 6.4
+- title: Efficient algorithms for tensor scaling, quantum marginals and moment polytopes
+  authors:
+  - Peter Bürgisser
+  - Cole Franks
+  - Ankit Garg
+  - Rafael Oliveira
+  - Michael Walter
+  - Avi Wigderson
+  id: arXiv:1804.04739
+  type: paper
+  relationship: background
+  note: Tensor scaling and prescribed marginals.
+- title: On non-commutative rank and tensor rank
+  authors:
+  - Harm Derksen
+  - Visu Makam
+  id: arXiv:1606.06701
+  type: paper
+  relationship: background
+  note: Definition 1.5 on rectangular blow-ups.
+- title: Universal points in the asymptotic spectrum of tensors
+  authors:
+  - Matthias Christandl
+  - Péter Vrana
+  - Jeroen Zuiddam
+  id: arXiv:1709.07851v3
+  type: paper
+  relationship: background
+  note: Tight supports and asymptotic subrank, Theorem 4.4 and equation (29).
+related_formalizations:
+- id: https://github.com/burcgokden/PLDR-LLM-Tensor-Geometry/tree/423284acdc9763b8d3bf08ec21499f97377474fa
+  relationship: builds-on
+  note: The earlier Lean release supplies signed averaging, greedy coverage, slice projectors, one-copy recovery
+    and token restoration. The real construction uses shared integral modules and a binary certificate. The price
+    argument uses the same coefficient conventions.
+status:
+  scope: One fixed second map and signed permutations at input one give a cover at the optimal exponential
+    rate. For width w ≥ 3, a finite nonempty token set and N ≥ 0, the unrestricted real label minimum is
+    ⌈(w²/r)^N⌉ for r = w(w+1)/2 minus one for centering. Under the local price axioms, the optimal
+    centered support entropy improves the lower bound on Euclidean price. The exact price remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.3-Astra
+    framework: OpenAI Codex
+    tool_setup: The original paper discloses assistance with arguments, writing, Lean proofs and numerical tests.
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Codex ported selected proofs to Lean and Mathlib 4.37.0, developed new proofs and prepared
+      independent statements. It combined related projects and compared the results with the earlier statements.
+    prompting_notes: Burc Gokden requested complete formalizations of selected manuscript results and
+      related extensions in one repository.
+  spend_usd: not tracked
+  notes: Burc Gokden is the source author and directed the scope. An AI agent prepared this port and the additional
+    proofs. The new rank proof counts unordered pairs, removes one coordinate in the centered case and uses the
+    trace of a balanced projection for the reverse inequality. It gives a dimension bound with no unknown matrix
+    ranks. A separate argument takes the minimum over local maps and proves its exact asymptotic rate. The scalar
+    extension proof reindexes the tensor legs, converts rational identities to real ones and packs the common
+    index. The integral constructions are included locally. Over the rationals a nonzero compressed determinant
+    in each block suffices. Each failed system admits a line of annihilators. Counting these over a large prime
+    field removes the additive reserve from the two capacity tests for rational recovery. In the square range,
+    pivot records and a rational choice of free coordinates in the kernel give two bounds on the parameters of
+    a test. The smaller bound excludes all nonzero annihilators of a generic tuple. Specialization preserves one
+    nonzero compression determinant. The resulting inverse may have denominators. Hash, Matching, Prices, Balance,
+    Orbit and Entropy prove the tight-support bound using finite-field hashing, the Behrend bound from Mathlib,
+    collision counting, regular support orbits and relative entropy. No diagonal-extraction theorem is assumed.
+    PairLaw, UniformLaw and Optimal compute the laws. The product of the three optimal marginal probabilities
+    is constant on supported triples. Summing three relative entropy inequalities therefore proves global optimality.
+    FeaturePrice invokes the explicit rational extraction and constructs the output map from matrix units. PolarPrice
+    converts from natural logarithms to bits.
+fidelity:
+  divergences: The one-copy and asymptotic statements of Corollary 6.5 hold for all widths and both forms. The
+    real minimum at every power is the ceiling. The proof uses a binary certificate at centered width four and
+    power four and a characteristic-zero incidence count at large powers. Width is d + 2 and true selects centering.
+    Any nonempty finite token alphabet is allowed. Price records the local consequences of calibration for the
+    three sites in natural units, including restrictions, tensor powers, diagonal calibration and attaching independent
+    wires. A price on the entire plane supplies these laws by restriction. The site coefficients are half the
+    two incident lengths minus half the opposite length. The result does not determine the exact price or assume
+    continuity. The flattening proof uses a coordinate filtration for row elimination. In tensor powers the permutation
+    classes of the pivot words isolate the leading coefficients. The entropy bound on those classes suffices without
+    interpolation or continuity. Rotation transports each price system with the sites.
+review:
+  status: agent-reviewed
+  notes: OpenAI Codex checked the theorem statements and Lean proofs.
+alignment:
+  statements:
+  - source: §6.4, covering construction
+    lean: PLGACover.recovery
+    module: Proofs.Recovery
+    status: proved
+    note: A single second map works at all powers with a sufficient budget for signed permutations at input
+      one. Each list and output map precede the token choice.
+  - source: §6.4, output cut in Corollary 6.5
+    lean: PLGACover.sliceRank
+    module: Proofs.Recovery
+    status: proved
+    note: The output rank is the Nth power of the unordered pair count, reduced by one before exponentiation for
+      centering.
+  - source: Corollary 6.5, necessary condition
+    lean: PLGACover.necessaryLabels
+    module: Proofs.Recovery
+    status: proved
+    note: For nonempty tokens, every recovery obeys the output rank inequality, even when the two input legs are
+      processed jointly.
+  - source: Corollary 6.5, asymptotic rate
+    lean: PLGACover.optimalRate
+    module: Proofs.Recovery
+    status: proved
+    note: The minimum over all separate input maps and output maps has binary cost per copy converging to log
+      base two of d squared over r. Each copy can have any fixed nonempty token alphabet.
+  - source: Corollary 6.5, one-copy necessity
+    lean: PLGACover.oneFails
+    module: Proofs.Recovery
+    status: proved
+    note: At least two labels are necessary in the one-copy feature problem, even allowing a joint input map and
+      arbitrary projection matrix.
+  - source: Corollary 6.5, one-copy sufficiency
+    lean: PLGACover.twoSuffice
+    module: Proofs.Recovery
+    status: proved
+    note: For either ordinary or centered one-copy features, two labels suffice with the second input unchanged.
+  - source: Corollary 6.5, extension of scalars
+    lean: PLGACover.extendScalars
+    module: Proofs.Recovery
+    status: proved
+    note: Any integer site solution on the rational tensor gives a real restriction with the same number of labels,
+      including arbitrary token mixing.
+  - source: Corollary 6.5, uniform finite bounds
+    lean: PLGACover.finiteBounds
+    module: Proofs.Recovery
+    status: proved
+    note: For both forms and all powers, the real minimum is the stated ceiling or one more. A site solution exists
+      at the upper endpoint.
+  - source: Corollary 6.5, finite equality in the specified range
+    lean: PLGACover.exactMinimum
+    module: Proofs.Recovery
+    status: proved
+    note: Throughout the explicit arithmetic range, the unrestricted minimum equals the ceiling and every larger
+      dimension is feasible.
+  - source: Corollary 6.5, first two powers
+    lean: PLGACover.firstAndSecond
+    module: Proofs.Recovery
+    status: proved
+    note: For every feature width and either projection, the one-copy unrestricted minimum is two, and the two-copy
+      minimum equals the ceiling.
+  - source: Corollary 6.5, two rational blocks
+    lean: PLGACover.blockMinimum
+    module: Proofs.Recovery
+    status: proved
+    note: The unrestricted real minimum is exact whenever the two rectangular tests pass, even if the integral
+      recurrence does not apply.
+  - source: Corollary 6.5, checked range of powers and widths
+    lean: PLGACover.finiteWindow
+    module: Proofs.Recovery
+    status: proved
+    note: Both forms attain the ceiling through power 11 at every width and through power 256 at widths 3 to 64.
+  - source: Corollary 6.5, exact real recovery at every power
+    lean: PLGACover.allPowers
+    module: Proofs.Recovery
+    status: proved
+    note: For either projection and any nonempty token space the ceiling is the minimum. A label count is feasible
+      exactly when it is at least that minimum.
+  - source: Section 6.3, Proposition 6.2, Lemma 6.3 and Theorem 6.4
+    lean: PLGAPrice.flattening_price
+    module: Proofs.RotatePrice
+    status: proved
+    note: Proves Lemma 6.3 for all three cuts of a nonzero real tensor on the unit triangle.
+  - source: Section 6.3, Proposition 6.2, Lemma 6.3 and Theorem 6.4
+    lean: PLGAPrice.tight_scalar
+    module: Proofs.PolarPrice
+    status: proved
+    note: Proves Proposition 6.2 for any law on a tight support and all nonnegative site coefficients.
+  - source: Section 6.3, Proposition 6.2, Lemma 6.3 and Theorem 6.4
+    lean: PLGAPrice.polarized_prices
+    module: Proofs.PolarPrice
+    status: proved
+    note: Proves both inequalities and the strict improvement over recovery for either polarization.
+  - source: Section 6.3, Proposition 6.2, Lemma 6.3 and Theorem 6.4
+    lean: PLGAPrice.centered_optimum
+    module: Proofs.Optimal
+    status: proved
+    note: Calculates and attains the maximum over all laws on the centered support, including the incident mass.
+  - source: Section 6.3, Proposition 6.2, Lemma 6.3 and Theorem 6.4
+    lean: PLGAPrice.centered_price
+    module: Proofs.PolarPrice
+    status: proved
+    note: For a nonempty token set and a price satisfying the half-weight axioms, restoring the token
+      wire yields the optimized lower bound in bits.
+acknowledgements: We thank the maintainers of Lean, Mathlib and the Lean formalization template.
+  The repository NOTICE identifies the upstream revisions.

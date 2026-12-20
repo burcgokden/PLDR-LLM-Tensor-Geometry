@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Coordinate model over the reals. Vectors are functions on finite types.
     A Gram matrix may come from any number of token positions. -/
@@ -51,7 +55,6 @@ theorem center_eq_iff [Nonempty I] (x y : I → ℝ) :
       unfold mean
       simp only [hc, sum_add_distrib, sum_const, card_univ, nsmul_eq_mul]
       field_simp
-      ring
     funext i
     unfold center
     rw [hm, hc]
@@ -98,12 +101,13 @@ theorem radial_injective {ε : ℝ} (he : 0 < ε) :
   have hi := congrFun h i
   unfold radial at hi
   rw [hd] at hi
-  exact (div_left_inj' (denom_pos he y).ne').mp hi
+  exact (div_left_inj₀ (denom_pos he y).ne').mp hi
 
 theorem sum_center [Nonempty I] (x : I → ℝ) : ∑ i, center x i = 0 := by
   have h : (Fintype.card I : ℝ) ≠ 0 := by positivity
   simp only [center, mean, sum_sub_distrib, sum_const, card_univ, nsmul_eq_mul]
   field_simp
+  ring
 
 def AtMostOneZero (γ : I → ℝ) : Prop :=
   ∀ i j, γ i = 0 → γ j = 0 → i = j
@@ -145,7 +149,7 @@ theorem centered_gain_lower (v γ : I → ℝ) (j : I) {g : ℝ}
   have all : sq v ≤ (Fintype.card I : ℝ) * ∑ i ∈ rest, (v i)^2 := by
     rw [sq, ← univ.sum_erase_add (fun i => v i ^ 2) (mem_univ j), ← count,
         add_mul, one_mul, add_comm]
-    exact add_le_add_right missing _
+    exact add_le_add_left missing _
   have kept : g^2 * (∑ i ∈ rest, (v i)^2) ≤ sq (fun i => γ i * v i) := by
     rw [mul_sum]
     apply le_trans (b := ∑ i ∈ rest, (γ i * v i)^2)

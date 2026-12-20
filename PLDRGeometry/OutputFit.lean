@@ -1,4 +1,8 @@
-import PLDRGeometry.Rows
+module
+
+public import PLDRGeometry.Rows
+
+@[expose] public section
 
 /- Finite calculations for a unit input direction and a constant output.
    Indices X, I and O denote input coordinates, calls and output coordinates.
@@ -110,7 +114,6 @@ theorem score_pairs (s : I → ℝ) (d : ℝ) (hd : 0 < d) :
   have hk : (0 : ℝ) < Fintype.card I := by positivity
   rw [scalar_pairs s]
   field_simp
-  ring
 
 /-- Decompose the loss of an arbitrary common map in one output basis. -/
 theorem fixed_map_loss (J : O → X → I → ℝ) (A : O → X → ℝ) :
@@ -268,7 +271,6 @@ theorem fit_signed_sq (X L : J → ℝ) (b r s : ℝ) (hb : 0 < b)
   simp only [he, sum_sub_distrib, sum_add_distrib]
   rw [← sum_mul, ← mul_sum, ← mul_sum, ← hr]
   field_simp
-  ring
 
 /-- Remove the square root in the strict proximity test, given a positive bracket.
 The finite coordinate arrays are inputs. Decoding their stored entries is external. -/

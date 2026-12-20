@@ -1,5 +1,9 @@
-import Mathlib
-import PLDRGeometry.WireRate
+module
+
+public import Mathlib
+public import PLDRGeometry.WireRate
+
+@[expose] public section
 
 /-! Exact finite conclusions and real scalar consequences of the price laws. -/
 namespace PLDR.Consequences
@@ -42,7 +46,6 @@ theorem middle_mask (a b hi hj hij : ℝ) :
 theorem distortion_cap (n q θ loss : ℝ) (hn : 0 < n)
     (h : θ*n-loss ≤ q) : 1-q/n ≤ 1-θ+loss/n := by
   field_simp [hn]
-  apply (div_le_div_iff_of_pos_right hn).mpr
   linarith
 /-- For a component known to each endpoint, all three entropies split
 as the component entropy plus a conditional entropy. The coding and
@@ -72,7 +75,7 @@ theorem uniform_component_iff {I K : Type} [Fintype I] [Fintype K]
     have hq : 0 < (Finset.univ.filter (fun a => (a,j) ∈ A)).card :=
       Finset.card_pos.mpr ⟨x, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hx⟩⟩
     have he := h i j
-    rw [if_neg hij] at he
+    rw [ite_eq_right hij] at he
     exact (Nat.ne_of_gt (Nat.mul_pos hp hq)) he.symm
   · rintro rfl i j
     simp [Fintype.card_prod, Nat.mul_comm]

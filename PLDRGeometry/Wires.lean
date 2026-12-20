@@ -1,4 +1,8 @@
-import PLDRGeometry.Gram
+module
+
+public import PLDRGeometry.Gram
+
+@[expose] public section
 
 /-! The s identical token blocks are represented once. Matrix entries in a
 block carry, in order, the first input feature a, the first output feature i,

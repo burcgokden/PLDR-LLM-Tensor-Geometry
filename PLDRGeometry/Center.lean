@@ -1,4 +1,8 @@
-import PLDRGeometry.Wires
+module
+
+public import PLDRGeometry.Wires
+
+@[expose] public section
 
 /-! An explicit orthonormal frame for the centering projector. Option K
 labels a distinguished coordinate together with the |K| others. -/
@@ -66,16 +70,16 @@ theorem frame_projection (K : Type) [Fintype K] [DecidableEq K] :
       field_simp
     linear_combination (Fintype.card K : ℝ) * h₁ + he
   · simp only [frame,Matrix.of_apply, ← mul_sum,sum_sub_distrib, sum_const,card_univ,
-      nsmul_eq_mul, sum_ite_eq, mem_univ, if_true, reduceCtorEq, if_false, zero_sub]
+      nsmul_eq_mul, sum_ite_eq, mem_univ, ite_true, reduceCtorEq, ite_false, zero_sub]
     simpa only [neg_div] using h₃
   · simp only [frame,Matrix.of_apply, ← sum_mul,sum_sub_distrib, sum_const,card_univ,
-      nsmul_eq_mul, sum_ite_eq, mem_univ, if_true, reduceCtorEq, if_false, zero_sub]
+      nsmul_eq_mul, sum_ite_eq, mem_univ, ite_true, reduceCtorEq, ite_false, zero_sub]
     rw [mul_comm]
     simpa only [neg_div] using h₃
   · rename_i a b
     simp only [frame,Matrix.of_apply,Option.some.injEq]
     simp_rw [eq_comm (a := a), eq_comm (a := b)]
     rw [frame_dot,h₂]
-    simp [neg_div,sub_eq_add_neg,eq_comm]
+    simp [neg_div,sub_eq_add_neg]
 
 end PLDR.Wires

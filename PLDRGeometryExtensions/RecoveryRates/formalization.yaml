@@ -1,0 +1,238 @@
+version: v0.4
+project:
+  name: Bilinear recovery rates and separation of Gram extensions
+  description: For rectangular matrix spaces over any field, minimum dimension expansion multiplies under
+    tensor products. For bilinear recovery with equal input dimensions d > 0, a nonempty finite token
+    alphabet and a common second map, zero expansion precludes recovery at every positive power. At positive
+    expansion h the Nth root of the minimum label count tends to d/h. Over the integers h is the least
+    expansion among prime reductions. Gram extensions with identical one-copy diagonal data and flattening
+    ranks can have exponentially different costs.
+  authors:
+  - Burc Gokden
+  license: Apache-2.0
+  responsible_maintainers:
+  - Burc Gokden
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.RA
+  msc2020:
+  - 15A69
+  - 15A18
+  - 15B36
+sources:
+- title: Tensor Restriction and Next-Token Response in Power Law Graph Attention
+  authors:
+  - Burc Gokden
+  type: paper
+  id: arXiv:2612.25854v1
+  location: https://arxiv.org/abs/2612.25854v1
+  relationship: adapts
+  note: Proofs.Generic adapts the integer construction of Theorem C.1 at the symmetric endpoint.
+    The lemma generic_det uses its feature maps to build a polynomial determinant that equals one
+    at that endpoint. The general expansion and rate theorems extend the manuscript.
+    Proofs.Multiply treats arbitrary subspaces. Proofs.PrimeLower identifies a worst prime.
+    The interpolation, triangular limit and norm estimates include an explicit width-64 separation.
+related_formalizations:
+- id: https://github.com/burcgokden/PLDR-LLM-Tensor-Geometry/tree/423284acdc9763b8d3bf08ec21499f97377474fa
+  relationship: builds-on
+  note: Selected proofs and notation were ported to Lean 4.37.0. Integral recovery supplies the symmetric endpoint.
+    This project adds the general rates, interpolation and instability arguments.
+status:
+  scope: For rectangular matrix spaces over any field, minimum dimension expansion multiplies under tensor
+    products. For bilinear recovery with equal input dimensions d > 0, a nonempty finite token alphabet and
+    a common second map, zero expansion precludes recovery at every positive power. At positive expansion h
+    the Nth root of the minimum label count tends to d/h. Over the integers h is the least expansion among
+    prime reductions. Gram extensions with identical one-copy diagonal data and flattening ranks can have
+    exponentially different costs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.3-Astra
+    framework: OpenAI Codex
+    tool_setup: The original paper discloses assistance with arguments, writing, Lean proofs and numerical tests.
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Codex ported selected proofs to Lean and Mathlib 4.37.0, developed new proofs and prepared
+      independent statements. It combined related projects and compared the results with the earlier statements.
+      Codex helped develop the expansion argument, recovery rates, separation examples and norm bounds.
+    prompting_notes: Burc Gokden requested complete formalizations of selected manuscript results and
+      related extensions in one repository.
+  spend_usd: not tracked
+  notes: The true feature width is d+2. The Boolean c selects row centering. T is an arbitrary nonempty finite
+    type, including a token word. Only the first map and the output read the label. The path is t times the symmetric
+    tensor plus 1−t times the reflected upper triangle, projected in either case. The shared module SliceCore.IntegralSolution
+    supplies the exact integer construction at t=1. The file Interpolation proves the prime criterion argument
+    over characteristic zero. The definitions in RateDefs use coordinates on finite free spaces. A tensor is the
+    family of matrices obtained by fixing each first-input basis vector. The outputs submodule is the sum of the
+    images of the restricted second input. The recovers identity is imposed on every basis vector of the first
+    input. Thus it allows all linear site maps and arbitrary mixing of token words. The two input dimensions are
+    equal in the rate theorem. A positive power and a nonempty finite token alphabet are allowed throughout.
+    Codex proved the real path expansion and root rate in Proofs.RealPath by bounding the kernel
+    with pivot coordinates and treating each oriented triangle separately. Both statements are
+    additional library results outside the selected list.
+fidelity:
+  divergences: For the triangular endpoint, fixing one transformed token and the all-zero feature word
+    gives the converse. Integer row differences give the matching upper bound. The generic proof corrects
+    an invertible output polynomial matrix. For the quantitative estimate, truncation by the count of
+    nonzero letters bounds the discarded Frobenius energy. Operator norms use the largest eigenvalue of the
+    real input Gram. Proofs.Interpolation gives the modular argument. Diagonal equality holds at one copy.
+    The polar examples are over the reals and use width d+2. The integral theorem starts with integer coefficients.
+    Applying it directly to the rational polarizations would require a separate integral extraction. Exact finite-power
+    equality in general and effective bounds on coefficient sizes remain outside this result. Rate statements
+    require positive expansion. At zero expansion no positive power is feasible.
+review:
+  status: agent-reviewed
+  notes: OpenAI Codex checked the theorem statements and Lean proofs.
+alignment:
+  statements:
+  - source: Extension in separation.md, coefficient formula for the reflected upper triangle
+    lean: PLGAInterpolation.triangular_entry
+    module: Proofs.Interpolation
+    status: proved
+    note: The triangular weights implement reflection followed by right projection.
+  - source: Extension in separation.md, exact cost of the reflected upper triangle
+    lean: PLGASeparation.endpoint
+    module: Proofs.Triangular
+    status: proved
+    note: At every power the exact threshold for reflected upper-triangle recovery is width to the power N, both
+      over the reals and with integral site maps.
+  - source: Extension in separation.md, the two centered endpoints at width 64 and power 10
+    lean: PLGASeparation.endpoint64
+    module: Proofs.Triangular
+    status: proved
+    note: The two endpoints at centered width 64 and power 10 need 2^60 and 882 labels respectively.
+  - source: Extension in separation.md, flattening ranks along the affine family
+    lean: PLGASeparation.three_ranks
+    module: Proofs.Flattenings
+    status: proved
+    note: All three flattening ranks are constant along the entire real interpolation.
+  - source: Extension in separation.md, agreement on diagonal inputs
+    lean: PLGASeparation.same_diagonal
+    module: Proofs.Flattenings
+    status: proved
+    note: All parameters give identical diagonal evaluations at one copy. General word vectors can distinguish
+      the tensor squares.
+  - source: Extension in separation.md, the symmetric bilinear extension
+    lean: PLGASeparation.symmetry_iff
+    module: Proofs.Flattenings
+    status: proved
+    note: Only the symmetric endpoint is exchange symmetric.
+  - source: Extension in separation.md, fixed-power interpolation, extended to all real parameters
+    lean: PLGASeparation.generic
+    module: Proofs.Generic
+    status: proved
+    note: The fixed-power exceptional set is finite.
+  - source: Extension in separation.md, simultaneous optimality outside a countable exceptional set
+    lean: PLGASeparation.simultaneous
+    module: Proofs.Generic
+    status: proved
+    note: A countable union of exceptional sets suffices for all powers.
+  - source: Extension in separation.md, operator norm obstruction
+    lean: PLGASeparation.instability
+    module: Proofs.Instability
+    status: proved
+    note: Every exact solution obeys the stated Euclidean operator norm lower bound.
+  - source: Extension in separation.md, additional prime criterion for explicit parameters
+    lean: PLGASeparation.explicit
+    module: Proofs.Instability
+    status: proved
+    note: The divisibility criterion gives the optimal budget at specified rational parameters.
+  - source: Extension in separation.md, proof of attainability and minimality in the conditional example
+    lean: PLGASeparation.tenth_power
+    module: Proofs.Instability
+    status: proved
+    note: At parameter 0.1 the centered tenth power at width 64 needs exactly 882 labels.
+  - source: Extension in separation.md, numerical specialization of the operator norm bound
+    lean: PLGASeparation.norm_example
+    module: Proofs.Instability
+    status: proved
+    note: Every such 882-label solution has weighted norm greater than 1,260,000,000.
+  - source: Extension in separation.md, additional explicit sequence approaching the triangular endpoint
+    lean: PLGASeparation.approach
+    module: Proofs.Instability
+    status: proved
+    note: A concrete sequence of parameters at width 64 approaches zero and works at all positive powers.
+  - source: Extension in rates.md, least subspace expansion
+    lean: BilinearRates.expansion_minimum
+    module: Proofs.ExamplesRates
+    status: proved
+    note: The minimum defining the expansion ratio is attained over the ground field.
+  - source: Extension in rates.md, multiplicativity under tensor products
+    lean: BilinearRates.gamma_tensor
+    module: Proofs.Multiply
+    status: proved
+    note: Minimum expansion multiplies for rectangular spaces over any field, including unequal dimensions.
+  - source: Extension in rates.md, expansion of tensor powers
+    lean: BilinearRates.gamma_power
+    module: Proofs.RatesPower
+    status: proved
+    note: Expansion of the coefficient array on words equals the corresponding scalar power.
+  - source: Extension in rates.md, lower bound with a shared second-input map
+    lean: BilinearRates.recovery_bound
+    module: Proofs.RateLower
+    status: proved
+    note: Any restriction with one common second map satisfies the expansion inequality.
+  - source: Extension in rates.md, tensor-power lower bound allowing token mixing
+    lean: BilinearRates.power_lower
+    module: Proofs.RateLower
+    status: proved
+    note: The dimension lower bound permits arbitrary mixing of tokens.
+  - source: Extension in rates.md, obstruction from zero expansion
+    lean: BilinearRates.zero_impossible
+    module: Proofs.RateLower
+    status: proved
+    note: Zero expansion precludes recovery at every positive power.
+  - source: Extension in rates.md, finite bounds and asymptotic rate over fields
+    lean: BilinearRates.field_rate
+    module: Proofs.RateLimit
+    status: proved
+    note: Every field has the stated finite bounds, an attained minimum and the sharp asymptotic rate.
+  - source: Extension in rates.md, minimum expansion over prime reductions
+    lean: BilinearRates.worst_prime
+    module: Proofs.PrimeLower
+    status: proved
+    note: The minimum over all prime reductions is attained.
+  - source: Extension in rates.md, lower bound from reduction at every prime
+    lean: BilinearRates.integral_lower
+    module: Proofs.PrimeLower
+    status: proved
+    note: An integral recovery must satisfy the worst-prime lower bound.
+  - source: Extension in rates.md, integral obstruction from zero expansion at a prime
+    lean: BilinearRates.star_zero
+    module: Proofs.PrimeLower
+    status: proved
+    note: Zero expansion at the worst prime precludes integer recovery.
+  - source: Extension in rates.md, integral splitting by combining two groups of labels
+    lean: BilinearRates.integral_system
+    module: Proofs.IntegerRates
+    status: proved
+    note: The combined integral test has a right inverse in the transposed convention.
+  - source: Extension in rates.md, finite bounds and asymptotic rate over the integers
+    lean: BilinearRates.integer_rate
+    module: Proofs.IntegerRates
+    status: proved
+    note: At positive minimum expansion over prime reductions, the factor-two upper bound gives the
+      sharp root limit over the integers for a finite nonempty token alphabet.
+  - source: Extension in rates.md, expansion of the real symmetric polarization
+    lean: BilinearRates.polar_expansion
+    module: Proofs.ExamplesRates
+    status: proved
+    note: Over the reals the symmetric polarization has expansion equal to output rank divided by width.
+  - source: Extension in rates.md, expansion of the reflected upper triangle
+    lean: BilinearRates.triangular_expansion
+    module: Proofs.ExamplesRates
+    status: proved
+    note: The reflected upper triangle has expansion one.
+acknowledgements: We thank the maintainers of Lean, Mathlib and the Lean formalization template.
+  The repository NOTICE identifies the upstream revisions.

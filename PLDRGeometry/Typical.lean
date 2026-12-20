@@ -1,4 +1,8 @@
-import PLDRGeometry.Wires
+module
+
+public import PLDRGeometry.Wires
+
+@[expose] public section
 
 /-! A direct information-density proof for the dense-score rate. We restrict
 the alphabet to the positive singular-value support, so there are no log zeros. -/

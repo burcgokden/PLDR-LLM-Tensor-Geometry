@@ -1,0 +1,164 @@
+version: v0.4
+project:
+  name: Response compression and numerical rank under call selection
+  description: A common mixture of unit directions constrains numerical rank under every nonnegative
+    weighting of whole calls. It can exclude a rank that passes every individual directional test. A rank
+    shortfall bounds the conditioning of any exact left inverse. In orthonormal coordinates the singular
+    spectrum also determines optimal compression of a nonzero centered differential.
+  authors:
+  - Burc Gokden
+  license: Apache-2.0
+  responsible_maintainers:
+  - Burc Gokden
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.IT
+  - math.NA
+  msc2020:
+  - 15A69
+  - 94A15
+  - 15A42
+  - 15A18
+sources:
+- title: Tensor Restriction and Next-Token Response in Power Law Graph Attention
+  authors:
+  - Burc Gokden
+  type: paper
+  id: arXiv:2612.25854v1
+  location: https://arxiv.org/abs/2612.25854v1
+  relationship: formalizes
+  note: Theorem 4.4 and the one-direction identity in Section 4.4 supply the compression result. The observability
+    setting motivates extensions to subsets, nonnegative whole-call weights and repetitions.
+    Proofs.Coupled combines ordered weight and energy inequalities. Proofs.Mixture averages energies
+    with one common distribution before sorting. Numerical checks on saved data remain separate.
+related_formalizations:
+- id: https://github.com/burcgokden/PLDR-LLM-Tensor-Geometry/tree/423284acdc9763b8d3bf08ec21499f97377474fa
+  relationship: builds-on
+  note: The earlier development supplies the centered response setting. Compression and selection use common spectral
+    estimates, with distinct orthonormal-coordinate and stack hypotheses.
+status:
+  scope: A common mixture of unit directions constrains numerical rank under every nonnegative weighting
+    of whole calls. It can exclude a rank that passes every individual directional test. A rank shortfall
+    bounds the conditioning of any exact left inverse. In orthonormal coordinates the singular spectrum
+    also determines optimal compression of a nonzero centered differential.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.3-Astra
+    framework: OpenAI Codex
+    tool_setup: The original paper discloses assistance with arguments, writing, Lean proofs and numerical tests.
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Codex ported selected proofs to Lean and Mathlib 4.37.0, developed new proofs and prepared
+      independent statements. It combined related projects and compared the results with the earlier statements.
+      Codex helped derive the bounds for call selection, the coupled test and its extension to mixtures.
+    prompting_notes: Burc Gokden requested complete formalizations of selected manuscript results and
+      related extensions in one repository.
+  spend_usd: not tracked
+  notes: Columns of P are Frobenius orthonormal coordinates of the centered symmetric quotient. J is the response
+    differential in those coordinates with a common scale across logits. Outputs index columns in the stored coefficient
+    matrix. Spectrum uses squared singular values. Leading chooses the largest weights with arbitrary ties and
+    saturates at full dimension. Factors permits any factorization through at most the specified number of coordinates.
+    Codes gives both an attaining sequence and an eventual lower bound of one minus any positive tolerance on
+    the error of every strictly lower-rate sequence. The eigenvalues are those of the real input Gram. They are
+    squared singular values, including zeros. The operator norm is the square root of the maximum, padded with
+    zero for the empty domain. The comparison uses a sum of three positive semidefinite matrices. Its kernel is
+    zero by the strict high-subspace inequality and the weak low-subspace inequality. Rank subadditivity gives
+    the count.
+    Codex formalized the convexity argument, constructed the three-call separation example and checked its
+    exact arithmetic. Codex also checked module replay, theorem ownership and the earlier statements.
+    Codex formalized the energy normalization and paired-direction arguments in Proofs.Panel and tested
+    the integer inequalities on recomputed matrices.
+fidelity:
+  divergences: The argument uses a weighted diagonal estimate for the converse and a restricted orthogonal basis
+    for attainment. The proof in Typical adapts PLDRGeometry/Typical.lean to exclude zero-probability words from
+    the typical set while keeping the original index types. Rate uses a tolerance of n to the power −1/4. The
+    theorem concerns local response coefficients and makes no inference about next-token log loss. The call bounds
+    extend the observability discussion in Section 4 of the preprint. No numerical
+    claims about archived Jacobians are assumed or certified. We use a common finite output space for the calls.
+    Shorter blocks can be padded by zeros. Selection keeps zero rows at omitted calls, which leaves the input
+    Gram unchanged. The reciprocal bound may be trivial for τ ≥ 1. No archived Jacobian measurement enters the
+    proof.
+    The mixture argument extends the single-direction theorem. The strict separation example and numerical
+    applications are outside this formalization.
+review:
+  status: agent-reviewed
+  notes: OpenAI Codex checked the theorem statements and Lean proofs.
+alignment:
+  statements:
+  - source: Theorem 4.4 and the one-direction identity in Section 4.4
+    lean: PLGACompression.evaluate
+    module: Proofs.Compression
+    status: proved
+    note: The coefficient array evaluates the contraction on two arbitrary input matrices.
+  - source: Theorem 4.4 and the one-direction identity in Section 4.4
+    lean: PLGACompression.covariance
+    module: Proofs.Compression
+    status: proved
+    note: The token factor multiplies the output covariance by its cardinality.
+  - source: Theorem 4.4 and the one-direction identity in Section 4.4
+    lean: PLGACompression.direction
+    module: Proofs.Compression
+    status: proved
+    note: For a unit input direction, the retained fraction is the squared response norm divided by the total
+      squared Frobenius norm.
+  - source: Theorem 4.4 and the one-direction identity in Section 4.4
+    lean: PLGACompression.spectrum_and_rate
+    module: Proofs.Compression
+    status: proved
+    note: A nonzero centered response with nonempty probes admits optimal one-copy and product
+      factorizations and an entropy rate with a strong converse in orthonormal coordinates.
+  - source: Extension in selection.md, sum of the smallest directional energies
+    lean: PLGASelection.smallest
+    module: Proofs.Selection
+    status: proved
+    note: The minimum over k-subsets is attained by k smallest directional energies, with multiplicities.
+  - source: Extension in selection.md, the bound for equal-weight subsets
+    lean: PLGASelection.deletion
+    module: Proofs.Selection
+    status: proved
+    note: The bound applies to every equal-weight subset with at least k calls.
+  - source: Extension in selection.md, the bound for nonnegative whole-call weights
+    lean: PLGASelection.weighted
+    module: Proofs.Selection
+    status: proved
+    note: A bound for every allowed number of heavy calls implies the minimum over these bounds.
+  - source: Extension in selection.md, zero-stack case of the numerical rank definition
+    lean: PLGASelection.zero_stack
+    module: Proofs.Selection
+    status: proved
+    note: The zero matrix has numerical rank zero at every cutoff.
+  - source: Extension in selection.md, repetition as whole-call weighting
+    lean: PLGASelection.repetitions
+    module: Proofs.Selection
+    status: proved
+    note: The stack with repeated calls and the square-root weighted stack have identical numerical ranks.
+  - source: Extension in selection.md, additional consequence for exact left inverses
+    lean: PLGASelection.inverse_bound
+    module: SpectralCore.Cutoff
+    status: proved
+    note: For τ > 0 a strict numerical rank deficit implies ‖L‖‖A‖ ≥ 1/τ for every exact left inverse L.
+  - source: Extension in selection.md, coupling the deletion counts
+    lean: PLGASelection.coupled
+    module: Proofs.Coupled
+    status: proved
+    note: A strict sum bound couples all deletion counts for any nonnegative whole-call weighting.
+  - source: Extension in selection.md, mixtures of directions before sorting
+    lean: PLGASelection.coupled_mixture
+    module: Proofs.Mixture
+    status: proved
+    note: Use one probability distribution on a finite family of unit directions. Average energies within
+      each call before sorting and apply the strict coupled bound.
+acknowledgements: We thank the maintainers of Lean, Mathlib and the Lean formalization template.
+  The repository NOTICE identifies the upstream revisions.

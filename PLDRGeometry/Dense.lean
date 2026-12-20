@@ -1,4 +1,8 @@
-import PLDRGeometry.Model
+module
+
+public import PLDRGeometry.Model
+
+@[expose] public section
 
 /-! The grouped token index is an encoding of two separate token wires.
 Projection here acts on the two feature factors only. -/
@@ -52,7 +56,7 @@ theorem both_mask (S : Finset I) :
 
 theorem masked_wire (S : Finset I) (i j : S) (x y : L) :
     mask S (dense I L) i.val (j.val,x,y) = dense (↥S) L i (j,x,y) := by
-  simp [mask,dense,i.property,Subtype.val_inj]
+  simp [mask,dense,i.property]
 
 theorem both_overlap [Fintype I] (S : Finset I) (X : I → Columns I L → ℝ) :
     dotF (both S X) (mask S (dense I L)) = dotF X (mask S (dense I L)) := by

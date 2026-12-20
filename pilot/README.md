@@ -4,12 +4,182 @@
 
 Section 9 of the separately distributed manuscript describes the pilot. The released measurements cover all 14 final-layer heads of the five PLDR-LLM-v51-SOC-110M checkpoints. The primary calls use 128 tokens immediately before each target on both validation and test. The ranks below describe numerical sensitivity. Exact rank, effects of training and performance on other runs require separate arguments or experiments.
 
-## Reconstruct the tables offline
+## Which gains transfer across calls?
 
-Run from this directory with Python assertions enabled. The offline checks need Python and NumPy only. Start with the archived arrays, input manifests and the supplied `longdouble5.csv` file. After validating the distributed files you can set aside the other 21 CSV files to check their regeneration. The summary command regenerates `heads_summary.csv`, `interventions.csv` and `precision32.csv`. The panel check rebuilds `article_panels.csv`. The offset check rebuilds `offset_summary.csv`, `witness_summary.csv`, `panel_bounds.csv`, `replacements.csv` and `mixed_summary.csv`. The readout check rebuilds [per-head choices and gains](readout_heads.csv) and [model summaries](readout_summary.csv). The prefix check rebuilds the three prefix summaries, [scale bounds](prefix_scales.csv), [row choices](row_choices.csv) and [row comparisons](row_summary.csv). The length check rebuilds [paired medians](length_summary.csv), [model pools](length_models.csv) and [individual head results](length_heads.csv) for 64 and 58 test calls. The exact gain check writes the [scale diagnostic](length_scales.csv). The manifest covers 136 research files. Verify the distributed files before rebuilding, since last digits can depend on the numerical library.
+The [128-token results](prefix_heads.csv) use 64 calls from 59 validation articles and 64 calls from 58 test articles. With the validation direction fixed, recomputing its output retained **87.21%** of squared derivative energy at the median head. Freezing that output gave **−0.44%** median gain against zero. Freezing the full map gave **−0.64%**. Retention uses the native response. Prediction gain subtracts the squared prediction residual divided by total derivative energy. Compare predictions in common centered vocabulary coordinates.
+
+The mean rule still computes fresh attention and a fresh suffix derivative. The one-entry rule updates one powered-readout derivative contribution, which itself uses several generator rows. The rule was devised after observing the pooled loss. Its coordinate was chosen on validation. [Readout results](readout_summary.csv) give four summaries for the same 70 heads.
+
+| Aggregation | Mean rule | One entry | Change in percentage points |
+| --- | ---: | ---: | ---: |
+| Head median | 86.3700% | 86.3738% | +0.0038 |
+| Head mean | 82.3089% | 83.7508% | +1.4419 |
+| Mean of five model pools | 77.5671% | 86.4647% | +8.8976 |
+| Total energy pool | 39.4194% | 83.9075% | +44.4882 |
+
+The median **paired** change was effectively zero. There were 35 increases and 35 decreases. Of 70 absolute changes, 61 were at most 0.01 points and only two exceeded one point. Model 1 supplied 0.999999999419 of total energy. On the full denominator its heads 4 and 1 contributed +41.13930 and +3.34926 points, leaving −0.00039 for the other 68 heads. Excluding both and recomputing the denominator leaves 13.85% of the energy and a change of −0.00280 points.
+
+**Checkpoint and article deletions.** Let $D_m$ sum the mean-rule loss minus the one-entry loss over checkpoint $m$ and $E_m$ sum its squared derivative energy. Pooling computes $100\sum_m D_m/\sum_m E_m$. Giving each checkpoint equal weight averages $100D_m/E_m$. On the first 64 aligned keys, sum the saved binary64 terms as exact rationals using `loss` indices 0 and 4. Hold fits fixed and recompute every denominator after deletion. All ratios were defined.
+
+| Removed | Change in points, equal checkpoints | Change in points, energy pool |
+| --- | ---: | ---: |
+| Nothing | +8.89763 | +44.48817 |
+| Checkpoint 1 | −0.000000245 | −0.000000615 |
+| Any one of checkpoints 2 through 5 | +11.12204 | +44.48817 |
+| One complete article, across all 58 deletions | +7.48227 to +9.36185 | +37.41136 to +46.80924 |
+| Highest two energy heads in every checkpoint | −0.00056 | — |
+
+The pooled improvement is concentrated in checkpoint 1. No single article deletion reverses the equal-checkpoint gain. These are sensitivity ranges for a retrospective rule. Tiny signs depend on stored precision.
+
+### Length and failure counts
+
+[Retrospective scaling](length_scales.csv) by $\sqrt{128/L}$ reused the targets and restarted rotary positions at zero. Both history and endpoint position changed. Each row covers 70 head totals and 4,480 head–call pairs. Medians measure head gains over zero.
+
+| Tokens | Rule | Original median | Negative heads | Scaled median | Negative heads | Negative pairs |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 128 | Mean | 86.37% | 0 | 86.37% | 0 | 15 |
+| 128 | One entry | 86.37% | 0 | 86.37% | 0 | 0 |
+| 512 | Mean | −72.05% | 69 | 84.65% | 0 | 49 |
+| 512 | One entry | −71.81% | 70 | 85.47% | 0 | 40 |
+| 1,024 | Mean | −580.38% | 70 | 77.05% | 3 | 235 |
+| 1,024 | One entry | −587.97% | 70 | 77.05% | 3 | 233 |
+
+At 1,024 tokens both rescaled rules lost on the same three heads. Model 2 heads 5 and 9 lost on 39 and 35 calls. Model 4 head 10 lost on all 64 calls with −126.08% aggregate gain. At 512 tokens that head lost on 25 of 64 calls. Scaling by $\sqrt{128/L}$ was chosen retrospectively.
+
+**Offset sensitivity.** On the [eighth offset](witness_summary.csv) of model 3, head 5, the transferred direction retained 46.9242%. A cheaper test-fitted competitor reached 47.5138%. Refitting on 59 validation calls gave 48.6697%. The test fit demonstrates feasibility. The [frozen-row certificate](certify_rows.py) concerns a different head and one whole tensor priced strictly below two bits.
+
+**Prospective test.** Freeze fitting, entry choice, length scale, positions, offsets and metrics before inference. Use disjoint articles and a fresh checkpoint family. Include a fixed-endpoint control and report paired gains, energy pools, per-call failures and runtime including the suffix. Evaluate generation quality separately.
+
+The [whole-call rank tests](../PLDRGeometryExtensions/ResponseSpectrum/selection.md#recomputed-128-token-blocks) distinguish fresh matrices from the archived spectra. The supplied summaries alone cannot reconstruct each block on a new direction.
+
+### Retrospective scale and prefix controls
+
+[`scale_diagnostic.py`](scale_diagnostic.py) treats the stored binary64 values as exact rationals. For each head sum the 64 calls' energy $E$, inner product $C$ and prediction energy $P$ for the mean tangent calibrated at 128. Gain is $as-bs^2$ with $a=2C/E$ and $b=P/E$. All head totals improve precisely on $0<s<\min_h a_h/b_h$. To maximize the worst head, test the positive pairwise intersections and stationary points. The active slopes bracket zero, so the tangent lines certify a global maximum.
+
+| Tokens | Upper endpoint | Best scale | Worst gain | Median gain | Active model.head |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| 67 | 2.618501 | 1.799425 | 47.96% | 78.50% | 1.4 |
+| 128 | 1.645074 | 0.942414 | 32.47% | 86.09% | 1.1, 1.4 |
+| 256 | 1.052232 | 0.749533 | 45.38% | 85.01% | 1.4, 3.5 |
+| 512 | 0.516513 | 0.395492 | 46.73% | 86.78% | 3.5, 4.10 |
+| 1,024 | 0.232846 | 0.125331 | 39.81% | 62.67% | 3.5, 4.10 |
+
+At unit scale 69 heads lose at 512 and all 70 lose at 1,024. At 1,024 even a quarter exceeds the endpoint. These optima use test responses. The [proposed study](prospective.md) separates future comparisons from this diagnostic.
+
+Run `python3 prefix_control.py /path/to/pinned-inputs --device cuda:0` to change just the last input to the next distinct terminal token in cyclic panel order. Each batch has two identical inputs and one replacement. The script reports absolute and relative changes by row across all heads in the final layer's rotated queries. Across 64 calls the median Frobenius change on rows 1–127 divided by the original norm was $9.07\cdot10^{-7}$ and $2.13\cdot10^{-8}$ for models 1 and 3. The corresponding medians for models 2, 4 and 5 were below $10^{-13}$. Avoid interpreting differences near arithmetic precision. The duplicates and first rows matched exactly. Each layer constructs its metric from the full query Gram before score masking. Recompute prefixes in full. A last-token change and an intervention holding the last query fixed measure different effects.
+
+## Checking the 128-token rank bounds
+
+Use [the matrix statements](../PLDRGeometryExtensions/ResponseSpectrum/selection.md) to interpret these measurements. A call weight multiplies the entire block by its square root. At cutoff $\tau$, count singular values **strictly** above $\tau$ times the largest. All counts here refer to a particular set of compressed binary64 matrices.
+
+| Cutoff | Heads excluded for every nonnegative weighting | Heads certified to reach 2,079 |
+| --- | ---: | --- |
+| $10^{-8}$ | 70 | None |
+| $10^{-9}$ | 69 | Model 1, head 12 at equal weights |
+
+The pair test alone leaves one case open. Its largest upper bound is about $2.48777248\cdot10^{-9}$ at model 1, head 12, call 6. A separate factor certificate below establishes the positive result.
+
+### Offline checks
+
+Run in `pilot` with Python 3.12 or later and NumPy. The fixture also uses GNU C++ with OpenMP. It exercises signed integer products, malformed inputs, zero weights and the equality boundary for two copies of $\operatorname{diag}(1,2^{-10})$. At exactly $2^{-10}$ any nonzero weighting gives count one. Just below it the count is two. The zero stack always gives zero.
 
 ```sh
-sha256sum --check SHA256SUMS
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+sha256sum -c SHA256SUMS
+python3 -m unittest test_panel test_ranks
+python3 check_ranks.py
+python3 audit_panel.py
+python3 audit_ranks.py
+python3 trace_example.py
+```
+
+[The compressed records](panel_witnesses.json.gz) contain the run environment, all 17 source identities, fit digests, ordered validation and test keys, and the two integer proposals per head. Each head and each call has a SHA-256 over the row-major little-endian binary64 payload without the NumPy header. Indices start at one. The [offline audit](audit_panel.py) checks vector lengths, squared norms, cross-products, strict cutoff flags and maximizing calls. Checking matrix actions also requires the blocks.
+
+The default audit also runs the [rank checks](audit_ranks.py). They bind the complete 139-file manifest, match both stack identities by model and head, check the nested factor identity and reconstruct the error budget, singular bounds, strict ratio and five trace caps with exact rationals. The separate command prints these implications. File hashes matter even when a change leaves an integer square root unchanged. Verification of the Gram radii, residual entries and trace actions from matrices requires the next step.
+
+Read `checks` in each JSON report. `panel_arithmetic` verifies the stated inequalities. `reference_bytes` checks the compressed SHA-256, including for a copy under another name. `manifest`, `factor_arithmetic` and `trace_arithmetic` record checks against the distributed archive. `recomputed` and `action_products` refer only to the two actions per call. `factor_products` and `trace_products` require `--blocks` and `--integers` together for the original five traces and the factorization. The 127-row example reports its own status.
+
+An alternate `--file` can contain internally consistent bounds for which no matrix action has been checked. Multiplying one head's lower bounds by four, its denominators by sixteen and updating its flags can change the conclusion. Use `--require-reference` to reject any byte change. With `--blocks`, a false bound fails when the products are recomputed.
+
+### Recompute from the 17 pinned inputs
+
+Follow the checkpoint setup below and put the files from [sources.json](sources.json) under `inputs` with the listed relative names. The generator also needs PyTorch, SciPy and the pilot data readers. The recorded run used batches of two and binary64. The ordered first 64 interleaved test keys must match `prefix*.npz`. Each call takes the preceding 128 tokens. Both the original analysis and [the generator](generate_panel.py) use [call_blocks](call_energy.py). The retained matrices require about 4.77 GB, plus working memory. Supply an empty output location and use the same device and library versions for byte comparisons.
+
+```sh
+inputs=/path/to/pinned-inputs
+work=$(mktemp -d)
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python3 generate_panel.py "$inputs" "$work/panel" --batch-size 2 --jobs 2 \
+  --device cuda:0 --certificates "$work/records" --retain "$work/blocks"
+python3 audit_panel.py --blocks "$work/blocks"
+python3 panel_ranks.py "$work/blocks" "$work/records" > "$work/ranks.json"
+cmp panel_ranks.json "$work/ranks.json"
+python3 rank_proposals.py "$work/blocks" "$work/integers" --generate > "$work/weighted.json"
+cmp panel_reweighted.json "$work/weighted.json"
+python3 rank_proposals.py "$work/blocks" "$work/integers"
+python3 audit_panel.py --require-reference --blocks "$work/blocks" --integers "$work/integers"
+python3 replay_files.py "$work/blocks" "$work/integers"
+python3 trace_example.py --blocks "$work/blocks"
+```
+
+A changed digest defines a different input. To examine a new run independently use `python3 audit_panel.py --pack "$work/records" --blocks "$work/blocks" --file "$work/new.json.gz"`. Keep new results separate. A mismatch of rounded SVD proposals can also change the factor transcript even for identical input bytes.
+
+### From blocks to integer inequalities
+
+Each head has 64 calls of shape $64\times2079$. The projected validation fit proposes a strong direction. A weak right singular vector of the stack normalized along this direction supplies a second proposal. After rounding both at $2^{49}$, [the generator](panel_certificate.py) uses 25-bit limbs. The independent [checker](exact_panel.py) evaluates signed products with [a C++ kernel](panel_products.cpp) and recombines the words as Python integers. Before entry, it bounds both factors by $2^{56}$ in magnitude and the row width by 4,096. Each partial sum therefore has magnitude at most $2^{124}$. All subsequent norms, products and comparisons use arbitrary-precision integers and rationals.
+
+For the largest absolute entry of call $i$ take the `frexp` exponent $e_i$. Round $2^{49-e_i}J_i$ to $M_i$. For a vector $z$ the error in 64 rows is at most $4\|z\|_1$. Use the lower bound $D_i=\lfloor\|M_i a\|\rfloor-4\|a\|_1$ and upper bound $U_i=1+\lfloor\|M_i c\|\rfloor+4\|c\|_1$. Require $D_i>0$ and compare $10^{2k}U_i^2\|a\|^2<D_i^2\|c\|^2$ for each call. These are checks on the proposed coordinates independent of the quality of the SVD.
+
+### A positive result and five subspace bounds
+
+[The rank checker](panel_ranks.py) rebuilds [the factor transcript](panel_ranks.json). For model 1, head 12 the stack $A$ hashes to `8abf0e89825cad4f7cdd0b146073bfe9beb59f20bb7824949a483f1d610c4e2d`. Round $2^{72}A$ to $M$. For a thin SVD $U\Sigma V_0$ propose $L$ and $V$ by rounding $2^{72}U\Sigma$ and $2^{56}V_0$. The verification uses their integer entries.
+
+For each Gram $G=L^\top L,VV^\top$ put $b_i=\lfloor\sqrt{G_{ii}}\rfloor$. Bound the normalized off-diagonal absolute row sums by $\delta$ by rounding each $|G_{ij}|/(b_ib_j)$ upward on a $10^{-15}$ grid and taking the largest sum. Gershgorin applied after normalization by the true row lengths gives conservative singular bounds $(1-\delta)\min b_i$ and $(1+\delta)(1+\max b_i)$. The sum of squares of entrywise ceilings of $|LV-2^{56}M|/2^{56}$ is 11,102,089. In units of $2^{-72}$ the residual is bounded by $\sqrt{11102089}+\sqrt{4096\cdot2079}/2<4792$. Applying this error to the product bounds yields $\sigma_{\min}/\sigma_{\max}>1.01197\cdot10^{-9}$.
+
+For the trace bound, take the last $q$ right singular vectors of the stack normalized along the rounded reference and round their rows at $2^{49}$ to form $Z$. A positive lower bound $\eta$ for $ZZ^\top$ is the minimum diagonal minus the off-diagonal absolute sum in each row. An orthonormal basis for the subspace is $Z^\top(ZZ^\top)^{-1/2}$. Use the same integer action bounds with block shift $52-e_i$ and upper bounds $U_{ij}$ for the rows of $Z$. At $\tau=10^{-8}$ take $T=\max_i\|a\|^2\sum_j U_{ij}^2/(\eta D_i^2\tau^2)$. The cap is $2079-q+\lfloor T\rfloor$.
+
+| Model | Head | $q$ | Cap for all weights |
+| ---: | ---: | ---: | ---: |
+| 1 | 12 | 14 | 2,065 |
+| 1 | 12 | 96 | 2,013 |
+| 1 | 10 | 138 | 2,004 |
+
+The [separate search](rank_proposals.py) keeps the three original rows above. For $K_i=J_i/\|J_ix\|$, with $x$ the unit reference, start with equal search weights. Take the bottom $q$ right singular vectors of the stack of $\sqrt{w_i}K_i$ as rows of $V$. Put $c_i=\|K_i V^\top\|_F^2$, multiply each weight by $\sqrt{c_i/\bar c}$ and normalize to mean one. Round the ninth basis at $2^{49}$. Evaluation on the original calls gives the following [additional bounds](panel_reweighted.json) at $10^{-8}$.
+
+| Model | Head | $q$ | Maximizing call | Upper bound on $T$ | Cap for all weights |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 12 | 115 | 43 | 35.681793 | 1,999 |
+| 1 | 10 | 138 | 23 | 54.523880 | 1,995 |
+
+Search weights only select proposals. The final inequalities cover arbitrary nonnegative whole-call weights and do not establish attainment. Regeneration used NumPy 2.5.2 and SciPy 1.18.1 with one BLAS thread. Keep the seven signed little-endian int64 arrays for replay. The command without `--generate` checks them against the original calls and both transcripts without an SVD. The factors have shapes $4096\times2079$ and $2079\times2079$, and the five row arrays each have 2,079 columns. The two 138-row arrays have distinct names.
+
+### A new reference and 127 directions
+
+**Finite computation.** For model 1 head 12 at $10^{-8}$, a separate [integer example](trace127/bound.json) gives **1,997** for every nonnegative whole-call weighting. The original 115-row result uses a different reference. This example leaves the five earlier cases and the equal-weight certificate unchanged.
+
+Normalize each call once along the original reference as above. For 22 thin SVDs of the weighted normalized stack, choose the leading right vector $z$ and collect the right vectors below the relative cutoff in $B$. Use $c_i=\|K_i B^\top\|_F^2/\|K_i z\|^2$ in the weight update. Round the last reference and basis at $2^{49}$. Check those integers against the **original** calls with block shifts $52-e_i$. The lower Gram margin is 316912650057028881345088755808. Call 51 maximizes $T=45.279688790134\ldots<1132/25$, giving $2079-127+45=1997$. This upper bound does not establish attainability.
+
+The [checker](trace_example.py) uses the stored [reference](trace127/axis.npy) and [rows](trace127/rows.npy). Without blocks it checks file identities and the rational implication. With `--blocks` it reconstructs the Gram and all action bounds without SciPy or an SVD. For a new search, use `python3 trace_example.py --blocks "$work/blocks" --generate "$work/new127"`. Recheck those arrays with `--proposal "$work/new127"` and the same blocks. Different bytes define a separate proposal.
+
+The [optional replay inventory](replay_files.json) lists the 70 stacks and seven earlier integer arrays by relative path. Obtain them by regeneration. It records shapes, dtypes, environment, file digests and C-order payload digests excluding headers. `binary_scale` is the exponent of the power of two used before rounding, zero for unscaled binary64. `replay_files.py` checks both digests. The separate 127-row example is included directly.
+
+These integer checks start after differentiation and QR compression. If $\|\Delta J_i\|_{\rm op}\le\epsilon\|J_i x\|$ with $\epsilon<1$, a bound $\rho$ becomes $(\rho+\epsilon)/(1-\epsilon)$. A uniform $\epsilon\le7.51\cdot10^{-9}$ would preserve the $10^{-8}$ exclusion. No error bound of this strength has been established for the preceding computation.
+
+For the positive result, a relative stack perturbation $h=\|\Delta A\|_{\rm op}/\|A\|_{\rm op}$ changes the certified lower ratio $\ell$ to at least $(\ell-h)/(1+h)$. The strict threshold remains certified for $h<(\ell-10^{-9})/(1+10^{-9})\simeq1.19724\cdot10^{-11}$. This uses a different norm from the pair bound. Cholesky compression requires a centered readout of full column rank. For a rank-deficient readout, check thin QR of the scaled centered readout against the input Gram before recomputing the blocks.
+
+The floating-point mixture calculation is separate. Normalization improved 202 of 210 caps and tied eight. Across the recomputed spectra, 2,264 of 145,530 values changed relatively by more than $2.5\cdot10^{-7}$. The largest relative change among 5,804 denominators used was below $1.64\cdot10^{-10}$. The 630 vertex checks, 203 exclusions of the next rank and seven dimension stops describe those scalar inputs. They do not enclose SVD errors.
+
+## Reconstruct the tables offline
+
+Start at the repository root with Python assertions enabled. Verify the distributed archive first. Work on a disposable export of the same revision. The offline checks need Python and NumPy only. Start with the archived arrays, input manifests and the supplied `longdouble5.csv` file. Regenerate the other 21 CSV files in the export. The summary command regenerates `heads_summary.csv`, `interventions.csv` and `precision32.csv`. The panel check rebuilds `article_panels.csv`. The offset check rebuilds `offset_summary.csv`, `witness_summary.csv`, `panel_bounds.csv`, `replacements.csv` and `mixed_summary.csv`. The readout check rebuilds [per-head choices and gains](readout_heads.csv) and [model summaries](readout_summary.csv). The prefix check rebuilds the three prefix summaries, [scale bounds](prefix_scales.csv), [row choices](row_choices.csv) and [row comparisons](row_summary.csv). The length check rebuilds [paired medians](length_summary.csv), [model pools](length_models.csv) and [individual head results](length_heads.csv) for 64 and 58 test calls. The exact gain check writes the [scale diagnostic](length_scales.csv). The manifest covers 139 research files. Verify the distributed files before rebuilding, since last digits can depend on the numerical library.
+
+```sh
+set -e
+(cd pilot && sha256sum --check SHA256SUMS)
+run=$(mktemp -d)
+git archive --format=tar -o "$run/pilot.tar" HEAD pilot
+tar -xf "$run/pilot.tar" -C "$run"
+cd "$run/pilot"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 python3 summarize.py
 python3 check_directions.py
@@ -23,7 +193,10 @@ python3 check_lengths.py
 python3 check_gains.py
 python3 check_ranks.py
 python3 -m unittest test_precision
+sha256sum --check SHA256SUMS
 ```
+
+With Python 3.14.6 and NumPy 2.5.2, all 21 tables matched. With Python 3.12.3 and NumPy 2.3.5, only `heads_summary.csv` differed. Its SVD columns `rank_two_sigma1` and `rank_two_sigma2` differed in 47 and 49 cells across 61 rows, by at most four units in the last place ($4.45\cdot10^{-16}$ absolute). This describes two runs. Keep the strict digest check and record the versions and differences separately. Leave the distributed files and manifest unchanged.
 
 | Validation choice | Median squared test fraction | Heads above 50% |
 | --- | ---: | ---: |
@@ -42,7 +215,7 @@ The best direction selected on test itself captures a median 88.41%. The plane p
 
 The exact construction projects a symmetric validation matrix on both sides onto the span of two eigenvectors and removes the component along the projected all-ones matrix. The rank is two if the result is nonsingular on that plane. [The numerical implementation](directions.py) assembles a dense binary64 approximation and checks that the second singular value exceeds $10^{-4}$ and the third is below $10^{-10}$. Ranks and prices refer to the exact constructions. Retention and prediction gains use numerical approximations.
 
-[The verifier](check_ranks.py) uses [the recorded directions](directions64.npy) in model and head order. It checks the SHA-256 digest of the little-endian, row-major binary64 payload separately from the file digest in [the manifest](SHA256SUMS). For an optional byte comparison with directions regenerated from the validation inputs, run the following command with the single-thread settings above. A different eigensolver can change the least significant bits.
+[The verifier](check_ranks.py) uses [the recorded directions](directions64.npy) in model and head order. It checks the SHA-256 digest of the little-endian, row-major binary64 payload separately from the file digest in [the manifest](SHA256SUMS). For an optional byte comparison with directions regenerated from the validation inputs, run the following command with the single-thread settings above. Reserve `--compare` for the original fitting environment (NumPy 2.5.2 with one BLAS thread). A different eigensolver can change the least significant bits. The portable test uses the stored dyadics. At two probes, unit input separation and nonzero output, the normalized exact rank-64 projection costs seven bits. A nearby exact rank-two representative costs two bits within signed distance $2\cdot10^{-15}$.
 
 ```sh
 python3 check_ranks.py --compare
@@ -142,6 +315,57 @@ Changing row $j$ by $v$ contributes $H_{jik}v_k$ to entry $(i,k)$. Thus the scor
 In model 1, pooled gain goes from 39.4194% to 83.9075% over 64 test calls, or 47.3187% to 83.4743% over the overlapping 464. Heads 1 and 4 select entries (40,4) and (57,4) counting from one. Their primary gains rise from 31.63% and 32.83% to 80.49% and 84.70%. The median across 70 heads goes from 86.3700% to 86.3738%. The design followed observation of the pooled loss. No fresh checkpoints or articles entered the comparison.
 
 The first axis of each archived loss array follows `RULES` in [the offline comparison](check_readout.py). Its six readout rules use the mean tangent, product of means, fresh preactivation tangent, fresh entrywise derivative, selected correction and native tangent. The native tangent at mean operators can differ from native retention. Three linear controls select a scalar from the Gram, learned rows or directional derivative of those rows. The slope for predicting the tangent is the matrix of centered cross products divided by the scalar sum of squares. Constant inputs use zero slope. The first maximizer of the validation loss reduction in row-major order wins. The other axes index 14 heads and 464 calls. Scores, predicted energies and losses use binary64. The code compares the factored tangent against a forward derivative at relative tolerance $10^{-9}$ and absolute tolerance $10^{-11}$. Dividing by each pair's positive total derivative energy, the largest projected-energy and baseline-loss discrepancies relative to the prefix archive are below $3.65\cdot10^{-13}$ and $4.90\cdot10^{-14}$ respectively. Both tests require a discrepancy below $10^{-9}$. The offline check also verifies the two model 1 coordinates and compares three pooled gains on both panels with the published values to within $10^{-6}$ absolute, in units of one.
+
+### Reading transfer gains across lengths
+
+For a validation direction $W$, write $y_i=J_iW$ on test prefixes and $E_h=\sum_i\|J_i\|_F^2$. Retention is $R_h=\sum_i\|y_i\|^2/E_h$. A prediction $q_i$ gains $G_h=R_h-\sum_i\|q_i-y_i\|^2/E_h$. Reusing the validation mean operator and tangent still recomputes the current attention and suffix derivative. At 128 tokens a fixed validation mean output gives median gain −0.44%. Freezing the full map at its validation mean gives −0.64%, with 52 negative heads.
+
+| Fit at 128 tokens, 64 test calls | 128 tokens | 512 tokens | 1,024 tokens |
+| --- | ---: | ---: | ---: |
+| Median total energy $E_h$ | 2.28 × 10⁻¹⁹ | 4.71 × 10⁻²⁰ | 2.34 × 10⁻²⁰ |
+| Median native retention | 87.21% | 88.69% | 89.73% |
+| Median mean-tangent gain | 86.37% | −72.05% | −580.38% |
+| Heads with negative gain | 0 | 69 | 70 |
+| Median after retrospective scaling by $\sqrt{128/L}$ | 86.37% | 84.65% | 77.05% |
+| Negative after scaling | 0 | 0 | 3 |
+
+The [head data](length_heads.csv) and [scale summaries](length_scales.csv) reuse the targets and restart rotary positions at zero. The 64 calls per split come from 59 validation and 58 test articles. Calls and heads are dependent. At 128 tokens $E_h$ ranges from $1.30\times10^{-26}$ to $2.69\times10^{-7}$. Pooling all 70 heads across the five models by $\sum_h E_hG_h/\sum_h E_h$ gives 39.42% for the mean tangent and 83.91% for the post hoc one-entry update. Both head medians round to 86.37%. Model 1 supplies 0.999999999419 of the pooled energy, explaining why its figures agree to two decimals with the five-model pool.
+
+### Where the pooled gain comes from
+
+Use the first 64 test keys from [the prefix arrays](check_prefix.py), aligned to the same keys in [the readout arrays](check_readout.py). Rules 0 and 4 use the mean tangent and the one-entry update. Both recompute attention and differentiate the current suffix. The update was designed after examining the test loss. The fitted direction and correction index use validation data.
+
+For a head $h$, its contribution in percentage points is $100 E_h(G_h^{\rm entry}-G_h^{\rm mean})/\sum_j E_j$. Keep the full denominator when adding contributions.
+
+| Heads | Contribution in percentage points |
+| --- | ---: |
+| Model 1, head 4 | +41.13930 |
+| Model 1, head 1 | +3.34926 |
+| Other 68 heads together | −0.00039 |
+| All heads | +44.48817 |
+
+Removing those two heads leaves 13.85% of the energy. Renormalizing on that subset gives a change of −0.00280 points. The difference of the two head medians is +0.00379 points. The median of paired changes is effectively zero. On the stored numbers 35 changes are positive and 35 negative, many near rounding precision.
+
+Grouping by test article, 53 of 58 contribute a positive change. Omitting one article at a time and recomputing the denominator leaves an improvement of 37.41 to 46.81 points. Among the 464 test keys, drop every window that overlaps any primary input in the same article (target indices differ by less than 128). The remaining 343 calls give pooled gains of 46.68% and 83.15%. They still reuse all 58 articles and can overlap each other. These sensitivity checks describe local derivatives.
+
+At offset eight, model 3 head 5, the transferred direction retains 46.92%. A cheaper competitor fitted **on test** gives 47.51%. Refitting on the earliest validation call per article gives 48.67%. These are descriptive checks on the frozen splits. Transfer to disjoint articles, runtime and generation quality require further experiments.
+
+### Individual calls after scaling
+
+The [length arrays](length_response.py) hold the original targets fixed and restart rotary positions at zero. Both history and endpoint position change. For a native output $y$ and prediction $q$, set $C=\langle y,q\rangle$ and $P=\|q\|^2$. Scaling by $t>0$ gives numerator $2tC-t^2P$. For the retrospective $t=\sqrt{128/L}$ and $P>0$, a loss occurs exactly when $C<0$ or $4LC^2<128P^2$. For a head, sum $C$ and $P$ over calls before testing. A tie counts as neither a gain nor a loss.
+
+| Test tokens | Rule fitted at 128 | Raw median | Scaled median | Negative heads / 70 after scaling | Negative pairs / 4,480 after scaling |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 128 | Mean | 86.37% | 86.37% | 0 | 15 |
+| 128 | One entry | 86.37% | 86.37% | 0 | 0 |
+| 512 | Mean | −72.05% | 84.65% | 0 | 49 |
+| 512 | One entry | −71.81% | 85.47% | 0 | 40 |
+| 1,024 | Mean | −580.38% | 77.05% | 3 | 235 |
+| 1,024 | One entry | −587.97% | 77.05% | 3 | 233 |
+
+Model 4 head 10 loses on 25 of 64 calls at 512 tokens under each scaled rule. At 1,024 it loses on all 64, with gain −126.08%.
+
+With calibration matched to each of the five test lengths, the one-entry rule loses on one of 22,400 pairs. At 256 tokens model 1 head 1 gains 77.67% overall but loses 15.84% on call 60 (one-based). That call has $C<0$ at every calibration length. By linearity every nontrivial nonnegative combination of these five predictions also loses on that call. A new transfer experiment would need a rule fixed on validation and disjoint test articles. These measurements establish neither generation quality nor inference speed.
 
 ### Calibration length and test length
 

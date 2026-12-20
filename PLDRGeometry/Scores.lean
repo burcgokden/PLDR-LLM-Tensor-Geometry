@@ -1,5 +1,9 @@
-import PLDRGeometry.Rate
-import PLDRGeometry.Identities
+module
+
+public import PLDRGeometry.Rate
+public import PLDRGeometry.Identities
+
+@[expose] public section
 
 /-! From a nonzero real score matrix to its positive singular-value support. -/
 noncomputable section

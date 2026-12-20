@@ -1,4 +1,8 @@
-import PLDRGeometry.Wires
+module
+
+public import PLDRGeometry.Wires
+
+@[expose] public section
 
 /-! Masked score tensors in Appendix A. Tokens use zero-based coordinates. -/
 noncomputable section
@@ -42,7 +46,7 @@ def causal (s : ℕ) := (univ : Finset (Fin s × Fin s)).filter (fun z => z.2 �
 theorem causal_bounds {s : ℕ} (p : MaskLaw (Fin s) (Fin s) l₁ l₂) (t : Fin s) :
     l₁ * bits (s - t.val : ℕ) + l₂ * bits (t.val + 1 : ℕ) ≤ p.H (causal s) ∧
     p.H (causal s) ≤ (l₁ + l₂) * bits s := by
-  haveI : Nonempty (Fin s) := ⟨t⟩
+  have : Nonempty (Fin s) := ⟨t⟩
   have hsub : (Ici t ×ˢ Iic t) ⊆ causal s := by
     intro z hz
     obtain ⟨hi,hj⟩ := mem_product.mp hz

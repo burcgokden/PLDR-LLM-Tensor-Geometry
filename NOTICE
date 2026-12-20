@@ -1,0 +1,42 @@
+Manuscript proofs and extensions by Burc Gokden, PLDR-LLM-Tensor-Geometry,
+https://github.com/burcgokden/PLDR-LLM-Tensor-Geometry/tree/423284acdc9763b8d3bf08ec21499f97377474fa
+The root project ports the cited library to Lean 4.37.0. The independent
+projects under PLDRGeometryExtensions/ include new statements and proofs. See both READMEs.
+
+The verification scripts and Lake configuration adapt work by the
+maintainers of the Lean formalization starter template.
+https://api.github.com/repositories/1319010999/commits/0b86903f2555fa132465c8a5c4d9f16d9051a2e0
+Both source repositories use the Apache License, Version 2.0.
+
+Metadata schema v0.4 from mathlib-initiative/formalization.yaml (Apache-2.0), unchanged.
+https://github.com/mathlib-initiative/formalization.yaml/tree/99c678e569c7c4c0772db297c5ddd5e4c9b6322e
+
+OpenAI Codex assisted with the mathematical arguments, Lean proofs and
+examples. Each project's formalization.yaml describes the scope of the
+results and the use of AI.
+
+The Lean source scanner in PLDRGeometryExtensions/scripts/check-lean-sources.py
+adapts functions from scripts/source_requirements.py by Kim Morrison.
+https://api.github.com/repositories/1315859183/commits/caa497978142027688f3644be6a876fc0a797180
+
+MIT License
+
+Copyright (c) 2026 Kim Morrison
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -1,4 +1,8 @@
-import PLDRGeometry.Blocks
+module
+
+public import PLDRGeometry.Blocks
+
+@[expose] public section
 
 /-! Interface to wire restrictions for Appendix A. The cost bound on a sum
 and the correlation bound are the two external spectral inputs. The remaining
@@ -20,7 +24,7 @@ theorem dense_unit {L : Type} [DecidableEq L] [Fintype L] [Nonempty L] (i : I) :
     sq (dense I L i) = 1 := by
   have h : (Fintype.card L : ℝ) ≠ 0 := by positivity
   simp [sq, dense, Fintype.sum_prod_type, ite_pow, ite_and,
-    Real.sq_sqrt, mul_inv_cancel₀ h, h]
+    Real.sq_sqrt, h]
 
 omit [DecidableEq I] in
 theorem dotF_pos {X Y : I → J → ℝ} (h : 0 < dotF X Y) : 0 < frobSq X := by
@@ -112,8 +116,7 @@ theorem achievability (u : Word A n → J → ℝ) (hu : ∀ i, sq (u i) = 1)
     rw [show P.typical n δ = ∅ from not_nonempty_iff_eq_empty.mp hn,compl_empty,hm] at tail
     norm_num at tail
   constructor
-  · dsimp only
-    linarith only [mul_le_mul_of_nonneg_left (P.typical_upper hs) hl]
+  · linarith only [mul_le_mul_of_nonneg_left (P.typical_upper hs) hl]
   · exact ⟨_, law.localScale (law.one T hs) (Real.sqrt ∘ P.prob),
       truncate_error u hu T P.prob P.prob_pos⟩
 

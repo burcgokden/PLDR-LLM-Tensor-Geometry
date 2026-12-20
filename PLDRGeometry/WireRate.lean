@@ -1,4 +1,8 @@
-import PLDRGeometry.Wires
+module
+
+public import PLDRGeometry.Wires
+
+@[expose] public section
 
 /-! Greedy coverage, an explicit stopping time and the one-wire rate. Geometry supplies the mean trace
 and the gain at each stage. The output cut and construction separately
@@ -45,7 +49,7 @@ theorem cover_stop {D p : ℝ} (hD : 0 < D) (hp : 0 < p) (hp' : p ≤ 1) :
     D * (1-p)^m ≤ D * Real.exp (-p)^m :=
       mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by linarith) h m) hD.le
     _ = Real.exp (Real.log D + m * (-p)) := by
-      rw [Real.exp_add, Real.exp_log hD, Real.exp_nat_mul]
+      rw [Real.exp_add, Real.exp_log hD, Real.exp_natCast_mul]
     _ < 1 := Real.exp_lt_one_iff.mpr (by linarith)
 
 private theorem log_overhead (K : ℝ) (hK : 0 < K) :

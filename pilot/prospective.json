@@ -1,0 +1,25 @@
+{
+  "status": "proposed",
+  "date": "2026-12-20",
+  "population": "independent checkpoint families and disjoint whole articles",
+  "lengths": [67, 128, 256, 512, 1024],
+  "positions": ["restart_at_zero", "align_to_1024_endpoint"],
+  "primary": {
+    "length": 128,
+    "positions": "restart_at_zero",
+    "contrast": ["one_entry", "mean_tangent"],
+    "scale": 1,
+    "statistic": "equal_checkpoint_mean_of_paired_energy_gain_differences"
+  },
+  "rules": ["native_retention", "zero", "frozen_output", "frozen_map", "mean_tangent", "one_entry"],
+  "secondary_scales": ["1", "sqrt(128/L)"],
+  "pairing": ["checkpoint", "article", "target", "head"],
+  "fit": "validation_only_per_checkpoint",
+  "tie_break": "lowest_index",
+  "prefix": "recompute_in_full",
+  "controls": ["unchanged_duplicate", "next_distinct_last_token", "first_row", "penultimate_row"],
+  "uncertainty_clusters": ["checkpoint_family", "article"],
+  "zero_energy": "report raw losses, omit undefined ratios and give counts",
+  "required_before_test": ["sample_sizes", "stopping_rule", "seeds", "split_hashes", "checkpoint_hashes",
+    "tokenizer_hashes", "target_keys_and_offsets", "code_hash", "fit_hashes", "device_precision_and_batch"]
+}

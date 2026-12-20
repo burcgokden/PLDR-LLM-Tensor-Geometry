@@ -1,7 +1,7 @@
 """Per-prefix energy, validation controls and a test spectral direction.
 
 This is an optional analysis of a fixed panel. No test direction enters the
-validation fit. Store anonymous within-split article indices, never text.
+validation fit. Store integer within-split article indices, never text.
 """
 import argparse
 import numpy as np
@@ -10,23 +10,38 @@ from directions import directions, validation_controls, unpack
 from response import Decoder, contexts
 
 
-def panel(split):
+def panel_keys(split):
     sample, keys = contexts(split)
     slots = np.arange(len(sample)).reshape(-1, 8).T.ravel()[:64]
-    ids = [keys[i][0] for i in slots]
+    return sample[slots, -129:-1], np.asarray(keys)[slots]
+
+
+def panel(split):
+    tokens, keys = panel_keys(split)
+    ids = keys[:, 0]
     _, groups = np.unique(ids, return_inverse=True)
-    return sample[slots, -129:-1], groups
+    return tokens, groups
 
 
-def run(model, device, tokens, groups):
+def call_blocks(model, device, tokens, batch_size=2):
+    """Return the fitted decoder and the ordered, unweighted Jacobian blocks."""
+    if tuple(tokens.shape) != (64, 128) or batch_size not in (1, 2):
+        raise ValueError("Expected 64 length-128 prefixes and a batch size of one or two")
     net = Decoder(model, device)
     net.basis()
     blocks = []
-    for i in range(0, 64, 2):
+    for i in range(0, 64, batch_size):
         with torch.no_grad():
-            state = net.last_inputs(torch.as_tensor(tokens[i:i+2], device=device))
+            state = net.last_inputs(torch.as_tensor(tokens[i:i+batch_size], device=device))
         blocks.append(net.differential(state, False)[0].detach())
     J = torch.cat(blocks).transpose(0, 1)  # head, call, output coordinate, Gram coordinate
+    if tuple(J.shape) != (14, 64, 64, 2079) or J.dtype != torch.float64:
+        raise ValueError("Invalid binary64 panel")
+    return net, J
+
+
+def run(model, device, tokens, groups):
+    net, J = call_blocks(model, device, tokens)
     M = J.reshape(14, -1, 2079)
     energy = J.square().sum((-1, -2))
     V, W = directions(model)[0][:2]

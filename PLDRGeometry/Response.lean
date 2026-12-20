@@ -1,5 +1,9 @@
-import Mathlib
-import PLDRGeometry.Output
+module
+
+public import Mathlib
+public import PLDRGeometry.Output
+
+@[expose] public section
 
 /-! Centered Gram response at fixed decoder inputs. The readout derivative
 is a supplied linear map. No neural-network semantics are assumed. -/
@@ -15,7 +19,7 @@ theorem gram_panel (Q : Matrix A E ℝ) (U : Matrix A B ℝ)
     simpa using congrArg Matrix.transpose h0
   simp only [Matrix.transpose_add, Matrix.transpose_mul, Matrix.add_mul,
              Matrix.mul_add, Matrix.mul_assoc, h1, Matrix.mul_zero,
-             zero_add, add_zero]
+             add_zero]
   rw [← Matrix.mul_assoc Qᵀ U Z, h0, Matrix.zero_mul, zero_add]
   rw [← Matrix.mul_assoc Uᵀ U Z, h, Matrix.one_mul]
 
@@ -48,7 +52,7 @@ theorem mixed_quadratic {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     let v := fun t : ℝ => u s + t • (s • B + t • C)
     have hv : HasDerivAt v (s • B) 0 := by
       have hi := hasDerivAt_id' (0:ℝ)
-      simpa [v] using (hasDerivAt_const (0:ℝ) (u s)).add
+      simpa only [v, Pi.add_apply, Pi.smul_apply, one_smul, zero_smul, zero_add, add_zero] using! (hasDerivAt_const (0:ℝ) (u s)).add
         (hi.smul ((hasDerivAt_const (0:ℝ) (s • B)).add (hi.smul_const C)))
     have hw : DifferentiableAt ℝ f (v 0) := by simpa [v]
     change deriv (f ∘ v) 0 = _

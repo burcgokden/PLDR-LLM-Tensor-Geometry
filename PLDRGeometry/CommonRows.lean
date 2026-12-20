@@ -1,4 +1,8 @@
-import PLDRGeometry.Rows
+module
+
+public import PLDRGeometry.Rows
+
+@[expose] public section
 
 /-! A single pair of linear maps on the row index for all contexts.
 The array indices are context, row and feature. No operation on the
@@ -201,7 +205,7 @@ by all rows at all contexts. -/
 theorem constant_iff [Nonempty K] (A : K → I → J → ℝ) :
     (∀ k, energy (A k) = 0) ∧ energy (compress A) = 0 ↔
     ∃ v : J → ℝ, ∀ k i, A k i = v := by
-  rw [energy_iff, zero_rows]
+  rw [energy_iff, zero_rows (compress A)]
   constructor
   · rintro ⟨ha,hb⟩
     obtain ⟨k₀⟩ := ‹Nonempty K›
@@ -235,7 +239,7 @@ private theorem zero_sum_rank (Y : Matrix K J ℝ) (h : ∀ k, ∑ j, Y k j = 0)
     exact hn hk
   have he := LinearMap.finrank_range_add_finrank_ker Y.mulVecLin
   rw [Module.finrank_pi] at he
-  unfold Matrix.rank
+  rw [← Matrix.finrank_range_mulVecLin]
   omega
 
 /-- Across-context variation after a fixed final affine normalization.
@@ -272,7 +276,7 @@ private theorem factors [Fintype K] [Fintype J] (B : Matrix K J ℝ) :
   classical
   let f := B.mulVecLin
   let e : LinearMap.range f ≃ₗ[ℝ] (Fin B.rank → ℝ) :=
-    LinearEquiv.ofFinrankEq _ _ (by simp [Matrix.rank, f])
+    LinearEquiv.ofFinrankEq _ _ (by simp [f, Matrix.finrank_range_mulVecLin])
   let l := (LinearMap.range f).subtype.comp e.symm.toLinearMap
   let r := e.toLinearMap.comp f.rangeRestrict
   have hl : Function.Injective l := (LinearMap.range f).injective_subtype.comp e.symm.injective
@@ -283,8 +287,8 @@ private theorem factors [Fintype K] [Fintype J] (B : Matrix K J ℝ) :
     ext x
     simp [l, r]
   have hB : LinearMap.toMatrix' l * LinearMap.toMatrix' r = B := by
-    rw [← LinearMap.toMatrix'_comp, hlr, show f = Matrix.toLin' B from rfl,
-        LinearMap.toMatrix'_toLin']
+    rw [← LinearMap.toMatrix'_comp, hlr, show f = B.mulVecLin from rfl,
+        Matrix.toMatrix'_mulVecLin]
   refine ⟨_, _, LinearMap.toMatrix' p, LinearMap.toMatrix' q, hB, ?_⟩
   refine (congrArg (fun M : Matrix K J ℝ =>
     LinearMap.toMatrix' p * M * LinearMap.toMatrix' q) hB.symm).trans ?_
@@ -299,14 +303,14 @@ def matrixPower (B : Matrix K J ℝ) (n : ℕ) : Matrix (Fin n → K) (Fin n →
 private theorem power_mul [Fintype I] (L : Matrix K I ℝ) (R : Matrix I J ℝ) (n : ℕ) :
     matrixPower (L * R) n = matrixPower L n * matrixPower R n := by
   ext k j
-  simp only [matrixPower, of_apply, mul_apply]
+  simp only [matrixPower, of_apply, Matrix.mul_apply]
   rw [Fintype.prod_sum (κ := fun _ : Fin n => I) (fun t i => L (k t) i * R i (j t))]
   exact sum_congr rfl fun _ _ => prod_mul_distrib
 
 private theorem power_id [DecidableEq I] (n : ℕ) :
     matrixPower (1 : Matrix I I ℝ) n = 1 := by
   ext i j
-  simp [matrixPower, one_apply, prod_ite_zero, funext_iff]
+  simp [matrixPower, Matrix.one_apply, prod_ite_zero, funext_iff]
 
 theorem matrix_rank_pow [Fintype K] [Fintype J] (B : Matrix K J ℝ) (n : ℕ) :
     (matrixPower B n).rank = B.rank ^ n := by
@@ -355,7 +359,7 @@ theorem expanded_rank [Nonempty I] [Fintype K] [Fintype J] (B : Matrix K J ℝ) 
   have upper : HasTerms (expand I B) B.rank := by
     refine ⟨L, Matrix.of (fun _ _ => 1), R, fun k _ j => ?_⟩
     change B k j = _
-    simpa only [mul_apply, of_apply, mul_one] using congrArg (fun M => M k j) h.symm
+    simpa only [Matrix.mul_apply, of_apply, mul_one] using congrArg (fun M => M k j) h.symm
   refine le_antisymm (Nat.sInf_le (s := {r | HasTerms (expand I B) r}) upper)
     (le_csInf ⟨_, upper⟩ ?_)
   rintro n ⟨X,Y,Z,he⟩

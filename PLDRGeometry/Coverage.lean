@@ -1,5 +1,9 @@
-import PLDRGeometry.Balance
-import PLDRGeometry.WireRate
+module
+
+public import PLDRGeometry.Balance
+public import PLDRGeometry.WireRate
+
+@[expose] public section
 
 /-! From a balanced projector to a finite list of translates.
 The application supplies the projections onto the uncovered spaces, their

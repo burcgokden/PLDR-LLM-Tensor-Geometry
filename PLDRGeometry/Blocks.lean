@@ -1,5 +1,9 @@
-import PLDRGeometry.Typical
-import PLDRGeometry.Rows
+module
+
+public import PLDRGeometry.Typical
+public import PLDRGeometry.Rows
+
+@[expose] public section
 
 /-! Normalized singular coordinates for the dense score tensor. A row
 collects all entries with the same first feature word. -/
@@ -40,7 +44,7 @@ theorem mask_sq (u : I → J → ℝ) (hu : ∀ i, sq (u i) = 1) (S : Finset I) 
     frobSq (mask S u) = (S.card : ℝ) := by
   have he (i : I) : sq (mask S u i) = if i ∈ S then 1 else 0 := by
     by_cases h : i ∈ S
-    · simp only [sq,mask,h,if_true]; exact hu i
+    · simp only [sq,mask,h,ite_true]; exact hu i
     · simp [sq,mask,h]
   simp [frobSq,he]
 
@@ -50,7 +54,7 @@ theorem truncate_error (u : I → J → ℝ) (hu : ∀ i, sq (u i) = 1) (S : Fin
       ∑ i ∈ Sᶜ, q i := by
   have he (i : I) (hi : i ∉ S) :
       distSq (scale (Real.sqrt ∘ q) (mask S u) i) (scale (Real.sqrt ∘ q) u i) = q i := by
-    simp only [distSq,scale,mask,hi,if_false, mul_zero,zero_sub]
+    simp only [distSq,scale,mask,hi,ite_false, mul_zero,zero_sub]
     change sq (fun j => -(Real.sqrt (q i) * u i j)) = _
     simp_rw [← neg_mul]
     rw [mul_sq_sum,neg_sq,Real.sq_sqrt (hq i).le,hu,mul_one]
@@ -75,7 +79,7 @@ theorem rescale_good (u X : I → J → ℝ) (S : Finset I)
   apply sum_le_sum
   intro i _
   by_cases hi : i ∈ S
-  · rw [if_pos hi]
+  · rw [ite_eq_left hi]
     have hs : 0 < Real.sqrt (q i) := Real.sqrt_pos.mpr (hq i)
     have e : distSq (scale v X i) (mask S u i) =
         (Real.sqrt (q i))⁻¹ ^ 2 * distSq (X i) (scale (Real.sqrt ∘ q) u i) := by
@@ -83,7 +87,7 @@ theorem rescale_good (u X : I → J → ℝ) (S : Finset I)
       rw [← mul_sq_sum]
       congr 1
       funext j
-      simp only [scale,mask,v,hi,if_true,Function.comp_apply]
+      simp only [scale,mask,v,hi,ite_true,Function.comp_apply]
       field_simp
     rw [e, inv_pow, Real.sq_sqrt (hq i).le, mul_left_comm, inv_mul_le_iff₀ (hq i),mul_one]
     exact good i hi
