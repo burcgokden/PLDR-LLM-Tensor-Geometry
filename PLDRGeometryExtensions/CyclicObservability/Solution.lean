@@ -139,7 +139,7 @@ theorem modelAndVocab (d D v : ℕ) (hd : 3 ≤ d) (hm : d ∣ D) :
       (if d%2 = 0 then d else 2*d) ≤ D ∧ d+d%2 ≤ v := by
   exact model_minimum d D v hd hm
 
-/-- At maximal query rank, an orthonormal earlier-query frame with the specified number of columns needs at least the sum of that count and the feature width in earlier positions. -/
+/-- At maximal query rank, a frame of positive size r requires at least d + r rows in the enumerated query matrix of width d. -/
 theorem windowBound (a d ν : ℕ) (hν : 1 ≤ ν) (Q : Matrix (Fin a) (Fin d) ℝ)
     (hQ : Q.rank = min a d)
     (U : Matrix (Fin a) (Fin ν) ℝ) (h : Uᵀ * U = 1) (ho : Qᵀ * U = 0) :
@@ -206,14 +206,14 @@ theorem postprocessed {W K J H Θ : Type} [Fintype W] [Fintype K] [Fintype J] [F
     IsOpen {θ | Function.Injective (A θ).mulVec} ∧ Dense {θ | Function.Injective (A θ).mulVec} := by
   exact generic_output A ha Y M hy hm u L B P hb hp hf
 
-/-- At the sufficient window length there is an orthonormal left-null frame, and the entire Gram increment is the probe Gram. -/
+/-- Every query matrix of width d with at least d + r rows admits an orthonormal left-null frame with r columns. The Gram increment equals the probe Gram. -/
 theorem orthogonalFrame (a d ν : ℕ) (h : d+ν ≤ a) (Q : Matrix (Fin a) (Fin d) ℝ) :
     ∃ U : Matrix (Fin a) (Fin ν) ℝ, Uᵀ * U = 1 ∧ Qᵀ * U = 0 ∧
       ∀ Z : Matrix (Fin ν) (Fin d) ℝ,
         (Q+U*Z)ᵀ * (Q+U*Z) = Qᵀ * Q + Zᵀ * Z := by
   exact frame a d ν h Q
 
-/-- An analytic query family with a complex Vandermonde witness has maximal rank on an open dense set. The intervention then needs at least the sum of feature width and probe count in earlier positions. -/
+/-- The complex Vandermonde witness gives maximal rank on an open dense set of the analytic query family. A positive frame size r then requires at least d + r enumerated rows. -/
 theorem genericWindow {a d : ℕ} {Θ : Type} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]
     (Q : Θ → Matrix (Fin a) (Fin d) ℝ)
     (ha : ∀ i j θ, AnalyticAt ℝ (fun x => Q x i j) θ)
@@ -271,7 +271,7 @@ theorem affineWindow {a d M : ℕ} (freq : ℕ → ℝ) (hd : Function.Injective
         Uᵀ * U = 1 → (Rotary.affine freq H p)ᵀ * U = 0 → d+ν ≤ a := by
   exact Rotary.affine_windows freq hd H
 
-/-- For analytic hidden states and distinct rotary nodes, one open dense set of parameters supports exactly the frame sizes allowed by the earlier window length. -/
+/-- For analytic hidden states and distinct rotary nodes, one open dense set works for every positive frame size r. A frame exists there exactly when the query matrix has at least d + r rows. -/
 theorem allFrames {a d M : ℕ} {Θ : Type} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]
     (freq : ℕ → ℝ) (hd : Function.Injective (Rotary.nodes (d:=d) freq))
     (H : Rotary.Model Θ d M → Matrix (Fin a) (Fin M) ℝ)
@@ -356,7 +356,7 @@ theorem networkBound {I C T O H Θ : Type} {M : ℕ} [NeZero M]
       Fintype.card C * min (Fintype.card I) (min (M-1) (Fintype.card O-1)) := by
   exact bottleneck p hp r hr W F h θ hi
 
-/-- The first derivative vanishes and half the mixed derivative equals the projected Gram differential. The initial metric layer applies row normalization before the trainable residual units. -/
+/-- The first metric output matrix must vanish at the evaluation parameter. Under the stated hypotheses the first derivative vanishes and half the mixed derivative equals the projected Gram differential. -/
 theorem networkResponse {I C T O H Θ B : Type} {M : ℕ}
     [Fintype I] [Nonempty I] [Fintype H] [Fintype C] [Fintype O] [Fintype B]
     [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]
@@ -386,7 +386,7 @@ theorem adjacentReuse {d : ℕ} {I : Type} [Fintype I] [DecidableEq I]
     Reuse.rotations q (Rotary.planes e freq) := by
   exact Rotary.planes_rotations e freq q hq h
 
-/-- For distinct rotary nodes the actual earlier query matrices simultaneously have maximal rank on one open dense set of network parameters. All frame lengths have the sharp threshold there. -/
+/-- With free weights, regularity and the stated rotations with distinct nodes, the enumerated query matrices simultaneously have maximal rank and the exact positive frame threshold on one open dense set. Slot lookups may repeat. -/
 theorem networkFrames {d M : ℕ} {I C T O H Θ : Type}
     [Fintype I] [DecidableEq I] [Fintype H] [Fintype C]
     [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]
@@ -404,7 +404,7 @@ theorem networkFrames {d M : ℕ} {I C T O H Θ : Type}
 
 set_option synthInstance.maxSize 1024 in
 set_option maxHeartbeats 1600000 in
-/-- The independent weight coordinates admit all required settings. Two SwiGLU blocks per metric residual unit, a gated suffix and finite scalar computations for the other heads and earlier branches satisfy the regularity hypotheses. -/
+/-- The independent weights realize the required settings and fix the first metric output matrix to zero at every parameter. The two SwiGLU blocks per metric residual unit, gated suffix and stated earlier and parallel branches satisfy the regularity hypotheses. -/
 theorem trainableWeights {I O H C T Ξ : Type} {M : ℕ}
     [Fintype I] [DecidableEq I] [Fintype O] [Fintype H]
     [NormedAddCommGroup Ξ] [NormedSpace ℝ Ξ]

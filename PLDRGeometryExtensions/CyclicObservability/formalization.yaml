@@ -1,11 +1,12 @@
 version: v0.4
 project:
   name: Minimal cyclic measurements for centered Gram responses
-  description: At width d ≥ 3, cyclic moments attain the minimum floor(d/2)+1 calls with d coordinates
-    each. Specified trainable analytic decoders realize visibility on an open dense parameter set under
-    layout, rotation and frame hypotheses. Orthogonal changes to earlier queries reveal the centered Gram
-    response through a mixed derivative. With nonempty probes, full rank on the symmetric quotient
-    characterizes reversibility and preserves every feasible label count.
+  description: At width d ≥ 3, cyclic moments attain the minimum floor(d/2)+1 calls of d coordinates. The
+    specified analytic decoder families have generic visibility. Frames count enumerated query rows.
+    Implementing arbitrary row edits requires distinct, independently perturbable earlier slots excluding
+    the endpoint. Under the response hypotheses, half the mixed derivative gives the centered Gram
+    differential. For nonempty probes, full quotient rank characterizes reversibility and preserves every
+    feasible label count.
   authors:
   - Burc Gokden
   license: Apache-2.0
@@ -50,11 +51,12 @@ related_formalizations:
   note: The earlier Response and Panel modules establish Gram expansion, a general quadratic derivative, Vandermonde
     inversion, cyclic kernel and anchored mean results. The shared real recovery modules supply the label threshold.
 status:
-  scope: At width d ≥ 3, cyclic moments attain the minimum floor(d/2)+1 calls with d coordinates each.
-    Specified trainable analytic decoders realize visibility on an open dense parameter set under layout,
-    rotation and frame hypotheses. Orthogonal changes to earlier queries reveal the centered Gram response
-    through a mixed derivative. With nonempty probes, full rank on the symmetric quotient characterizes
-    reversibility and preserves every feasible label count.
+  scope: At width d ≥ 3, cyclic moments attain the minimum floor(d/2)+1 calls of d coordinates. The
+    specified analytic decoder families have generic visibility. Frames count enumerated query rows.
+    Implementing arbitrary row edits requires distinct, independently perturbable earlier slots excluding
+    the endpoint. Under the response hypotheses, half the mixed derivative gives the centered Gram
+    differential. For nonempty probes, full quotient rank characterizes reversibility and preserves every
+    feasible label count.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -92,8 +94,14 @@ fidelity:
     The family must allow the indicated weight settings with inactive branch output matrices zero. The proof derives
     the forward identities and joint analyticity of the logits. The repeated panels use orthogonal rotations composing
     by addition of offsets, without eigenvalue minus one at the specified offsets. The adjacent-plane formula
-    proves the rotation identities, and distinct frequency nodes give simultaneous generic query ranks for chronological
-    calls in all three schedules. The weight construction includes the two SwiGLU blocks per metric residual unit.
+    proves the rotation identities. Distinct rotary nodes give simultaneous generic ranks for the enumerated
+    query matrices. OrderedCall allows repeated lookups. To implement arbitrary frame edits, require an
+    injective earlier slot map whose image excludes the endpoint and independent access to those rotated
+    queries. The concrete schedules count each included slot once. In routedCyclic the lower bound of two
+    counts padding positions. The positive frame size in routedFrames is separate. For networkResponse the
+    first metric output matrix must vanish at the evaluation parameter. The specified trainable and routed
+    families impose this at every parameter. The weight construction includes the two SwiGLU blocks per
+    metric residual unit.
     A routed model derives the regularity assumptions for earlier attention and gated blocks and parallel heads.
     Weight selectors are continuous linear maps. The allowed finite masks include the current position and admit
     a causal choice. The additional logOdds identity relates the measurement coordinates without any derivative
@@ -188,8 +196,8 @@ alignment:
     lean: PLGAVisibility.windowBound
     module: Solution
     status: proved
-    note: At maximal query rank, an orthonormal earlier-query frame with the specified number of columns needs
-      at least the sum of that count and the feature width in earlier positions.
+    note: At maximal query rank, a frame of positive size r requires at least d + r rows in the enumerated
+      query matrix of width d.
   - source: Theorem 4.3, repeated-symbol test
     lean: PLGAVisibility.anchorArray
     module: Solution
@@ -235,14 +243,14 @@ alignment:
     lean: PLGAVisibility.orthogonalFrame
     module: Solution
     status: proved
-    note: At the sufficient window length there is an orthonormal left-null frame, and the entire Gram increment
-      is the probe Gram.
+    note: Every query matrix of width d with at least d + r rows admits an orthonormal left-null frame with
+      r columns. The Gram increment equals the probe Gram.
   - source: Theorem 4.3, generic window bound with a rotary witness
     lean: PLGAVisibility.genericWindow
     module: Solution
     status: proved
-    note: An analytic query family with a complex Vandermonde witness has maximal rank on an open dense set. The
-      intervention then needs at least the sum of feature width and probe count in earlier positions.
+    note: The complex Vandermonde witness gives maximal rank on an open dense set of the analytic query
+      family. A positive frame size r then requires at least d + r enumerated rows.
   - source: Theorem 4.2, cyclic decoder realization
     lean: PLGAVisibility.decoderWitness
     module: Solution
@@ -271,8 +279,8 @@ alignment:
     lean: PLGAVisibility.allFrames
     module: Solution
     status: proved
-    note: For analytic hidden states and distinct rotary nodes, one open dense set of parameters supports exactly
-      the frame sizes allowed by the earlier window length.
+    note: For analytic hidden states and distinct rotary nodes, one open dense set works for every positive
+      frame size r. A frame exists there exactly when the query matrix has at least d + r rows.
   - source: Theorem 4.3, cyclic panel with repeated symbols
     lean: PLGAVisibility.repeatedCyclic
     module: Solution
@@ -313,8 +321,9 @@ alignment:
     lean: PLGAVisibility.networkResponse
     module: Solution
     status: proved
-    note: The first derivative vanishes and half the mixed derivative equals the projected Gram differential.
-      The initial metric layer applies row normalization before the trainable residual units.
+    note: The first metric output matrix must vanish at the evaluation parameter. Under the stated
+      hypotheses the first derivative vanishes and half the mixed derivative equals the projected Gram
+      differential.
   - source: Theorems 4.2 and 4.3, adjacent rotary coordinates
     lean: PLGAVisibility.adjacentRotation
     module: Solution
@@ -331,15 +340,16 @@ alignment:
     lean: PLGAVisibility.networkFrames
     module: Solution
     status: proved
-    note: For distinct rotary nodes the actual earlier query matrices simultaneously have maximal rank on one
-      open dense set of network parameters. All frame lengths have the sharp threshold there.
+    note: With free weights, regularity and the stated rotations with distinct nodes, the enumerated query
+      matrices simultaneously have maximal rank and the exact positive frame threshold on one open dense
+      set. Slot lookups may repeat.
   - source: Theorems 4.1 to 4.3, analytic decoder weights
     lean: PLGAVisibility.trainableWeights
     module: Solution
     status: proved
-    note: The independent weight coordinates admit all required settings. Two SwiGLU blocks per metric residual
-      unit, a gated suffix and finite scalar computations for the other heads and earlier branches satisfy the
-      regularity hypotheses.
+    note: The independent weights realize the required settings and fix the first metric output matrix to
+      zero at every parameter. The two SwiGLU blocks per metric residual unit, gated suffix and stated
+      earlier and parallel branches satisfy the regularity hypotheses.
   - source: Theorem 4.1, full-rank response at every power
     lean: PLGAVisibility.exactResponse
     module: Solution
@@ -361,8 +371,8 @@ alignment:
     lean: PLGAVisibility.orderedFrames
     module: Solution
     status: proved
-    note: On one open dense set the earlier query matrices in chronological order have maximal rank and the frame
-      threshold is exact.
+    note: On one open dense set the enumerated query matrices have maximal rank and the exact positive
+      frame threshold. The rotation and sum conditions in OrderedCall permit repeated slot lookups.
   - source: Theorems 4.2 and 4.3, input states
     lean: PLGAVisibility.routedStates
     module: Solution
@@ -372,8 +382,9 @@ alignment:
     lean: PLGAVisibility.routedTraining
     module: Solution
     status: proved
-    note: Earlier attention and feed-forward blocks and parallel heads have analytic dependence on trainable weights.
-      The required settings are attainable.
+    note: Earlier attention, feed-forward blocks and parallel heads have analytic dependence on trainable
+      weights. The required settings are attainable and the first metric output matrix vanishes at every
+      parameter.
   - source: Theorems 4.2 and 4.3, necessary dimension
     lean: PLGAVisibility.routedDimension
     module: Solution
@@ -384,9 +395,10 @@ alignment:
     lean: PLGAVisibility.routedFrames
     module: Solution
     status: proved
-    note: In the trainable family with free query bias, an observable ordered panel with distinct rotary
-      nodes gives a common open dense set for injectivity and the rank and frame criterion in every
-      earlier window.
+    note: Given observability, ordered calls, free query bias and distinct rotary nodes, one open dense set
+      gives an injective readout differential and maximal query rank in every call. A positive frame size r
+      is feasible exactly when the query matrix has at least d + r enumerated rows. Arbitrary row edits
+      require distinct, independently perturbable earlier slots excluding the endpoint.
   - source: Theorem 4.2, distinct symbols
     lean: PLGAVisibility.routedDistinct
     module: Solution
@@ -397,8 +409,9 @@ alignment:
     lean: PLGAVisibility.routedCyclic
     module: Solution
     status: proved
-    note: With d ≥ 3, at least two probes, model width ≥ d + 1 and the specified rotation law, the
-      repeated cyclic panel has generic full rank in the routed family.
+    note: For d ≥ 3, M ≥ d + 1, at least two padding positions, valid floors and the specified rotation
+      law, the repeated cyclic panel is observable in the routed family. The separate routedFrames theorem
+      gives the frame criterion.
   - source: Theorem 4.3, anchor repetition
     lean: PLGAVisibility.routedAnchor
     module: Solution
