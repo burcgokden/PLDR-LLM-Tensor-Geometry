@@ -1,5 +1,6 @@
 module
 public import RealCore.Binary.Table
+import RealCore.Binary.Row2
 @[expose] public section
 noncomputable section
 namespace IntegralSlices.Binary
