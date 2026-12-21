@@ -7,6 +7,9 @@ project:
     expansion h the Nth root of the minimum label count tends to d/h. Over the integers h is the least
     expansion among prime reductions. Gram extensions with identical one-copy diagonal data and flattening
     ranks can have exponentially different costs.
+    For the centered Gram interpolation at width 64, power 10 and t = 1/10, every exact real
+    recovery using the minimum of 882 labels has an aggregate product of Euclidean site-map
+    operator norms greater than 1,260,000,000.
   authors:
   - Burc Gokden
   license: Apache-2.0
@@ -46,6 +49,9 @@ status:
     the Nth root of the minimum label count tends to d/h. Over the integers h is the least expansion among
     prime reductions. Gram extensions with identical one-copy diagonal data and flattening ranks can have
     exponentially different costs.
+    For the centered Gram interpolation at width 64, power 10 and t = 1/10, every exact real
+    recovery using the minimum of 882 labels has an aggregate product of Euclidean site-map
+    operator norms greater than 1,260,000,000.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -85,8 +91,10 @@ fidelity:
   divergences: For the triangular endpoint, fixing one transformed token and the all-zero feature word
     gives the converse. Integer row differences give the matching upper bound. The generic proof corrects
     an invertible output polynomial matrix. For the quantitative estimate, truncation by the count of
-    nonzero letters bounds the discarded Frobenius energy. Operator norms use the largest eigenvalue of the
-    real input Gram. Proofs.Interpolation gives the modular argument. Diagonal equality holds at one copy.
+    nonzero letters bounds the discarded Frobenius energy.
+    The Euclidean operator norm of a site map is the square root of the largest eigenvalue
+    of its input Gram matrix.
+    Proofs.Interpolation gives the modular argument. Diagonal equality holds at one copy.
     The polar examples are over the reals and use width d+2. The integral theorem starts with integer coefficients.
     Applying it directly to the rational polarizations would require a separate integral extraction. Exact finite-power
     equality in general and effective bounds on coefficient sizes remain outside this result. Rate statements
@@ -138,11 +146,15 @@ alignment:
     module: Proofs.Generic
     status: proved
     note: A countable union of exceptional sets suffices for all powers.
-  - source: Extension in separation.md, operator norm obstruction
+  - source: Extension in separation.md, Aggregate norm bound for exact recovery
     lean: PLGASeparation.instability
     module: Proofs.Instability
     status: proved
-    note: Every exact solution obeys the stated Euclidean operator norm lower bound.
+    note: >-
+      For exact real recovery on the Gram path with $m$ labels and feature width $w$, let $R$ count
+      length-$N$ feature words with fewer than $q$ nonzero letters. If $0<t\le 1$ and $mR<w^N$, then
+      $\lVert B\rVert\sum_j\lVert A_j\rVert\lVert L_j\rVert\ge\sqrt{(w^N-mR)/(w^N-R)}\,(\sqrt{2}/t)^q$.
+      All norms are Euclidean operator norms.
   - source: Extension in separation.md, additional prime criterion for explicit parameters
     lean: PLGASeparation.explicit
     module: Proofs.Instability
@@ -157,7 +169,10 @@ alignment:
     lean: PLGASeparation.norm_example
     module: Proofs.Instability
     status: proved
-    note: Every such 882-label solution has weighted norm greater than 1,260,000,000.
+    note: >-
+      At centered width 64, power 10 and t = 1/10, the cutoff q = 8 shows that the aggregate product
+      of Euclidean site-map operator norms exceeds 1,260,000,000 for every exact real recovery with
+      882 labels.
   - source: Extension in separation.md, additional explicit sequence approaching the triangular endpoint
     lean: PLGASeparation.approach
     module: Proofs.Instability
