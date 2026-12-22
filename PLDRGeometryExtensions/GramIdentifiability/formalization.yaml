@@ -108,6 +108,9 @@ fidelity:
     expansion. No projection of rounded observations onto the feasible set is assumed. The four results in Proofs.Optimal
     extend Section 3.3 with a two-component estimate and a matching rank-one example in width two.
     Optimality concerns completion alone.
+    Theorem 3.1 assumes a positive floor. In Lean, missingPair also covers nonpositive floors. When the
+    radicand is nonpositive, Lean sets the square root to zero. Division by zero then gives zero, so the
+    output is the shift. Ordinary normalization is undefined on that row.
 review:
   status: agent-reviewed
   notes: OpenAI Codex checked the theorem statements and Lean proofs.
@@ -129,8 +132,9 @@ alignment:
     lean: PLDRAffine.missingPair
     module: Proofs.Fiber
     status: proved
-    note: Any two different zero gains admit a pair of length-one queries with identical observations but squared
-      distances zero and four.
+    note: Two distinct zero gains give length-one queries with equal observations and squared distances zero
+      and four. The paper assumes ε > 0. Lean allows all real ε and returns the shift on rows with zero
+      denominator.
   - source: Theorem 3.1, gain threshold
     lean: PLDRAffine.gainThreshold
     module: Proofs.Fiber

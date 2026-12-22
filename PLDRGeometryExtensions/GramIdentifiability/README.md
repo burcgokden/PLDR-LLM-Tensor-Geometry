@@ -15,13 +15,13 @@ First identify the full class of Grams producing the same normalized rows. Fixed
 
 ## Scope of the selected results
 
-Fix the query length and use a positive floor, common shift and gains with at most one missing gain. Sharpness concerns completion with bounded witnesses. Normalized inversion also uses the centered gain and a radial margin.
+For the fixed-length fiber classification, assume a positive floor, common gains and shifts, and at most one zero gain. Sharpness concerns completion with bounded witnesses. Normalized inversion also uses the centered gain and a radial margin.
 
 For $D=Q^\top Q$ and $C=I-\mathbf1\mathbf1^\top/w$, the observation fixes $B=DC$. At query length $s$ the compatible Grams are $B(CB)^\dagger B^\top+t\mathbf1\mathbf1^\top$ for $t\ge0$, with $t=0$ forced when $\operatorname{rank}(QC)=s$. Two missing gains allow collisions. See the [width-two analysis](stability.md#normalized-inversion-at-width-two) for the distinction between the completion constant and the normalized inverse.
 
 ## Reading order
 
-1. **Normalized rows.** `fiber` and `missingPair` require common gains and shifts and $\varepsilon>0$. One missing coordinate follows from centering. Two zero gains can hide a difference supported on the missing pair.
+1. **Normalized rows.** In each theorem the two queries share gains and shifts. `fiber` requires $\varepsilon>0$ and at most one zero gain. Centering recovers one missing coordinate. With two zero gains, `missingPair` gives a collision for every real $\varepsilon$ in Lean. If a row's radicand is nonpositive, Lean sets its square root to zero and division by zero gives zero, so the normalized row equals the shift. Ordinary normalization is undefined on that row. See the [width-two case](identifiability.md#the-floor-in-missingpair).
 2. **Fixed length.** In `compatibleGrams` write $D=Q^\top Q$, $C=I-\mathbf1\mathbf1^\top/w$, $B=DC$, $K=CB$. Compatible Grams have the form $BK^\dagger B^\top+t\mathbf1\mathbf1^\top$ for $t\ge0$. If $\mathrm{rank}(QC)$ equals the query length, only $t=0$ is possible.
 3. **Completion.** Each Gram needs its own $p\perp\mathbf1$ with $D(\mathbf1-p)=0$ and $\|p\|\le\sqrt w\,u$. [The sharp factor](Proofs/Optimal.lean) in `optimal_completion` and `factor_le` has $L(0)=1$ and right limit 2. `improved` adds the least centered gain $\kappa>0$ and radial margin $\mu>0$. Sharpness of the full normalized inverse remains open.
 
@@ -33,7 +33,7 @@ Each statement link opens the independent Challenge. The adjacent link points to
 | --- | --- | --- |
 | [`PLDRAffine.fiber`](Challenge.lean#L50) | [`Proofs.Fiber`](Proofs/Fiber.lean#L15) | **Manuscript** · Equality across possibly different query lengths is equivalent to a single offset shared by every Gram entry. The equivalent geometric data are pairwise squared distances and the centered diagonal. |
 | [`PLDRAffine.fixedLength`](Challenge.lean#L60) | [`Proofs.Fiber`](Proofs/Fiber.lean#L25) | **Manuscript** · At fixed query length, a normalized observation identifies the Gram precisely when the centered query matrix has full row rank. The query factor itself need not be unique. |
-| [`PLDRAffine.missingPair`](Challenge.lean#L68) | [`Proofs.Fiber`](Proofs/Fiber.lean#L33) | **Manuscript** · Any two different zero gains admit a pair of length-one queries with identical observations but squared distances zero and four. |
+| [`PLDRAffine.missingPair`](Challenge.lean#L68) | [`Proofs.Fiber`](Proofs/Fiber.lean#L33) | **Manuscript** · Two distinct zero gains give length-one queries with equal observations and squared distances zero and four. The paper assumes ε > 0. Lean allows all real ε and returns the shift on rows with zero denominator. |
 | [`PLDRAffine.gainThreshold`](Challenge.lean#L76) | [`Proofs.Fiber`](Proofs/Fiber.lean#L41) | **Manuscript** · Distance identifiability for every length-one pair characterizes the allowed gain patterns. |
 | [`PLDRAffine.longCollision`](Challenge.lean#L84) | [`Proofs.Fiber`](Proofs/Fiber.lean#L49) | **Manuscript** · At length at least the number of features, every query admits a different Gram at that same length and with the same observation. |
 | [`PLDRAffine.residualInput`](Challenge.lean#L92) | [`Proofs.Fiber`](Proofs/Fiber.lean#L57) | **Manuscript** · All clauses of the information theorem, including both failures of the converse implications. |

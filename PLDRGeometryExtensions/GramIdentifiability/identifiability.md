@@ -37,6 +37,16 @@ rank is impossible when $s\ge d$. With two zero gains, a single query
 row supported on the missing coordinates changes a squared distance
 from zero to four without changing the observation.
 
+### The floor in `missingPair`
+
+Theorem 3.1 assumes $\varepsilon>0$. The Lean statement [`missingPair`](Challenge.lean#L68)
+allows every real $\varepsilon$. At width two, zero squared distance forces $q_1=q_2$,
+so every Gram row is constant. After centering, the radicand is $\varepsilon$. At zero
+the quotient is undefined, and for a negative floor there is no real square root.
+Lean assigns zero to the square root of any nonpositive radicand and to division by zero.
+The normalized row then equals $\beta$. This convention is unnecessary for the paper's
+positive floor.
+
 ## Where the compatible ray begins
 
 Let $C$ remove the mean, $X=QC$, $D=Q^\top Q$, $B=DC$ and $K=CB=X^\top X$. At the given length $s$ the full fiber is
