@@ -1,5 +1,7 @@
 # Minimal cyclic measurements for centered Gram responses
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-22-000005.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000005)
+
 At width d ≥ 3, cyclic moments attain the minimum floor(d/2)+1 calls of d coordinates. The specified analytic decoder families have generic visibility. Frames count enumerated query rows. Implementing arbitrary row edits requires distinct, independently perturbable earlier slots excluding the endpoint. Under the response hypotheses, half the mixed derivative gives the centered Gram differential. For nonempty probes, full quotient rank characterizes reversibility and preserves every feasible label count.
 
 **Burc Gokden** · [Statement](Challenge.lean) · [Proof imports](Solution.lean) · [Selection](comparator.json) · [Metadata](formalization.yaml) · [Local checks](../README.md#local-checks)
@@ -22,7 +24,7 @@ The routed decoder requires an analytic trainable family, valid call sums, posit
 
 `OrderedCall` specifies rotations and a sum. It allows repeated lookups. To implement arbitrary row edits in a decoder, require the map from earlier row indices to slots to be injective, with the endpoint outside its image. Each slot must be an independently perturbable earlier occurrence. Repeated token values can occupy different slots.
 
-Hold the endpoint query, keys, values, incoming residuals and other heads fixed. For $Q^\top U=0$ and $U^\top U=I_r$, add $U(sX+tY)$ to the earlier rotated queries at the Gram input. Under the response hypotheses, the first variation vanishes and half the mixed derivative gives $J\Pi(X^\top Y)$. For $S=\operatorname{sym}(X^\top Y)$ and $E=\mathbf1\mathbf1^\top/d$, the representative $R=S(I-E)$ determines $\Pi(X^\top Y)=S-ESE=R+R^\top E$. The two coordinates can have different norms. With nonempty probes, full visible rank supplies a real left inverse. It gives no integral guarantee.
+Hold the endpoint query, keys, values, incoming residuals and other heads fixed. For $Q^\top U=0$ and $U^\top U=I_r$, add $U(sX+tY)$ to the earlier rotated queries at the Gram input. Under the response hypotheses, the first variation vanishes and half the mixed derivative gives $J\Pi(X^\top Y)$. For $S=\mathrm{sym}(X^\top Y)$ and $E=\mathbf1\mathbf1^\top/d$, the representative $R=S(I-E)$ determines $\Pi(X^\top Y)=S-ESE=R+R^\top E$. The two coordinates can have different norms. With nonempty probes, full visible rank supplies a real left inverse. It gives no integral guarantee.
 
 For $d\ge3$, a nonempty metric stack and model width $M$ divisible by $d$, the necessary count is $k\min(d,M-1,v-1)\ge d(d+1)/2-1$. The [four constructions](observability.md#layouts-and-implementation) use a layout parameter $h\ge2$. Distinct and cyclic layouts start with $h$ padding slots. The anchor starts with $h+1$.
 

@@ -46,7 +46,7 @@ $$
 For $u>0$ the least Lipschitz constant is
 $$
 \frac{1}{\sqrt2\kappa}\max_{0\le r\le u}
-\left\|B(r)\operatorname{diag}\big(d(R),d(h_r R)\big)\right\|_{\rm op},
+\left\|B(r)\mathrm{diag}\big(d(R),d(h_r R)\big)\right\|_{\rm op},
 \qquad B(r)=\begin{pmatrix}2r-r^2&-2r-r^2\\\sqrt2&-\sqrt2\\1&1\end{pmatrix}.
 $$
 
@@ -60,6 +60,6 @@ This agrees with $x^2/y$ inside, is zero at the origin and clips the optimizer t
 
 At $u=0$ restrict to $a=b$, giving $d(R)/\kappa$. At $\mu=1$ only the zero Gram remains. For $\varepsilon=\kappa=u=1$ and $\mu=1/2$, a 10,001-point scan gives about 4.307 compared with 7.391 from the product estimate.
 
-**An endpoint can miss the maximum.** Set $\varepsilon=\kappa=1$ and $u=\mu=1/2$. The objective is 4 at $r=0$. At $r=u$, set $W=B(u)\operatorname{diag}(d(1),d(1/3))$. The leading principal minors of $32I-W^\top W$ are $7/2$ and $35648/729$, both positive. Thus the endpoint gives strictly less than 4.
+**An endpoint can miss the maximum.** Set $\varepsilon=\kappa=1$ and $u=\mu=1/2$. The objective is 4 at $r=0$. At $r=u$, set $W=B(u)\mathrm{diag}(d(1),d(1/3))$. The leading principal minors of $32I-W^\top W$ are $7/2$ and $35648/729$, both positive. Thus the endpoint gives strictly less than 4.
 
 [Return to the project and proof index](README.md)

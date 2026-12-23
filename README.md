@@ -1,5 +1,7 @@
 # Tensor Restriction and Next-Token Response in Power Law Graph Attention
 
+[![Palomar](https://data.palomar-registry.org/badges/repo/burcgokden/pldr-llm-tensor-geometry.svg)](https://palomar-registry.org/?repo=burcgokden/pldr-llm-tensor-geometry)
+
 [arXiv:2612.25854](https://arxiv.org/abs/2612.25854) · [Citation](#citation) · [Checkpoint data and reproduction](pilot/README.md) · [Numerical controls](NUMERICAL_CONTROLS.md) · [Formal checks](PLDRGeometry.lean)
 
 This repository contains Lean proofs of selected results, research code and data for the preprint. [Version 1](https://arxiv.org/abs/2612.25854v1) cites [commit `423284a`](https://github.com/burcgokden/PLDR-LLM-Tensor-Geometry/tree/423284acdc9763b8d3bf08ec21499f97377474fa).
@@ -8,8 +10,8 @@ This repository contains Lean proofs of selected results, research code and data
 
 | Scope | Start here | Checks |
 | --- | --- | --- |
-| Results mapped in Appendix E | [Manuscript library](PLDRGeometry/) and [proof map](correspondence.json) | [Rebuild and audit](#check-the-formal-correspondence) |
-| Expanded proofs of manuscript results and follow-ups | [Six project guides](PLDRGeometryExtensions/README.md) and [shared libraries](PLDRGeometryExtensions/Shared/) | [Check an extension](PLDRGeometryExtensions/README.md#local-checks) |
+| Results mapped in Appendix E | [Manuscript guide](PLDRGeometry/README.md) and [proof map](correspondence.json) | [Rebuild and audit](#check-the-formal-correspondence) |
+| Expanded proofs of manuscript results and follow-ups | [Six registered projects](PLDRGeometryExtensions/README.md) and [shared libraries](PLDRGeometryExtensions/Shared/) | [Check an extension](PLDRGeometryExtensions/README.md#local-checks) |
 
 Both developments use Lean and Mathlib 4.37.0. The root Lake project builds the manuscript library alone. The six nested projects have independent Lake manifests and select 169 distinct statements for comparison. Their scope overlaps the 221 named theorems in the manuscript map. These counts should not be added. For $a>0$ and $N\ge1$, the [fixed-grid zero-loss criterion](PLDRGeometryExtensions/IntegralRecovery/Proofs/ZeroLoss.lean#L38), for example, uses the exact integral construction developed after the paper.
 

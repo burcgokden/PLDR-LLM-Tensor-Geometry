@@ -81,7 +81,7 @@ The pair test alone leaves one case open. Its largest upper bound is about $2.48
 
 ### Offline checks
 
-Run in `pilot` with Python 3.12 or later and NumPy. The fixture also uses GNU C++ with OpenMP. It exercises signed integer products, malformed inputs, zero weights and the equality boundary for two copies of $\operatorname{diag}(1,2^{-10})$. At exactly $2^{-10}$ any nonzero weighting gives count one. Just below it the count is two. The zero stack always gives zero.
+Run in `pilot` with Python 3.12 or later and NumPy. The fixture also uses GNU C++ with OpenMP. It exercises signed integer products, malformed inputs, zero weights and the equality boundary for two copies of $\mathrm{diag}(1,2^{-10})$. At exactly $2^{-10}$ any nonzero weighting gives count one. Just below it the count is two. The zero stack always gives zero.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
@@ -409,7 +409,7 @@ The checker compares positions, entry choices and shared 128-token arrays. In pe
 
 ### One Gaussian perturbation
 
-For one perturbation with $\nu$ independent standard Gaussian rows, the projected Gram increment has mean $\nu C$, with $C=I-\mathbf 1\mathbf 1^\mathsf{T}/64$. Section 4.4 gives the exact second moment. We use the recorded directional energies, inner products with $\mathcal J_i C$, and $\operatorname{tr}W_h$ to evaluate the gain over zero without sampling random probes. The native mixed output $q_i$ gives medians of 86.91%, 86.46%, 84.23% and 83.12% for 2, 8, 32 and 63 rows. The output optimizing the diagonal gain at fixed $W_h$ is a test-dependent comparison. For two rows the mixed coefficient $I_2\otimes W_h$ has rank four. Centering the projected increment by its mean recovers the mixed fraction.
+For one perturbation with $\nu$ independent standard Gaussian rows, the projected Gram increment has mean $\nu C$, with $C=I-\mathbf 1\mathbf 1^\mathsf{T}/64$. Section 4.4 gives the exact second moment. We use the recorded directional energies, inner products with $\mathcal J_i C$, and $\mathrm{tr}(W_h)$ to evaluate the gain over zero without sampling random probes. The native mixed output $q_i$ gives medians of 86.91%, 86.46%, 84.23% and 83.12% for 2, 8, 32 and 63 rows. The output optimizing the diagonal gain at fixed $W_h$ is a test-dependent comparison. For two rows the mixed coefficient $I_2\otimes W_h$ has rank four. Centering the projected increment by its mean recovers the mixed fraction.
 
 ### One price for the whole tensor
 
@@ -457,7 +457,7 @@ Apply the single-thread settings before starting Python for extraction, even if 
 
 Each head keeps its original 64-call validation direction. Sum the projected and total centered-logit derivative energies separately across articles before dividing. The [eight head medians](offset_summary.csv) range from 86.92% to 87.71%. On panels 5 and 8 the minimum drops below half. Pooling the 464 calls separately within each head gives a median of 87.69% and a minimum of 59.98%. In model 3, head 5, the largest energy on panel 8 accounts for 34.12% of the total and retains 30.60% of its own. Removing that call gives 55.38% and weighting call fractions equally gives 66.19%.
 
-For a test-fitted comparison, let $V$ reshape the leading unit right direction of the stacked test differential $J$. Order its eigenvalues by absolute size and put $B_i=\theta_i u_i u_i^{\mathsf T}$ and $s^2=2\theta_1^2+\theta_2^2$. The coefficient matrix $\operatorname{diag}(B_1+B_2,B_1)/s$ has rank three and unit Frobenius norm. With a single fitted output it costs $\log_2 3$ bits at unit input separation. Projecting $2B_1+B_2$ off the constant matrix and applying $J/s$ gives the output $y$. The gain is $\lVert y\rVert^2/(2\lVert J\rVert_F^2)$. The leading component alone gives a lower bound of $s^2\sigma_1(J)^2/(2\lVert J\rVert_F^2)$.
+For a test-fitted comparison, let $V$ reshape the leading unit right direction of the stacked test differential $J$. Order its eigenvalues by absolute size and put $B_i=\theta_i u_i u_i^{\mathsf T}$ and $s^2=2\theta_1^2+\theta_2^2$. The coefficient matrix $\mathrm{diag}(B_1+B_2,B_1)/s$ has rank three and unit Frobenius norm. With a single fitted output it costs $\log_2 3$ bits at unit input separation. Projecting $2B_1+B_2$ off the constant matrix and applying $J/s$ gives the output $y$. The gain is $\lVert y\rVert^2/(2\lVert J\rVert_F^2)$. The leading component alone gives a lower bound of $s^2\sigma_1(J)^2/(2\lVert J\rVert_F^2)$.
 
 | Model 3 | Validation fit on 64 calls | Rank three fitted on test | Validation refit on 59 calls |
 | --- | ---: | ---: | ---: |
@@ -569,7 +569,7 @@ The target is the smooth real formula evaluated at the pinned weights. Rotary pr
 
 - The mixed calculation compares native all-row attention and a two-example suffix with final-row attention and two batches of 15 variants. TV uses direct softmax differences. Native replay inserts each call's own operators through this replacement path.
 - The matched calculation uses final-row attention on both sides, the same projected inputs, masks and suffix batches of shape (2, 15, 896). Replaying native against native gives zero everywhere. Rounding can still hide a change.
-- The extended check starts at these same binary64 projections and recomputes validation means, operators, final attention, suffix and readout for all 75 comparisons. Matched and extended TV use $b_j=\operatorname{expm1}(\delta_j)$ for the logit increment, native probabilities $p$ and $\bar b=p^\mathsf{T}b$. Then $\mathrm{TV}=\sum_jp_j|b_j-\bar b|/[2(1+\bar b)]$. Changes in TV across paths can reflect both layout and arithmetic.
+- The extended check starts at these same binary64 projections and recomputes validation means, operators, final attention, suffix and readout for all 75 comparisons. Matched and extended TV use $b_j=\mathrm{expm1}(\delta_j)$ for the logit increment, native probabilities $p$ and $\bar b=p^\mathsf{T}b$. Then $\mathrm{TV}=\sum_jp_j|b_j-\bar b|/[2(1+\bar b)]$. Changes in TV across paths can reflect both layout and arithmetic.
 
 [The screen](diagnostics.py) uses the root mean square of the 64 per-call RMS values and the mean of the 64 TVs. RMS is in centered logit units and TV is a probability distance. For each metric separately, `near_replay` means either binary64 estimate is at most ten times the larger native replay aggregate. `layout` marks disagreement between the binary64 calculations exceeding 10% of the larger magnitude. `precision` uses the same threshold for either comparison with extended precision. Zero effects and nonfinite measurements have separate flags. `clear` is a diagnostic outcome without a certified error bound.
 

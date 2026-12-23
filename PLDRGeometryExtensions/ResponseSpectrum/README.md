@@ -1,5 +1,7 @@
 # Response compression and numerical rank under call selection
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-22-000171.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000171)
+
 A common mixture of unit directions constrains numerical rank under every nonnegative weighting of whole calls. It can exclude a rank that passes every individual directional test. A rank shortfall bounds the conditioning of any exact left inverse. In orthonormal coordinates the singular spectrum also determines optimal compression of a nonzero centered differential.
 
 **Burc Gokden** · [Statement](Challenge.lean) · [Proof imports](Solution.lean) · [Selection](comparator.json) · [Metadata](formalization.yaml) · [Local checks](../README.md#local-checks)

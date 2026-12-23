@@ -1,5 +1,7 @@
 # Exact integer recovery and fixed-grid distortion of polarized Gram tensors
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-20-000124.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000124)
+
 Integer recovery reaches the sharp label count with input two unchanged. The feature maps can be chosen before the token type, even at power zero. For width w ≥ 3, N ≥ 1 and a finite nonempty token set, the minimum for recovering XᵀY from ordinary or right-centered polarization is ⌈(w²/r)^N⌉, where r = w(w+1)/2 minus one for centering. The label acts on input one and the output. One splitting on extracted slices works over every commutative ring with identity. Relative squared loss attains a minimum on each fixed dyadic grid. For a > 0 the fixed grid forces a positive loss below threshold. For N ≥ 1 and a > 0 the minimum is zero exactly at or above the threshold. The uniform asymptotic law assumes a_N > 0 and b_N/a_N → 0.
 
 **Burc Gokden** · [Statement](Challenge.lean) · [Proof imports](Solution.lean) · [Selection](comparator.json) · [Metadata](formalization.yaml) · [Local checks](../README.md#local-checks)

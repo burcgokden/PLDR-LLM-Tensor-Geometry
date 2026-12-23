@@ -1,5 +1,7 @@
 # Bilinear recovery rates and separation of Gram extensions
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-21-000043.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000043)
+
 For rectangular matrix spaces over any field, minimum dimension expansion multiplies under tensor products. For bilinear recovery with equal input dimensions d > 0, a nonempty finite token alphabet and a common second map, zero expansion precludes recovery at every positive power. At positive expansion h the Nth root of the minimum label count tends to d/h. Over the integers h is the least expansion among prime reductions. Gram extensions with identical one-copy diagonal data and flattening ranks can have exponentially different costs. For the centered Gram interpolation at width 64, power 10 and t = 1/10, every exact real recovery using the minimum of 882 labels has an aggregate product of Euclidean site-map operator norms greater than 1,260,000,000.
 
 **Burc Gokden** · [Statement](Challenge.lean) · [Proof imports](Solution.lean) · [Selection](comparator.json) · [Metadata](formalization.yaml) · [Local checks](../README.md#local-checks)

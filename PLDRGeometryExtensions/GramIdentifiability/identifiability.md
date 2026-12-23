@@ -52,7 +52,7 @@ positive floor.
 Let $C$ remove the mean, $X=QC$, $D=Q^\top Q$, $B=DC$ and $K=CB=X^\top X$. At the given length $s$ the full fiber is
 $$
 D_*+t\mathbf1\mathbf1^\top,\qquad D_*=BK^\dagger B^\top,\qquad
-t\ge0,\qquad \operatorname{rank} X=s\implies t=0.
+t\ge0,\qquad \mathrm{rank}(X)=s\implies t=0.
 $$
 Projection of the query columns onto the range of $X$ gives $D_*$. The identical remainders have common squared norm $t$. A spare orthogonal direction realizes every nonnegative $t$. Starting at the observed Gram can miss smaller completions. A nonzero constant row and the zero row both give $D_*=0$. At $s\ge d$ a spare direction always exists.
 

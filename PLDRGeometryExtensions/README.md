@@ -2,16 +2,16 @@
 
 **Burc Gokden** · [Manuscript](https://arxiv.org/abs/2612.25854v1) · [Earlier Lean release](https://github.com/burcgokden/PLDR-LLM-Tensor-Geometry/tree/423284acdc9763b8d3bf08ec21499f97377474fa) · [License](../LICENSE) · [Attribution](../NOTICE)
 
-These six Lean projects extend the [manuscript library](../README.md#check-the-formal-correspondence) with results on polarized Gram tensors and next-token response. Each is a separate Lake project with its own theorem statements, proofs, Comparator configuration and source metadata. The project links lead to mathematical guides and a theorem-by-theorem index.
+These six Lean projects extend the [manuscript library](../PLDRGeometry/README.md) with results on polarized Gram tensors and next-token response. Each is a separate Lake project with its own theorem statements, proofs, Comparator configuration and source metadata. The project links lead to mathematical guides and a theorem-by-theorem index. Each badge opens the current registration, which identifies the exact commit checked for that project.
 
-| Project directory | Mathematical question | Selected proofs |
-| --- | --- | ---: |
-| [`IntegralRecovery`](IntegralRecovery/) | Exact integer recovery and fixed-grid distortion of polarized Gram tensors | [**40**](IntegralRecovery/comparator.json) |
-| [`RecoveryRates`](RecoveryRates/) | Bilinear recovery rates and separation of Gram extensions | [**27**](RecoveryRates/comparator.json) |
-| [`CyclicObservability`](CyclicObservability/) | Minimal cyclic measurements for centered Gram responses | [**52**](CyclicObservability/comparator.json) |
-| [`PolarizationPrices`](PolarizationPrices/) | Real recovery and Euclidean price bounds for polarized Gram tensors | [**18**](PolarizationPrices/comparator.json) |
-| [`GramIdentifiability`](GramIdentifiability/) | Identifiability and stability of normalized Gram matrices | [**20**](GramIdentifiability/comparator.json) |
-| [`ResponseSpectrum`](ResponseSpectrum/) | Response compression and numerical rank under call selection | [**12**](ResponseSpectrum/comparator.json) |
+| Project directory | Mathematical question | Selected proofs | Registration |
+| --- | --- | ---: | :---: |
+| [`IntegralRecovery`](IntegralRecovery/) | Exact integer recovery and fixed-grid distortion of polarized Gram tensors | [**40**](IntegralRecovery/comparator.json) | [![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-20-000124.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000124) |
+| [`RecoveryRates`](RecoveryRates/) | Bilinear recovery rates and separation of Gram extensions | [**27**](RecoveryRates/comparator.json) | [![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-21-000043.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000043) |
+| [`CyclicObservability`](CyclicObservability/) | Minimal cyclic measurements for centered Gram responses | [**52**](CyclicObservability/comparator.json) | [![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-22-000005.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000005) |
+| [`PolarizationPrices`](PolarizationPrices/) | Real recovery and Euclidean price bounds for polarized Gram tensors | [**18**](PolarizationPrices/comparator.json) | [![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-22-000062.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000062) |
+| [`GramIdentifiability`](GramIdentifiability/) | Identifiability and stability of normalized Gram matrices | [**20**](GramIdentifiability/comparator.json) | [![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-22-000130.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000130) |
+| [`ResponseSpectrum`](ResponseSpectrum/) | Response compression and numerical rank under call selection | [**12**](ResponseSpectrum/comparator.json) | [![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-22-000171.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000171) |
 
 The six configurations select **169 distinct theorems**. For example, [IntegralRecovery/comparator.json](IntegralRecovery/comparator.json) lists the 40 theorems checked in that project. Its [formalization.yaml](IntegralRecovery/formalization.yaml) maps them to their mathematical sources. Five projects import the [shared package](Shared/). GramIdentifiability only needs its pinned external dependencies. Keep the checkout together with the root license and attribution. Each index marks manuscript results, extensions of their scope and subsequent follow-ups. Additional proofs outside the six lists do not count toward the 169 selections.
 

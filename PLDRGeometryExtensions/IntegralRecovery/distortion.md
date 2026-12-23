@@ -87,7 +87,7 @@ Thus the rank bound $1-r/w^2$ is attained exactly when $b\ge1$, for either site 
 
 **Equality forces one coordinate projector.** The flattened output in `imageOf` has rank at most $r$. For any diagonal token block $D$, with $P$ the orthogonal projector onto its range,
 $$
-\|I-D\|_F^2=w^2-\operatorname{rank}D+\|P-D\|_F^2.
+\|I-D\|_F^2=w^2-\mathrm{rank}(D)+\|P-D\|_F^2.
 $$
 The two residuals have orthogonal ranges. Equality in the summed bound forces rank-$r$ projectors and zero off-token blocks. All their row spaces lie in the same space of dimension at most $r$, so the projectors coincide. At $b=0$ the projector is integral. Its diagonal entries are in $[0,1]$ and equal the squared column norms, so all off-diagonal entries vanish. The common image $V$ is spanned by matrix units.
 

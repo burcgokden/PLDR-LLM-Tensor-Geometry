@@ -1,5 +1,7 @@
 # Real recovery and Euclidean price bounds for polarized Gram tensors
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-22-000062.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000062)
+
 One fixed second map and signed permutations at input one give a cover at the optimal exponential rate. For width w ≥ 3, a finite nonempty token set and N ≥ 0, the unrestricted real label minimum is ⌈(w²/r)^N⌉ for r = w(w+1)/2 minus one for centering. Under the local price axioms, the optimal centered support entropy improves the lower bound on Euclidean price. The exact price remains open.
 
 **Burc Gokden** · [Statement](Challenge.lean) · [Proof imports](Solution.lean) · [Selection](comparator.json) · [Metadata](formalization.yaml) · [Local checks](../README.md#local-checks)

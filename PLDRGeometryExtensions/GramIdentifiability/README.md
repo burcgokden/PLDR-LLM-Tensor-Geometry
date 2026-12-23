@@ -1,5 +1,7 @@
 # Identifiability and stability of normalized Gram matrices
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-22-000130.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000130)
+
 At fixed query length the centered query rank decides whether compatible Grams form a ray or a singleton. This description assumes common gains and shifts, at most one zero gain and a positive normalization floor. The optimal squared completion constant depends on a Schur radius. The normalized inverse also needs a radial margin and a lower bound for the gain on centered directions.
 
 **Burc Gokden** · [Statement](Challenge.lean) · [Proof imports](Solution.lean) · [Selection](comparator.json) · [Metadata](formalization.yaml) · [Local checks](../README.md#local-checks)
@@ -17,7 +19,7 @@ First identify the full class of Grams producing the same normalized rows. Fixed
 
 For the fixed-length fiber classification, assume a positive floor, common gains and shifts, and at most one zero gain. Sharpness concerns completion with bounded witnesses. Normalized inversion also uses the centered gain and a radial margin.
 
-For $D=Q^\top Q$ and $C=I-\mathbf1\mathbf1^\top/w$, the observation fixes $B=DC$. At query length $s$ the compatible Grams are $B(CB)^\dagger B^\top+t\mathbf1\mathbf1^\top$ for $t\ge0$, with $t=0$ forced when $\operatorname{rank}(QC)=s$. Two missing gains allow collisions. See the [width-two analysis](stability.md#normalized-inversion-at-width-two) for the distinction between the completion constant and the normalized inverse.
+For $D=Q^\top Q$ and $C=I-\mathbf1\mathbf1^\top/w$, the observation fixes $B=DC$. At query length $s$ the compatible Grams are $B(CB)^\dagger B^\top+t\mathbf1\mathbf1^\top$ for $t\ge0$, with $t=0$ forced when $\mathrm{rank}(QC)=s$. Two missing gains allow collisions. See the [width-two analysis](stability.md#normalized-inversion-at-width-two) for the distinction between the completion constant and the normalized inverse.
 
 ## Reading order
 
